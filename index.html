@@ -7,24 +7,30 @@
 :root{--bg:#07110e;--card:#101c18;--green:#16d89a;--mint:#a4ffda;--red:#e64c60;--gold:#f4cb73;--text:#eef8f2;--muted:#a0b6aa;--line:#263b32}
 *{box-sizing:border-box}body{margin:0;color:var(--text);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 10% 0%,#173c2b,transparent 38%),radial-gradient(ellipse at 95% 15%,#391927,transparent 32%),var(--bg);overflow-x:hidden}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-20px;color:white;opacity:.7;animation:fall linear infinite;filter:drop-shadow(0 0 5px #c8fff0)}@keyframes fall{to{transform:translateY(110vh) rotate(220deg)}}
-.wrap{max-width:540px;margin:auto;padding:18px 14px 55px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#167c51,#0b3425);border:1px solid #3b9870;box-shadow:0 0 24px #14c88733}
-.top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.badge{font-size:11px;border:1px solid #427c5e;color:#b9f6d1;background:#143122;padding:6px 10px;border-radius:99px}
-.wallet-btn{font-size:11px;font-weight:800;border:1px solid #4be3a8;color:#05140e;background:linear-gradient(90deg,#16d89a,#7df0b6);padding:7px 12px;border-radius:99px;cursor:pointer;transition:.2s}.wallet-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.add-token-btn{font-size:11px;font-weight:700;border:1px solid #6b532c;color:#f7df9e;background:#241c11;padding:7px 11px;border-radius:99px;cursor:pointer;transition:.2s}.add-token-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
-.card{background:linear-gradient(145deg,#13231c,#0d1713);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 14px 35px #0003;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-3px);border-color:#4b9870;box-shadow:0 16px 35px #0005,0 0 22px #1dd18a12}
-.memorial{text-align:center;border-color:#3a4f44}.memorial-heading{font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:6px}.memorial-message{color:#dcebe2;font-size:13.5px;margin:6px 0 12px}.memorial-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.memorial-photos figure{margin:0;background:#0a1410;border:1px solid #263b32;border-radius:14px;padding:8px}.memorial-photos img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block}.memorial-photos figcaption{font-size:12px;font-weight:700;color:var(--mint);margin-top:6px}.charity-box{margin-top:12px;padding-top:10px;border-top:1px dashed #2e493c;font-size:12.5px;color:#c7ddd0}
-.hero{text-align:center;padding:22px 17px;border-color:#315c43;background:linear-gradient(145deg,#163322,#21151d 80%)}.kicker{color:var(--mint);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.tinsel{font-size:25px;letter-spacing:5px;margin-bottom:10px;animation:twinkle 2.5s ease-in-out infinite alternate}@keyframes twinkle{to{filter:brightness(1.5) drop-shadow(0 0 7px #e4c779)}}h1{font-size:29px;line-height:1.12;margin:8px 0}.sub{color:var(--muted);max-width:410px;margin:auto}.count-title{text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:1.6px;margin:2px 0 12px}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.timebox{background:#08130f;border:1px solid #2b4939;border-radius:14px;padding:12px 4px;text-align:center;transition:.2s}.timebox:hover{border-color:var(--gold);box-shadow:0 0 16px #e9c66c21;transform:translateY(-2px)}.num{font-size:25px;font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums}.unit{font-size:10px;color:var(--muted);letter-spacing:1px}.milestone{display:inline-flex;margin-top:13px;padding:8px 12px;border-radius:50px;background:#3c1b24;border:1px solid #8b3d4d;color:#ffced3;font-weight:700;font-size:12px;animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #e64c6050}50%{box-shadow:0 0 0 7px #e64c6000;opacity:.85}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0b1611;border:1px solid #263a30;border-radius:14px;padding:12px}.label{font-size:11px;color:var(--muted)}.value{font-weight:800;font-size:17px;margin-top:5px}.section-title{font-size:16px;font-weight:800;margin:0 0 12px}.note{color:var(--muted);font-size:12px}
+.wrap{max-width:540px;margin:auto;padding:18px 14px 55px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#167c51,#0b3425);border:1px solid #3b9870;box-shadow:0 0 24px #14c88733}
+.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;border:1px solid #427c5e;color:#b9f6d1;background:#143122;padding:6px 9px;border-radius:99px}
+.wallet-btn{font-size:11px;font-weight:800;border:1px solid #4be3a8;color:#05140e;background:linear-gradient(90deg,#16d89a,#7df0b6);padding:7px 11px;border-radius:99px;cursor:pointer;transition:.2s}.wallet-btn:hover{filter:brightness(1.1)}
+.add-token-btn{font-size:11px;font-weight:700;border:1px solid #6b532c;color:#f7df9e;background:#241c11;padding:7px 10px;border-radius:99px;cursor:pointer;transition:.2s}.add-token-btn:hover{border-color:var(--gold)}
+.wp-nav-btn{font-size:11px;font-weight:700;border:1px solid #3c7eb0;color:#bce3ff;background:#122536;padding:7px 10px;border-radius:99px;cursor:pointer;text-decoration:none}
+.card{background:linear-gradient(145deg,#13231c,#0d1713);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 14px 35px #0003;position:relative;overflow:hidden}
+.memorial{text-align:center;border-color:#3a4f44}.memorial-heading{font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:6px}.memorial-message{color:#dcebe2;font-size:13.5px;margin:6px 0 12px}.memorial-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.memorial-photos figure{margin:0;background:#0a1410;border:1px solid #263b32;border-radius:14px;padding:8px}.memorial-photos img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;background:#13231c}.memorial-photos figcaption{font-size:12px;font-weight:700;color:var(--mint);margin-top:6px}.charity-box{margin-top:12px;padding-top:10px;border-top:1px dashed #2e493c;font-size:12.5px;color:#c7ddd0}
+.hero{text-align:center;padding:22px 17px;border-color:#315c43;background:linear-gradient(145deg,#163322,#21151d 80%)}.kicker{color:var(--mint);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.tinsel{font-size:25px;letter-spacing:5px;margin-bottom:10px;animation:twinkle 2.5s ease-in-out infinite alternate}@keyframes twinkle{to{filter:brightness(1.5) drop-shadow(0 0 7px #e4c779)}}h1{font-size:29px;line-height:1.12;margin:8px 0}.sub{color:var(--muted);max-width:410px;margin:auto}.count-title{text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:1.6px;margin:2px 0 12px}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.timebox{background:#08130f;border:1px solid #2b4939;border-radius:14px;padding:12px 4px;text-align:center}.num{font-size:25px;font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums}.unit{font-size:10px;color:var(--muted);letter-spacing:1px}.milestone{display:inline-flex;margin-top:13px;padding:8px 12px;border-radius:50px;background:#3c1b24;border:1px solid #8b3d4d;color:#ffced3;font-weight:700;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0b1611;border:1px solid #263a30;border-radius:14px;padding:12px}.label{font-size:11px;color:var(--muted)}.value{font-weight:800;font-size:16px;margin-top:5px}.section-title{font-size:16px;font-weight:800;margin:0 0 12px}.note{color:var(--muted);font-size:12px}
 .alloc{margin:12px 0}.alloc-head{display:flex;justify-content:space-between;color:#dbe8df;font-size:13px;margin-bottom:6px}.bar{height:9px;border-radius:20px;background:#24342c;overflow:hidden}.fill{height:100%;width:var(--w);border-radius:20px;background:linear-gradient(90deg,#17b978,#7df0b6)}.alloc:nth-of-type(2) .fill{background:linear-gradient(90deg,#b43b51,#ff7a89)}.alloc:nth-of-type(3) .fill{background:linear-gradient(90deg,#c58d43,#f5d58a)}.alloc:nth-of-type(4) .fill{background:linear-gradient(90deg,#3c7eb0,#83c6ed)}.alloc:nth-of-type(5) .fill{background:linear-gradient(90deg,#6f56b8,#bba7ff)}
 .exchange{background:linear-gradient(150deg,#14271d,#20151c);border-color:#654139}.direction{border:1px solid #2b4637;background:#0a1510;border-radius:14px;padding:13px;margin:9px 0}.direction .label{display:flex;justify-content:space-between;align-items:center}.token-row{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-weight:800;font-size:18px;gap:10px}.token-input{width:100%;background:transparent;border:none;outline:none;color:var(--text);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.token{background:#20392b;border:1px solid #3c7452;border-radius:22px;padding:6px 12px;font-size:13px;white-space:nowrap}.arrow{margin:4px auto;text-align:center;color:#e5c26c;font-size:20px}
 .preset-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
-.preset-btn{background:#0b1611;border:1px solid #355b46;color:#d6f5e3;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.preset-btn:hover{border-color:var(--green);background:#13291f}
-.buy-btn{width:100%;border:1px solid #59d999;border-radius:12px;padding:13px;background:linear-gradient(90deg,#16b87a,#1f8f5c);color:#04140d;font-size:15px;font-weight:900;margin-top:9px;cursor:pointer;transition:.2s;box-shadow:0 6px 20px #16d89a33}.buy-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.preset-btn{background:#0b1611;border:1px solid #355b46;color:#d6f5e3;border-radius:10px;padding:10px;font-size:12px;font-weight:700;cursor:pointer}.preset-btn:hover{border-color:var(--green);background:#13291f}
+.buy-btn{width:100%;display:block;border:1px solid #59d999;border-radius:12px;padding:14px;background:linear-gradient(90deg,#16b87a,#1f8f5c);color:#04140d;font-size:15px;font-weight:900;margin-top:10px;cursor:pointer;box-shadow:0 6px 20px #16d89a33}.buy-btn:hover{filter:brightness(1.08)}
 .status-msg{font-size:12px;text-align:center;margin-top:8px;color:var(--mint);min-height:18px}
-.timeline{display:grid;gap:11px}.event{border-left:2px solid #3b7251;padding:2px 0 3px 12px}.event b{display:block;color:#e8f6ec}.event small{color:var(--muted)}.contract{font-size:11px;word-break:break-all;background:#08120e;padding:10px;border-radius:11px;border:1px solid #263a30;color:#c2d6c9;display:flex;justify-content:space-between;align-items:center;gap:8px}.copy-btn{background:#193226;border:1px solid #3b7251;color:#b9f6d1;border-radius:7px;padding:4px 8px;font-size:11px;cursor:pointer;white-space:nowrap}.footer{text-align:center;color:#8ea397;font-size:11px;padding:18px 4px}
-@media(max-width:380px){.num{font-size:21px}.card{padding:14px}h1{font-size:25px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head>
+.wp-item{background:#0a1510;border:1px solid #263a30;border-radius:12px;padding:12px;margin-bottom:9px}.wp-item h3{margin:0 0 4px;font-size:14px;color:var(--gold)}.wp-item p{margin:0;font-size:12.5px;color:#cfe2d6}
+.timeline{display:grid;gap:11px}.event{border-left:2px solid #3b7251;padding:2px 0 3px 12px}.event b{display:block;color:#e8f6ec}.event small{color:var(--muted)}.contract{font-size:11px;word-break:break-all;background:#08120e;padding:10px;border-radius:11px;border:1px solid #263a30;color:#c2d6c9;display:flex;justify-content:space-between;align-items:center;gap:8px}.copy-btn{background:#193226;border:1px solid #3b7251;color:#b9f6d1;border-radius:7px;padding:5px 9px;font-size:11px;cursor:pointer;white-space:nowrap}.footer{text-align:center;color:#8ea397;font-size:11px;padding:18px 4px}
+@media(max-width:380px){.num{font-size:21px}.card{padding:14px}h1{font-size:25px}}
+</style>
+</head>
 <body>
 <div class="snow" id="snow"></div>
 <main class="wrap">
@@ -32,9 +38,9 @@
 <header class="top">
   <div class="brand"><span class="logo">🎁</span><span>ADAM <span style="color:var(--green)">•</span></span></div>
   <div class="top-actions">
-    <span class="badge">❄️ MONAD</span>
-    <button id="addTokenBtn" class="add-token-btn" title="Add ADAM to MetaMask">+ Add ADAM</button>
-    <button id="connectBtn" class="wallet-btn">Connect Wallet</button>
+    <a href="#whitepaper" class="wp-nav-btn">📄 Whitepaper</a>
+    <button type="button" id="addTokenBtn" class="add-token-btn">+ Add ADAM</button>
+    <button type="button" id="connectBtn" class="wallet-btn">Connect Wallet</button>
   </div>
 </header>
 
@@ -43,11 +49,13 @@
   <p class="memorial-message">In the memory of my beloved father <strong>Javed Nawaz Khan</strong> and my son <strong>Muhammad Hussain</strong> — forever loved, forever missed, and always in our hearts.</p>
   <div class="memorial-photos">
     <figure>
-      <img src="" alt="Javed Nawaz Khan">
+      <!-- REPLACE father.jpg WITH YOUR BASE64 STRING OR UPLOAD father.jpg TO GITHUB -->
+      <img src="father.jpg" alt="Javed Nawaz Khan">
       <figcaption>Javed Nawaz Khan</figcaption>
     </figure>
     <figure>
-      <img src="" alt="Muhammad Hussain">
+      <!-- REPLACE son.jpg WITH YOUR BASE64 STRING OR UPLOAD son.jpg TO GITHUB -->
+      <img src="son.jpg" alt="Muhammad Hussain">
       <figcaption>Muhammad Hussain</figcaption>
     </figure>
   </div>
@@ -60,7 +68,7 @@
 
 <section class="card hero">
   <div class="tinsel">✨ 🎄 ✨</div>
-  <div class="kicker">Holiday edition</div>
+  <div class="kicker">Holiday edition • Monad Mainnet</div>
   <h1>Season's Greetings from ADAM</h1>
   <p class="sub">A festive project dashboard with winter lights, snow, and a little Christmas magic.</p>
 </section>
@@ -76,4 +84,3 @@
   <div style="text-align:center"><span class="milestone">🎅 DECEMBER 25, 2026</span></div>
 </section>
 
-<section class="card">
