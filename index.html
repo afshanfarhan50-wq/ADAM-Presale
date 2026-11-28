@@ -34,12 +34,12 @@
     <div class="logo">ADAM • Monad</div>
     <div>
       <button type="button" class="btn2" id="wpToggle">Whitepaper</button>
-      <button type="button" class="btn" id="connectBtn">Connect Wallet</button>
+      <button type="button" class="btn" id="connectBtn">Connect MetaMask</button>
     </div>
   </div>
 
   <div id="chromeNotice" class="card" style="display:none; border-color:#f59e0b; text-align:center;">
-    <p style="margin:0 0 10px; font-size:0.88rem;">You are in a standard browser. Tap below to open directly inside the MetaMask app:</p>
+    <p style="margin:0 0 10px; font-size:0.88rem;">MetaMask not detected in this browser. Install MetaMask or open in the MetaMask mobile app:</p>
     <a class="btn" href="https://app.link">Open in MetaMask App</a>
   </div>
 
@@ -96,16 +96,39 @@
   var adamIn = document.getElementById("adamIn");
   var monIn = document.getElementById("monIn");
   var user = null;
+  var mmProvider = null;
+
+  // EIP-6963 & multi-provider detection to prioritize MetaMask over Core Wallet
+  window.addEventListener("eip6963:announceProvider", function(event) {
+    if (event.detail && event.detail.info && event.detail.info.rdns === "io.metamask") {
+      mmProvider = event.detail.provider;
+    }
+  });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+  function getProvider() {
+    if (mmProvider) return mmProvider;
+    if (window.ethereum && Array.isArray(window.ethereum.providers)) {
+      var found = window.ethereum.providers.find(function(p) { return p.isMetaMask && !p.isCoreWallet; });
+      if (found) return found;
+    }
+    if (window.ethereum && window.ethereum.isMetaMask && !window.ethereum.isCoreWallet) {
+      return window.ethereum;
+    }
+    return window.ethereum || null;
+  }
 
   function log(text, isErr) {
     msg.style.color = isErr ? "#f87171" : "#34d399";
     msg.textContent = text;
   }
 
-  if (!window.ethereum) {
-    document.getElementById("chromeNotice").style.display = "block";
-    log("Open in MetaMask App to connect wallet", true);
-  }
+  setTimeout(function() {
+    if (!getProvider()) {
+      document.getElementById("chromeNotice").style.display = "block";
+      log("MetaMask not detected in this browser", true);
+    }
+  }, 300);
 
   document.getElementById("wpToggle").addEventListener("click", function() {
     var box = document.getElementById("wpBox");
@@ -130,18 +153,32 @@
   document.getElementById("q4").addEventListener("click", function() { adamIn.value = 1000000; syncFromAdam(); });
 
   async function connect() {
-    if (!window.ethereum) {
-      log("No wallet detected. Tap Open in MetaMask App above.", true);
+    var eth = getProvider();
+    if (!eth) {
+      document.getElementById("chromeNotice").style.display = "block";
+      log("MetaMask extension not found. Install MetaMask or use MetaMask App.", true);
       return;
     }
     try {
-      log("Connecting...");
-      var accs = await window.ethereum.request({ method: "eth_requestAccounts" });
+      log("Connecting MetaMask...");
+      var accs = await eth.request({ method: "eth_requestAccounts" });
       user = accs.shift();
       document.getElementById("connectBtn").textContent = user.slice(0, 6) + "..." + user.slice(-4);
-      var balHex = await window.ethereum.request({ method: "eth_getBalance", params: [user, "latest"] });
+
+      try {
+        await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x8f" }] });
+      } catch (swErr) {
+        if (swErr.code === 4902) {
+          await eth.request({
+            method: "wallet_addEthereumChain",
+            params: [{ chainId: "0x8f", chainName: "Monad Mainnet", nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 }, rpcUrls: ["https://monad.xyz"], blockExplorerUrls: ["https://monadscan.com"] }]
+          });
+        }
+      }
+
+      var balHex = await eth.request({ method: "eth_getBalance", params: [user, "latest"] });
       document.getElementById("balTxt").textContent = "Balance: " + (parseInt(balHex, 16) / 1e18).toFixed(3) + " MON";
-      log("Connected: " + user.slice(0, 6) + "..." + user.slice(-4));
+      log("Connected to Monad: " + user.slice(0, 6) + "..." + user.slice(-4));
     } catch (e) {
       log(e.message || "Connection failed", true);
     }
@@ -150,6 +187,7 @@
   document.getElementById("connectBtn").addEventListener("click", connect);
 
   document.getElementById("buyBtn").addEventListener("click", async function() {
+    var eth = getProvider();
     if (!user) { await connect(); if (!user) return; }
     var a = parseFloat(adamIn.value);
     var m = parseFloat(monIn.value);
@@ -160,28 +198,7 @@
     try {
       log("Confirm in MetaMask...");
       var weiHex = "0x" + (Math.round(m * 1e9) * 1e9).toString(16);
-      var tx = await window.ethereum.request({
+      var tx = await eth.request({
         method: "eth_sendTransaction",
         params: [{ from: user, to: PRESALE, value: weiHex, data: "0xd0febe4c" }]
       });
-      log("Success! Tx: " + tx.slice(0, 12) + "...");
-    } catch (e) {
-      log(e.message || "Transaction cancelled", true);
-    }
-  });
-
-  document.getElementById("addBtn").addEventListener("click", async function() {
-    if (!window.ethereum) { log("Open in MetaMask App first.", true); return; }
-    try {
-      await window.ethereum.request({
-        method: "wallet_watchAsset",
-        params: { type: "ERC20", options: { address: TOKEN, symbol: "ADAM", decimals: 18 } }
-      });
-    } catch (e) {
-      log(e.message || "Could not add token", true);
-    }
-  });
-})();
-</script>
-</body>
-</html>
