@@ -3,36 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADAM Presale | 1 ADAM = 0.3 MON</title>
+<title>ADAM Presale</title>
 <style>
-  body { background:#0b0e14; color:#f1f5f9; font-family:sans-serif; margin:0; padding:20px 14px; display:flex; justify-content:center; }
-  .wrap { max-width:500px; width:100%; }
-  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:8px; }
-  .logo { font-size:1.35rem; font-weight:800; }
-  .tag { background:#1e1b4b; color:#a5b4fc; font-size:0.75rem; padding:3px 9px; border-radius:99px; border:1px solid #6366f1; }
-  .btn { background:#836ef9; color:#fff; border:none; padding:10px 15px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.9rem; }
-  .btn2 { background:#161c29; color:#f1f5f9; border:1px solid #2d3748; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; font-size:0.9rem; }
+  body { background:#0b0e14; color:#f1f5f9; font-family:sans-serif; margin:0; padding:18px 14px; display:flex; justify-content:center; }
+  .wrap { max-width:480px; width:100%; }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .logo { font-size:1.3rem; font-weight:800; }
+  .btn { background:#836ef9; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.88rem; text-decoration:none; display:inline-block; }
+  .btn2 { background:#161c29; color:#f1f5f9; border:1px solid #2d3748; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; font-size:0.88rem; text-decoration:none; display:inline-block; }
   .card { background:#131823; border:1px solid #242c3d; border-radius:16px; padding:20px; margin-bottom:16px; }
-  .pill { display:inline-block; background:#064e3b; color:#34d399; padding:5px 10px; border-radius:8px; font-size:0.82rem; font-weight:700; margin-bottom:12px; }
-  h1 { font-size:1.5rem; margin:0 0 8px; }
-  p.muted { color:#94a3b8; font-size:0.9rem; margin:0 0 16px; line-height:1.45; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
-  .box { background:#0e121b; border:1px solid #242c3d; border-radius:10px; padding:10px; }
-  .box small { color:#94a3b8; display:block; font-size:0.75rem; }
-  .box b { font-size:0.98rem; }
-  label { display:flex; justify-content:space-between; font-size:0.82rem; color:#94a3b8; margin-bottom:5px; }
+  .pill { display:inline-block; background:#064e3b; color:#34d399; padding:5px 10px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-bottom:10px; }
+  h1 { font-size:1.45rem; margin:0 0 8px; }
+  p.muted { color:#94a3b8; font-size:0.88rem; margin:0 0 14px; }
+  label { display:flex; justify-content:space-between; font-size:0.8rem; color:#94a3b8; margin-bottom:4px; }
   .inp { display:flex; align-items:center; background:#0e121b; border:1px solid #242c3d; border-radius:10px; padding:4px 12px; margin-bottom:12px; }
-  .inp input { width:100%; background:transparent; border:none; color:#fff; font-size:1.05rem; padding:9px 0; outline:none; }
+  .inp input { width:100%; background:transparent; border:none; color:#fff; font-size:1.05rem; padding:8px 0; outline:none; }
   .qbtns { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
   .qbtns button { background:#1c2333; border:1px solid #2d3748; color:#fff; padding:7px 2px; border-radius:8px; font-size:0.75rem; cursor:pointer; }
-  #msg { margin-top:12px; text-align:center; font-size:0.9rem; font-weight:700; min-height:24px; color:#34d399; word-break:break-word; }
-  ul.dist { list-style:none; padding:0; margin:10px 0 0; }
-  ul.dist li { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #242c3d; font-size:0.86rem; }
-  ul.dist li:last-child { border-bottom:none; }
-  #wpBox { display:none; background:#131823; border:2px solid #836ef9; border-radius:16px; padding:20px; margin-bottom:16px; }
-  #wpBox h2 { color:#34d399; font-size:1.15rem; margin:0 0 10px; }
-  #wpBox h3 { color:#a5b4fc; font-size:0.98rem; margin:14px 0 6px; }
-  #wpBox p, #wpBox li { color:#cbd5e1; font-size:0.88rem; line-height:1.55; }
+  #msg { margin-top:12px; text-align:center; font-size:0.88rem; font-weight:700; color:#34d399; word-break:break-word; }
+  #wpBox { display:none; background:#131823; border:2px solid #836ef9; border-radius:16px; padding:18px; margin-bottom:16px; }
+  ul.dist { list-style:none; padding:0; margin:8px 0 0; }
+  ul.dist li { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #242c3d; font-size:0.85rem; }
   .foot { text-align:center; font-size:0.78rem; color:#94a3b8; }
   .foot a { color:#836ef9; text-decoration:none; }
 </style>
@@ -40,70 +31,54 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="logo">ADAM <span class="tag">Monad</span></div>
+    <div class="logo">ADAM • Monad</div>
     <div>
-      <button type="button" class="btn2" onclick="var b=document.getElementById('wpBox');b.style.display=(b.style.display==='block'?'none':'block');">Whitepaper</button>
-      <button type="button" class="btn" id="connBtn" onclick="var m=document.getElementById('msg');if(!window.ethereum){m.textContent='Opening MetaMask...';window.location.href='https://app.link;}m.textContent='Connecting...';window.ethereum.request({method:'eth_requestAccounts'}).then(function(a){var u=a.shift();window.adamUser=u;document.getElementById('connBtn').textContent=u.slice(0,6)+'...'+u.slice(-4);m.textContent='Connected: '+u.slice(0,6)+'...'+u.slice(-4);window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x8f'}]}).catch(function(){});window.ethereum.request({method:'eth_getBalance',params:[u,'latest']}).then(function(b){document.getElementById('balTxt').textContent='Balance: '+(parseInt(b,16)/1e18).toFixed(3)+' MON';});}).catch(function(e){m.style.color='#f87171';m.textContent=e.message;});">Connect MetaMask</button>
+      <button type="button" class="btn2" id="wpToggle">Whitepaper</button>
+      <button type="button" class="btn" id="connectBtn">Connect Wallet</button>
     </div>
+  </div>
+
+  <div id="chromeNotice" class="card" style="display:none; border-color:#f59e0b; text-align:center;">
+    <p style="margin:0 0 10px; font-size:0.88rem;">You are in a standard browser. Tap below to open directly inside the MetaMask app:</p>
+    <a class="btn" href="https://app.link">Open in MetaMask App</a>
   </div>
 
   <div id="wpBox">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h2>ADAM Whitepaper v1.1</h2>
-      <button type="button" class="btn2" onclick="document.getElementById('wpBox').style.display='none';">Close ✕</button>
+      <strong style="color:#34d399;font-size:1.1rem;">ADAM Whitepaper v1.1</strong>
+      <button type="button" class="btn2" id="wpClose">Close</button>
     </div>
-    <h3>1. Overview</h3>
-    <p>ADAM is a community utility token on Monad Mainnet (Chain ID 143) with a fixed supply of 100,000,000,000 ADAM (100B).</p>
-    <h3>2. Tokenomics (100B Supply)</h3>
-    <ul>
-      <li><b>30% (30B):</b> DEX Liquidity Pool (LP locked 6–12 months)</li>
-      <li><b>25% (25B):</b> Public Presale (1 ADAM = 0.3 MON)</li>
-      <li><b>25% (25B):</b> Ecosystem, Airdrops &amp; Listings</li>
-      <li><b>15% (15B):</b> Founder Vesting (3-mo cliff, 10% monthly)</li>
-      <li><b>5% (5B):</b> Strategic Reserve / Milestone Burns</li>
+    <p style="font-size:0.86rem;color:#cbd5e1;">Fixed supply of 100,000,000,000 ADAM (100B) on Monad Mainnet (Chain ID 143).</p>
+    <ul class="dist">
+      <li><span>DEX Liquidity Pool (LP Locked)</span><b>30% (30B)</b></li>
+      <li><span>Public Presale (0.3 MON/ADAM)</span><b>25% (25B)</b></li>
+      <li><span>Ecosystem &amp; Airdrops</span><b>25% (25B)</b></li>
+      <li><span>Founder Vesting (3m cliff + 10%/mo)</span><b>15% (15B)</b></li>
+      <li><span>Strategic Reserve / Burn</span><b>5% (5B)</b></li>
     </ul>
-    <h3>3. Presale Rules</h3>
-    <p>Price: <b>0.3 MON / ADAM</b> • Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b> per wallet. Instant delivery.</p>
   </div>
 
   <div class="card">
-    <div class="pill">Presale Live • 1 ADAM = 0.3 MON</div>
+    <div class="pill">1 ADAM = 0.3 MON</div>
     <h1>Buy ADAM Tokens</h1>
-    <p class="muted">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b>. Tokens arrive instantly in your wallet.</p>
+    <p class="muted">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
 
-    <div class="grid">
-      <div class="box"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
-      <div class="box"><small>Network</small><b>Monad Mainnet</b></div>
-    </div>
-
-    <label><span>ADAM Amount (Min 1,000)</span><span>Max: 1,000,000</span></label>
-    <div class="inp"><input type="number" id="adamIn" value="1000" min="1000" max="1000000" oninput="document.getElementById('monIn').value=Number(((parseFloat(this.value)||0)*0.3).toFixed(4));"><b>ADAM</b></div>
+    <label><span>ADAM Amount</span><span>1,000 – 1,000,000</span></label>
+    <div class="inp"><input type="number" id="adamIn" value="1000"><b>ADAM</b></div>
 
     <div class="qbtns">
-      <button type="button" onclick="document.getElementById('adamIn').value=1000;document.getElementById('monIn').value=300;">1,000<br>300 MON</button>
-      <button type="button" onclick="document.getElementById('adamIn').value=10000;document.getElementById('monIn').value=3000;">10,000<br>3K MON</button>
-      <button type="button" onclick="document.getElementById('adamIn').value=100000;document.getElementById('monIn').value=30000;">100K<br>30K MON</button>
-      <button type="button" onclick="document.getElementById('adamIn').value=1000000;document.getElementById('monIn').value=300000;">1M Max<br>300K MON</button>
+      <button type="button" id="q1">1,000</button>
+      <button type="button" id="q2">10,000</button>
+      <button type="button" id="q3">100K</button>
+      <button type="button" id="q4">1M Max</button>
     </div>
 
-    <label><span>Pay in MON</span><span id="balTxt">Balance: -- MON</span></label>
-    <div class="inp"><input type="number" id="monIn" value="300" min="300" max="300000" step="0.3" oninput="document.getElementById('adamIn').value=Number(((parseFloat(this.value)||0)/0.3).toFixed(4));"><b>MON</b></div>
+    <label><span>Pay in MON</span><span id="balTxt">Balance: --</span></label>
+    <div class="inp"><input type="number" id="monIn" value="300"><b>MON</b></div>
 
-    <button type="button" class="btn" style="width:100%;font-size:1rem;" onclick="var m=document.getElementById('msg');var a=parseFloat(document.getElementById('adamIn').value);var mon=parseFloat(document.getElementById('monIn').value);if(!window.ethereum){window.location.href='https://app.link;}if(!a||a<1000||a>1000000){m.style.color='#f87171';m.textContent='Enter 1,000 to 1,000,000 ADAM.';return;}var weiHex='0x'+(Math.round(mon*1e9)*1e9).toString(16);window.ethereum.request({method:'eth_requestAccounts'}).then(function(accs){var u=accs.shift();m.style.color='#34d399';m.textContent='Confirm in MetaMask...';return window.ethereum.request({method:'eth_sendTransaction',params:[{from:u,to:'0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27',value:weiHex,data:'0xd0febe4c'}]});}).then(function(tx){m.textContent='Sent! Tx: '+tx.slice(0,12)+'...';}).catch(function(e){m.style.color='#f87171';m.textContent=e.message;});">Buy ADAM Now</button>
-
-    <button type="button" class="btn2" style="width:100%;margin-top:8px;" onclick="if(!window.ethereum){window.location.href='https://app.link;}window.ethereum.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:'0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb',symbol:'ADAM',decimals:18}}});">+ Add ADAM to MetaMask</button>
-    <div id="msg"></div>
-  </div>
-
-  <div class="card">
-    <b>Token Distribution (100B Supply)</b>
-    <ul class="dist">
-      <li><span>💧 DEX Liquidity Pool (LP Locked)</span><b>30% (30B)</b></li>
-      <li><span>💎 Public Presale</span><b>25% (25B)</b></li>
-      <li><span>🌍 Ecosystem &amp; Airdrops</span><b>25% (25B)</b></li>
-      <li><span>🔒 Founder Vesting (3m cliff + 10%/mo)</span><b>15% (15B)</b></li>
-      <li><span>🔥 Strategic Reserve / Burn</span><b>5% (5B)</b></li>
-    </ul>
+    <button type="button" class="btn" id="buyBtn" style="width:100%;font-size:1rem;">Buy ADAM Now</button>
+    <button type="button" class="btn2" id="addBtn" style="width:100%;margin-top:8px;">+ Add ADAM to MetaMask</button>
+    <div id="msg">Ready</div>
   </div>
 
   <div class="foot">
@@ -112,5 +87,101 @@
     <a href="https://monadscan.com" target="_blank">Vesting</a>
   </div>
 </div>
+
+<script>
+(function() {
+  var TOKEN = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
+  var PRESALE = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
+  var msg = document.getElementById("msg");
+  var adamIn = document.getElementById("adamIn");
+  var monIn = document.getElementById("monIn");
+  var user = null;
+
+  function log(text, isErr) {
+    msg.style.color = isErr ? "#f87171" : "#34d399";
+    msg.textContent = text;
+  }
+
+  if (!window.ethereum) {
+    document.getElementById("chromeNotice").style.display = "block";
+    log("Open in MetaMask App to connect wallet", true);
+  }
+
+  document.getElementById("wpToggle").addEventListener("click", function() {
+    var box = document.getElementById("wpBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+  });
+
+  document.getElementById("wpClose").addEventListener("click", function() {
+    document.getElementById("wpBox").style.display = "none";
+  });
+
+  function syncFromAdam() {
+    monIn.value = Number(((parseFloat(adamIn.value) || 0) * 0.3).toFixed(4));
+  }
+  adamIn.addEventListener("input", syncFromAdam);
+  monIn.addEventListener("input", function() {
+    adamIn.value = Number(((parseFloat(monIn.value) || 0) / 0.3).toFixed(4));
+  });
+
+  document.getElementById("q1").addEventListener("click", function() { adamIn.value = 1000; syncFromAdam(); });
+  document.getElementById("q2").addEventListener("click", function() { adamIn.value = 10000; syncFromAdam(); });
+  document.getElementById("q3").addEventListener("click", function() { adamIn.value = 100000; syncFromAdam(); });
+  document.getElementById("q4").addEventListener("click", function() { adamIn.value = 1000000; syncFromAdam(); });
+
+  async function connect() {
+    if (!window.ethereum) {
+      log("No wallet detected. Tap Open in MetaMask App above.", true);
+      return;
+    }
+    try {
+      log("Connecting...");
+      var accs = await window.ethereum.request({ method: "eth_requestAccounts" });
+      user = accs.shift();
+      document.getElementById("connectBtn").textContent = user.slice(0, 6) + "..." + user.slice(-4);
+      var balHex = await window.ethereum.request({ method: "eth_getBalance", params: [user, "latest"] });
+      document.getElementById("balTxt").textContent = "Balance: " + (parseInt(balHex, 16) / 1e18).toFixed(3) + " MON";
+      log("Connected: " + user.slice(0, 6) + "..." + user.slice(-4));
+    } catch (e) {
+      log(e.message || "Connection failed", true);
+    }
+  }
+
+  document.getElementById("connectBtn").addEventListener("click", connect);
+
+  document.getElementById("buyBtn").addEventListener("click", async function() {
+    if (!user) { await connect(); if (!user) return; }
+    var a = parseFloat(adamIn.value);
+    var m = parseFloat(monIn.value);
+    if (!a || a < 1000 || a > 1000000) {
+      log("Enter between 1,000 and 1,000,000 ADAM.", true);
+      return;
+    }
+    try {
+      log("Confirm in MetaMask...");
+      var weiHex = "0x" + (Math.round(m * 1e9) * 1e9).toString(16);
+      var tx = await window.ethereum.request({
+        method: "eth_sendTransaction",
+        params: [{ from: user, to: PRESALE, value: weiHex, data: "0xd0febe4c" }]
+      });
+      log("Success! Tx: " + tx.slice(0, 12) + "...");
+    } catch (e) {
+      log(e.message || "Transaction cancelled", true);
+    }
+  });
+
+  document.getElementById("addBtn").addEventListener("click", async function() {
+    if (!window.ethereum) { log("Open in MetaMask App first.", true); return; }
+    try {
+      await window.ethereum.request({
+        method: "wallet_watchAsset",
+        params: { type: "ERC20", options: { address: TOKEN, symbol: "ADAM", decimals: 18 } }
+      });
+    } catch (e) {
+      log(e.message || "Could not add token", true);
+    }
+  });
+})();
+</script>
 </body>
 </html>
