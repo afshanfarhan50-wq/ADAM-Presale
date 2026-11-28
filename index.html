@@ -130,21 +130,22 @@ function setAmt(v) {
 
 function toWeiHex(monStr) {
   var parts = String(monStr).split(".");
-  var whole = parts[0] || "0";
-  var frac = (parts[1] || "").padEnd(18, "0").slice(0, 18);
+  var whole = parts.at(0) || "0";
+  var frac = (parts.at(1) || "").padEnd(18, "0").slice(0, 18);
   var wei = BigInt(whole) * BigInt("1000000000000000000") + BigInt(frac);
   return "0x" + wei.toString(16);
 }
 
 async function connectWallet() {
   if (!window.ethereum) {
-    say("Open https://github.io inside the MetaMask app browser.", true);
+    say("Redirecting to MetaMask app...", false);
+    window.location.href = "https://app.link";
     return;
   }
   try {
-    say("Requesting MetaMask account...");
+    say("Connecting to MetaMask...");
     var accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-    user = accounts[0];
+    user = accounts.at(0);
     document.getElementById("connBtn").textContent = user.slice(0,6) + "..." + user.slice(-4);
 
     try {
@@ -164,8 +165,10 @@ async function connectWallet() {
 
     var callData = "0x42e94c90000000000000000000000000" + user.slice(2).toLowerCase();
     var contribHex = await window.ethereum.request({ method: "eth_call", params: [{ to: PRESALE, data: callData }, "latest"] });
-    var contribMon = Number(BigInt(contribHex)) / 1e18;
-    document.getElementById("userBought").textContent = Math.floor(contribMon / 0.3).toLocaleString() + " ADAM";
+    if (contribHex && contribHex !== "0x") {
+      var contribMon = Number(BigInt(contribHex)) / 1e18;
+      document.getElementById("userBought").textContent = Math.floor(contribMon / 0.3).toLocaleString() + " ADAM";
+    }
 
     say("Connected to Monad Mainnet!");
   } catch (err) {
@@ -182,7 +185,3 @@ async function buyNow() {
     say("Confirm transaction in MetaMask...");
     var txHash = await window.ethereum.request({
       method: "eth_sendTransaction",
-      params: [{
-        from: user,
-        to: PRESALE,
-        value: toWeiHex(m),
