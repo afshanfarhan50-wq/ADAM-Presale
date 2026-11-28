@@ -38,11 +38,6 @@
     </div>
   </div>
 
-  <div id="chromeNotice" class="card" style="display:none; border-color:#f59e0b; text-align:center;">
-    <p style="margin:0 0 10px; font-size:0.88rem;">MetaMask not detected in this browser. Install MetaMask or open in the MetaMask mobile app:</p>
-    <a class="btn" href="https://app.link">Open in MetaMask App</a>
-  </div>
-
   <div id="wpBox">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong style="color:#34d399;font-size:1.1rem;">ADAM Whitepaper v1.1</strong>
@@ -111,9 +106,6 @@
       var found = window.ethereum.providers.find(function(p) { return p.isMetaMask && !p.isCoreWallet; });
       if (found) return found;
     }
-    if (window.ethereum && window.ethereum.isMetaMask && !window.ethereum.isCoreWallet) {
-      return window.ethereum;
-    }
     return window.ethereum || null;
   }
 
@@ -121,13 +113,6 @@
     msg.style.color = isErr ? "#f87171" : "#34d399";
     msg.textContent = text;
   }
-
-  setTimeout(function() {
-    if (!getProvider()) {
-      document.getElementById("chromeNotice").style.display = "block";
-      log("MetaMask not detected in this browser", true);
-    }
-  }, 300);
 
   document.getElementById("wpToggle").addEventListener("click", function() {
     var box = document.getElementById("wpBox");
@@ -154,8 +139,7 @@
   async function connect() {
     var eth = getProvider();
     if (!eth) {
-      document.getElementById("chromeNotice").style.display = "block";
-      log("MetaMask extension not found. Install MetaMask or use MetaMask App.", true);
+      log("MetaMask extension not found.", true);
       return;
     }
     try {
@@ -203,3 +187,23 @@
       });
       log("Success! Tx: " + tx.slice(0, 12) + "...");
     } catch (e) {
+      log(e.message || "Transaction cancelled", true);
+    }
+  });
+
+  document.getElementById("addBtn").addEventListener("click", async function() {
+    var eth = getProvider();
+    if (!eth) { log("MetaMask not found.", true); return; }
+    try {
+      await eth.request({
+        method: "wallet_watchAsset",
+        params: { type: "ERC20", options: { address: TOKEN, symbol: "ADAM", decimals: 18 } }
+      });
+    } catch (e) {
+      log(e.message || "Could not add token", true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
