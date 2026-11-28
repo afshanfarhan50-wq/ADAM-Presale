@@ -1,152 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADAM Token Presale | 1 ADAM = 0.3 MON</title>
-  <script src="https://cloudflare.com"></script>
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #131823;
-      --border: #242c3d;
-      --primary: #836ef9;
-      --primary-hover: #6c56e8;
-      --accent: #00e5a0;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
-    .container { max-width: 520px; width: 100%; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
-    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
-    .badge { background: rgba(131, 110, 249, 0.2); color: var(--primary); font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--primary); }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
-    .btn:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-ghost { background: #161c29; border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
-    .btn-ghost:hover { border-color: var(--primary); color: #fff; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); width: 100%; margin-top: 10px; }
-    .btn-outline:hover { border-color: var(--primary); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-    h1 { font-size: 1.6rem; margin-bottom: 8px; }
-    p.sub { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px; }
-    .stage-pill { display: inline-block; background: rgba(0, 229, 160, 0.12); color: var(--accent); border: 1px solid rgba(0, 229, 160, 0.3); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
-    .progress-wrap { margin-bottom: 20px; }
-    .progress-labels { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    .progress-bar { width: 100%; height: 12px; background: #1e2536; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.5s ease; }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .stat-box { background: #0e121b; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-val { font-size: 1rem; font-weight: 700; }
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    .input-box { display: flex; align-items: center; background: #0e121b; border: 1px solid var(--border); border-radius: 10px; padding: 4px 12px; }
-    .input-box input { width: 100%; background: transparent; border: none; color: var(--text); font-size: 1.1rem; padding: 10px 0; outline: none; }
-    .input-box span { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
-    .quick-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-    .quick-btns button { background: #1c2333; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; line-height: 1.3; }
-    .quick-btns button:hover { border-color: var(--primary); }
-    .status-msg { margin-top: 14px; font-size: 0.88rem; text-align: center; min-height: 20px; word-break: break-word; }
-    .tokenomics li { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; gap: 8px; }
-    .tokenomics li:last-child { border-bottom: none; }
-    .tokenomics li small { display: block; color: var(--muted); font-size: 0.76rem; }
-    .dist-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 14px; gap: 2px; }
-    footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 12px; line-height: 1.8; }
-    footer a, footer button.link-btn { color: var(--primary); text-decoration: none; background: none; border: none; font-size: 0.8rem; cursor: pointer; }
-
-    /* Whitepaper Pop-up Modal */
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 9999; overflow-y: auto; padding: 20px 14px; }
-    .modal-box { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; line-height: 1.65; }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
-    .wp-section { margin-bottom: 18px; }
-    .wp-section h3 { color: var(--accent); font-size: 1.05rem; margin-bottom: 6px; }
-    .wp-section p, .wp-section li { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 6px; }
-    .wp-section ul { margin-left: 18px; }
-    .wp-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 10px 0; }
-    .wp-table th, .wp-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
-    .wp-table th { color: var(--muted); background: #0e121b; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ADAM Token Presale | 1 ADAM = 0.3 MON</title>
+<style>
+:root{--bg:#0b0e14;--card:#131823;--border:#242c3d;--primary:#836ef9;--accent:#00e5a0;--text:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
+.container{max-width:500px;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.logo{font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.badge{background:rgba(131,110,249,.2);color:var(--primary);font-size:.72rem;padding:4px 9px;border-radius:99px;border:1px solid var(--primary)}
+.actions{display:flex;gap:8px}
+.btn{background:var(--primary);color:#fff;border:none;padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.88rem}
+.btn-ghost{background:#161c29;border:1px solid var(--border);color:var(--text);padding:10px 13px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.88rem}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);width:100%;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+h1{font-size:1.5rem;margin-bottom:8px}
+.sub{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:16px}
+.pill{display:inline-block;background:rgba(0,229,160,.12);color:var(--accent);border:1px solid rgba(0,229,160,.3);padding:5px 11px;border-radius:8px;font-size:.82rem;font-weight:700;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:#0e121b;border:1px solid var(--border);border-radius:10px;padding:11px}
+.stat small{color:var(--muted);font-size:.76rem;display:block;margin-bottom:3px}
+.field{margin-bottom:12px}
+.field label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:5px}
+.box{display:flex;align-items:center;background:#0e121b;border:1px solid var(--border);border-radius:10px;padding:4px 12px}
+.box input{width:100%;background:transparent;border:none;color:var(--text);font-size:1.1rem;font-weight:700;padding:9px 0;outline:none}
+.box span{color:var(--muted);font-weight:700;font-size:.88rem}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.quick button{background:#1c2333;border:1px solid var(--border);color:var(--text);padding:8px 4px;border-radius:8px;cursor:pointer;font-size:.76rem;font-weight:600}
+.status{margin-top:12px;font-size:.86rem;text-align:center;color:var(--accent);min-height:20px;word-break:break-word}
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.list li:last-child{border:none}
+footer{text-align:center;font-size:.76rem;color:var(--muted);line-height:1.7;word-break:break-all}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:20px 14px;overflow-y:auto}
+.modal-box{max-width:540px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;line-height:1.6}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px}
+.modal-box h3{color:var(--accent);font-size:1rem;margin:12px 0 4px}
+.modal-box p,.modal-box li{color:#cbd5e1;font-size:.88rem}
+</style>
 </head>
 <body>
-
 <div class="container">
   <header>
     <div class="logo">ADAM <span class="badge">Monad Mainnet</span></div>
-    <div class="header-actions">
-      <button type="button" id="wpOpenBtn" class="btn-ghost" onclick="toggleWhitepaper(true)">Whitepaper</button>
-      <button type="button" id="connectBtn" class="btn" onclick="connectWallet()">Connect MetaMask</button>
+    <div class="actions">
+      <button type="button" class="btn-ghost" onclick="toggleWP(true)">Whitepaper</button>
+      <button type="button" id="connectBtn" class="btn" onclick="connectWallet()">Connect Wallet</button>
     </div>
   </header>
 
   <div class="card">
-    <div class="stage-pill" id="stageBadge">Presale Live • 1 ADAM = 0.3 MON</div>
+    <div class="pill">Presale Live • 1 ADAM = 0.3 MON</div>
     <h1>Join the ADAM Presale</h1>
-    <p class="sub">Min Purchase: <strong>1,000 ADAM (300 MON)</strong> • Max Purchase: <strong>1M ADAM (300K MON)</strong>. Tokens are sent directly to your wallet upon purchase.</p>
+    <p class="sub">Min: <strong>1,000 ADAM (300 MON)</strong> • Max: <strong>1M ADAM (300K MON)</strong></p>
 
-    <div class="progress-wrap">
-      <div class="progress-labels">
-        <span>Sold: <strong id="soldAdamText">0</strong> / 25B ADAM</span>
-        <span id="percentText">0%</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+    <div class="grid">
+      <div class="stat"><small>Presale Price</small><strong>0.3 MON / ADAM</strong></div>
+      <div class="stat"><small>Your Purchased</small><strong id="userBought">0 ADAM</strong></div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-label">Presale Price</div>
-        <div class="stat-val" id="rateDisplay">0.3 MON / ADAM</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Your Purchased ADAM</div>
-        <div class="stat-val" id="userAdamDisplay">0 ADAM</div>
-      </div>
+    <div class="field">
+      <label><span>ADAM Amount (Min 1,000)</span><span style="color:var(--accent)">Max: 1,000,000 ADAM</span></label>
+      <div class="box"><input type="number" id="adamIn" value="1000" min="1000" max="1000000" oninput="syncMon()"><span>ADAM</span></div>
     </div>
 
-    <div class="input-group">
-      <label>
-        <span>Amount of ADAM to Buy (Min 1,000)</span>
-        <span style="color: var(--accent);">Max: 1M (1,000,000) ADAM</span>
-      </label>
-      <div class="input-box">
-        <input type="number" id="adamInput" placeholder="1000" min="1000" max="1000000" step="100" value="1000" oninput="onAdamChange()" />
-        <span>ADAM</span>
-      </div>
+    <div class="field">
+      <label><span>Cost in MON</span><span>1 ADAM = 0.3 MON</span></label>
+      <div class="box"><input type="number" id="monIn" value="300" step="any" oninput="syncAdam()"><span>MON</span></div>
     </div>
 
-    <div class="quick-btns">
-      <button type="button" onclick="setAdamAmount(1000)">1,000 ADAM<br><small style="color:var(--accent)">300 MON</small></button>
-      <button type="button" onclick="setAdamAmount(10000)">10,000 ADAM<br><small style="color:var(--accent)">3,000 MON</small></button>
-      <button type="button" onclick="setAdamAmount(100000)">100K ADAM<br><small style="color:var(--accent)">30,000 MON</small></button>
-      <button type="button" onclick="setAdamAmount(1000000)">1M (Max)<br><small style="color:var(--accent)">300K MON</small></button>
+    <div class="quick">
+      <button type="button" onclick="setAmt(1000)">Min<br>1,000</button>
+      <button type="button" onclick="setAmt(10000)">10,000<br>ADAM</button>
+      <button type="button" onclick="setAmt(100000)">100,000<br>ADAM</button>
+      <button type="button" onclick="setAmt(1000000)">Max<br>1M</button>
     </div>
 
-    <div class="input-group">
-      <label>
-        <span>Total Cost (MON)</span>
-        <span id="monBalance">Balance: -- MON</span>
-      </label>
-      <div class="input-box">
-        <input type="number" id="monInput" placeholder="300" min="300" max="300000" step="0.3" value="300" oninput="onMonChange()" />
-        <span>MON</span>
-      </div>
-    </div>
-
-    <button type="button" id="buyBtn" class="btn" style="width: 100%; font-size: 1.05rem;" onclick="buyTokens()">Buy ADAM Tokens</button>
-    <button type="button" class="btn btn-outline" onclick="addTokenToMetaMask()">+ Add ADAM Token to MetaMask</button>
-
-    <div class="status-msg" id="statusMsg"></div>
+    <button type="button" class="btn" style="width:100%;padding:13px;font-size:1rem" onclick="buyAdam()">Buy ADAM Now</button>
+    <button type="button" class="btn btn-outline" onclick="addToken()">+ Add ADAM Token to MetaMask</button>
+    <div class="status" id="status"></div>
   </div>
 
   <div class="card">
-    <h2 style="font-size: 1.1rem; margin-bottom: 12px;">ADAM Token Distribution (100B Supply)</h2>
-    <div class="dist-bar">
-      <div style="width: 30%; background: #836ef9;" title="30% DEX Liquidity Pool"></div>
-      <div style="width: 25%; background: #00e5a0;" title="25% Public Presale"></div>
-      <div style="width: 25%; background: #38bdf8;" title="25% Ecosystem & Airdrops"></div>
-      <div style="width: 15%; background: #f59e0b;" title="15% Founder Vesting"></div>
+    <h3 style="margin-bottom:10px;font-size:1rem">Tokenomics (100B Total Supply)</h3>
+    <ul class="list">
+      <li><span>Locked Allocation (6 Months)</span><strong>50% (50B)</strong></li>
+      <li><span>DEX Liquidity & Ecosystem</span><strong>20% (20B)</strong></li>
+      <li><span>Public Presale</span><strong>15% (15B)</strong></li>
+      <li><span>Founder / Team Wallet</span><strong>15% (15B)</strong></li>
+    </ul>
+  </div>
+
+  <footer>
+    Presale: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27<br>
+    Token: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb
+  </footer>
+</div>
+
+<div class="modal" id="wpModal" onclick="if(event.target===this)toggleWP(false)">
+  <div class="modal-box">
+    <div class="modal-head"><h2>ADAM Whitepaper</h2><button type="button" class="btn-ghost" onclick="toggleWP(false)">Close</button></div>
+    <h3>1. Overview</h3>
+    <p>ADAM is an ERC-20 token on Monad Mainnet (Chain ID 143) with a fixed supply of 100,000,000,000 (100B) ADAM.</p>
+    <h3>2. Presale Terms</h3>
+    <p>Price: 1 ADAM = 0.3 MON • Min Buy: 1,000 ADAM • Max Buy: 1,000,000 ADAM.</p>
+    <p>Presale Contract: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27</p>
+    <p>Token Contract: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb</p>
+    <h3>3. Allocation</h3>
+    <p>50% Locked (6 months) • 20% Liquidity & Community • 15% Public Presale • 15% Founder.</p>
+  </div>
+</div>
+
+<script>
+var TOKEN="0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
+var PRESALE="0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
+var RATE=0.3,user=null,bought=0;
+
+function toggleWP(o){document.getElementById("wpModal").style.display=o?"block":"none"}
+function syncMon(){var a=parseFloat(document.getElementById("adamIn").value)||0;document.getElementById("monIn").value=+(a*RATE).toFixed(4)}
+function syncAdam(){var m=parseFloat(document.getElementById("monIn").value)||0;document.getElementById("adamIn").value=+(m/RATE).toFixed(2)}
+function setAmt(v){document.getElementById("adamIn").value=v;syncMon()}
+
+async function connectWallet(){
+  var st=document.getElementById("status"),btn=document.getElementById("connectBtn");
+  if(!window.ethereum){window.location.href="https://app.link"+window.location.href.replace(/^https?:\/\//,"");return null}
+  try{
+    var accs=await window.ethereum.request({method:"eth_requestAccounts"});
+    try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x8f"}]})}
+    catch(e){if(e&&e.code===4902)await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x8f",chainName:"Monad Mainnet",nativeCurrency:{name:"MON",symbol:"MON",decimals:18},rpcUrls:["https://monad.xyz"],blockExplorerUrls:["https://monadvision.com"]}]})}
+    user=accs[0];
+    btn.textContent=user.slice(0,6)+"..."+user.slice(-4);
+    st.textContent="Connected: "+btn.textContent;
+    return user;
+  }catch(e){st.textContent="Connection cancelled.";return null}
+}
+
+async function addToken(){
+  var st=document.getElementById("status");
+  if(!window.ethereum){window.location.href="https://app.link"+window.location.href.replace(/^https?:\/\//,"");return}
+  try{
+    if(!user)await connectWallet();
+    await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"ADAM",decimals:18}}});
+    st.textContent="ADAM token added to wallet!";
+  }catch(e){st.textContent="Could not add token."}
+}
+
+async function buyAdam(){
+  var st=document.getElementById("status");
+  if(!user){var a=await connectWallet();if(!a)return}
+  var adam=parseFloat(document.getElementById("adamIn").value)||0;
+  var mon=parseFloat(document.getElementById("monIn").value)||0;
+  if(adam<1000||adam>1000000){st.textContent="Enter between 1,000 and 1,000,000 ADAM.";return}
+  var hexWei="0x"+BigInt(Math.round(mon*1e18)).toString(16);
+  try{
+    st.textContent="Confirm transaction in MetaMask...";
+    var tx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:user,to:PRESALE,value:hexWei}]});
+    bought+=adam;
+    document.getElementById("userBought").textContent=bought.toLocaleString()+" ADAM";
+    st.textContent="Sent! Tx: "+tx.slice(0,12)+"...";
+  }catch(e){st.textContent="Transaction cancelled or failed."}
+}
+</script>
+</body>
+</html>
