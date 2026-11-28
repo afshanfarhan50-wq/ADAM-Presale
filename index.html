@@ -98,7 +98,6 @@
   var user = null;
   var mmProvider = null;
 
-  // EIP-6963 & multi-provider detection to prioritize MetaMask over Core Wallet
   window.addEventListener("eip6963:announceProvider", function(event) {
     if (event.detail && event.detail.info && event.detail.info.rdns === "io.metamask") {
       mmProvider = event.detail.provider;
@@ -202,3 +201,5 @@
         method: "eth_sendTransaction",
         params: [{ from: user, to: PRESALE, value: weiHex, data: "0xd0febe4c" }]
       });
+      log("Success! Tx: " + tx.slice(0, 12) + "...");
+    } catch (e) {
