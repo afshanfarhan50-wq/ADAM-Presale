@@ -3,207 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADAM Presale</title>
+<title>ADAM Token Presale | Monad Mainnet</title>
 <style>
-  body { background:#0b0e14; color:#f1f5f9; font-family:sans-serif; margin:0; padding:18px 14px; display:flex; justify-content:center; }
-  .wrap { max-width:480px; width:100%; }
-  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
-  .logo { font-size:1.3rem; font-weight:800; }
-  .btn { background:#836ef9; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.88rem; text-decoration:none; display:inline-block; }
-  .btn2 { background:#161c29; color:#f1f5f9; border:1px solid #2d3748; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; font-size:0.88rem; text-decoration:none; display:inline-block; }
-  .card { background:#131823; border:1px solid #242c3d; border-radius:16px; padding:20px; margin-bottom:16px; }
-  .pill { display:inline-block; background:#064e3b; color:#34d399; padding:5px 10px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-bottom:10px; }
-  h1 { font-size:1.45rem; margin:0 0 8px; }
-  p.muted { color:#94a3b8; font-size:0.88rem; margin:0 0 14px; }
-  label { display:flex; justify-content:space-between; font-size:0.8rem; color:#94a3b8; margin-bottom:4px; }
-  .inp { display:flex; align-items:center; background:#0e121b; border:1px solid #242c3d; border-radius:10px; padding:4px 12px; margin-bottom:12px; }
-  .inp input { width:100%; background:transparent; border:none; color:#fff; font-size:1.05rem; padding:8px 0; outline:none; }
-  .qbtns { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
-  .qbtns button { background:#1c2333; border:1px solid #2d3748; color:#fff; padding:7px 2px; border-radius:8px; font-size:0.75rem; cursor:pointer; }
-  #msg { margin-top:12px; text-align:center; font-size:0.88rem; font-weight:700; color:#34d399; word-break:break-word; }
-  #wpBox { display:none; background:#131823; border:2px solid #836ef9; border-radius:16px; padding:18px; margin-bottom:16px; }
-  ul.dist { list-style:none; padding:0; margin:8px 0 0; }
-  ul.dist li { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #242c3d; font-size:0.85rem; }
-  .foot { text-align:center; font-size:0.78rem; color:#94a3b8; }
-  .foot a { color:#836ef9; text-decoration:none; }
+  :root {
+    --bg: #07090f;
+    --card: rgba(17, 22, 36, 0.92);
+    --border: rgba(131, 110, 249, 0.25);
+    --primary: #836ef9;
+    --accent: #00f5a0;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body {
+    background: radial-gradient(circle at 20% 10%, rgba(131,110,249,0.22), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0,245,160,0.14), transparent 40%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px 14px 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap { max-width: 520px; width: 100%; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 8px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; }
+  .coin-icon {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #836ef9, #00f5a0);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: #07090f; font-size: 1rem;
+    box-shadow: 0 0 16px rgba(131,110,249,0.6);
+  }
+  .tag { background: rgba(131,110,249,0.18); color: #c4b5fd; font-size: 0.72rem; padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(131,110,249,0.5); }
+  .btn {
+    background: linear-gradient(135deg, #836ef9, #6347f5);
+    color: #fff; border: none; padding: 10px 16px; border-radius: 12px;
+    font-weight: 700; cursor: pointer; font-size: 0.88rem; transition: 0.2s;
+    box-shadow: 0 4px 15px rgba(131,110,249,0.35);
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(131,110,249,0.55); }
+  .btn2 {
+    background: rgba(255,255,255,0.04); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12); padding: 10px 14px;
+    border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.88rem; transition: 0.2s;
+  }
+  .btn2:hover { border-color: var(--primary); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 22px; margin-bottom: 18px;
+    backdrop-filter: blur(12px); box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+  }
+  .live-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,245,160,0.12); color: var(--accent);
+    padding: 5px 11px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+    border: 1px solid rgba(0,245,160,0.3);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+  h1 { font-size: 1.65rem; margin-bottom: 6px; background: linear-gradient(90deg, #fff, #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  p.muted { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; line-height: 1.5; }
+
+  .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+  .tbox { background: #0b0f19; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 4px; text-align: center; }
+  .tbox b { display: block; font-size: 1.2rem; color: var(--accent); }
+  .tbox span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .prog-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+  .prog-track { height: 10px; background: #0b0f19; border-radius: 99px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.06); }
+  .prog-fill { height: 100%; width: 2%; background: linear-gradient(90deg, #836ef9, #00f5a0); border-radius: 99px; transition: width 0.5s; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .box { background: #0b0f19; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 11px; }
+  .box small { color: var(--muted); display: block; font-size: 0.74rem; margin-bottom: 3px; }
+  .box b { font-size: 0.98rem; }
+
+  label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+  .inp { display: flex; align-items: center; background: #0b0f19; border: 1px solid rgba(131,110,249,0.35); border-radius: 12px; padding: 4px 14px; margin-bottom: 12px; }
+  .inp input { width: 100%; background: transparent; border: none; color: #fff; font-size: 1.1rem; font-weight: 700; padding: 9px 0; outline: none; }
+  .qbtns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+  .qbtns button { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 2px; border-radius: 10px; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
+  .qbtns button:hover { border-color: var(--accent); color: var(--accent); }
+  #msg { margin-top: 12px; text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--accent); word-break: break-word; min-height: 20px; }
+
+  .bar-multi { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0 14px; gap: 2px; }
+  ul.dist { list-style: none; }
+  ul.dist li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.85rem; }
+  ul.dist li:last-child { border-bottom: none; }
+  .c-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+
+  .copy-row { display: flex; justify-content: space-between; align-items: center; background: #0b0f19; padding: 9px 12px; border-radius: 10px; margin-top: 8px; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.06); }
+  .copy-btn { background: rgba(131,110,249,0.2); color: #c4b5fd; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 700; }
+
+  details { background: #0b0f19; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 11px 14px; margin-top: 8px; }
+  summary { font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #e2e8f0; }
+  details p { color: var(--muted); font-size: 0.82rem; margin-top: 8px; line-height: 1.5; }
+
+  #wpBox { display: none; background: #111624; border: 2px solid var(--primary); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+  .foot { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+  .foot a { color: #a5b4fc; text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="logo">ADAM • Monad</div>
-    <div>
+    <div class="logo"><div class="coin-icon">A</div> ADAM <span class="tag">Monad</span></div>
+    <div style="display:flex;gap:6px;">
       <button type="button" class="btn2" id="wpToggle">Whitepaper</button>
       <button type="button" class="btn" id="connectBtn">Connect MetaMask</button>
     </div>
   </div>
 
   <div id="wpBox">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="color:#34d399;font-size:1.1rem;">ADAM Whitepaper v1.1</strong>
-      <button type="button" class="btn2" id="wpClose">Close</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="color:#00f5a0;font-size:1.1rem;">ADAM Whitepaper v1.1</strong>
+      <button type="button" class="btn2" id="wpClose">Close ✕</button>
     </div>
-    <p style="font-size:0.86rem;color:#cbd5e1;">Fixed supply of 100,000,000,000 ADAM (100B) on Monad Mainnet (Chain ID 143).</p>
+    <p style="font-size:0.86rem;color:#cbd5e1;margin-bottom:10px;">Fixed non-mintable supply of <b>100,000,000,000 ADAM (100B)</b> deployed natively on Monad Mainnet (Chain ID 143).</p>
     <ul class="dist">
-      <li><span>DEX Liquidity Pool (LP Locked)</span><b>30% (30B)</b></li>
-      <li><span>Public Presale (0.3 MON/ADAM)</span><b>25% (25B)</b></li>
-      <li><span>Ecosystem &amp; Airdrops</span><b>25% (25B)</b></li>
-      <li><span>Founder Vesting (3m cliff + 10%/mo)</span><b>15% (15B)</b></li>
-      <li><span>Strategic Reserve / Burn</span><b>5% (5B)</b></li>
+      <li><span><i class="c-dot" style="background:#836ef9;"></i>DEX Liquidity Pool (LP Locked)</span><b>30% (30B)</b></li>
+      <li><span><i class="c-dot" style="background:#00f5a0;"></i>Public Presale (0.3 MON/ADAM)</span><b>25% (25B)</b></li>
+      <li><span><i class="c-dot" style="background:#38bdf8;"></i>Ecosystem, Airdrops &amp; Listings</span><b>25% (25B)</b></li>
+      <li><span><i class="c-dot" style="background:#f59e0b;"></i>Founder Vesting (3m cliff + 10%/mo)</span><b>15% (15B)</b></li>
+      <li><span><i class="c-dot" style="background:#f43f5e;"></i>Strategic Reserve / Burn</span><b>5% (5B)</b></li>
     </ul>
   </div>
 
   <div class="card">
-    <div class="pill">1 ADAM = 0.3 MON</div>
-    <h1>Buy ADAM Tokens</h1>
-    <p class="muted">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
+    <div class="live-bar">
+      <div class="pill"><span class="dot"></span> PRESALE LIVE</div>
+      <span style="font-size:0.78rem;color:var(--muted);">1 ADAM = <b style="color:#fff;">0.3 MON</b></span>
+    </div>
+    <h1>Early Access to ADAM</h1>
+    <p class="muted">Join the Monad community presale. Instant on-chain token delivery with locked liquidity &amp; vested founder tokens.</p>
 
-    <label><span>ADAM Amount</span><span>1,000 – 1,000,000</span></label>
-    <div class="inp"><input type="number" id="adamIn" value="1000"><b>ADAM</b></div>
-
-    <div class="qbtns">
-      <button type="button" id="q1">1,000</button>
-      <button type="button" id="q2">10,000</button>
-      <button type="button" id="q3">100K</button>
-      <button type="button" id="q4">1M Max</button>
+    <div class="timer">
+      <div class="tbox"><b id="dVal">14</b><span>Days</span></div>
+      <div class="tbox"><b id="hVal">18</b><span>Hours</span></div>
+      <div class="tbox"><b id="mVal">45</b><span>Mins</span></div>
+      <div class="tbox"><b id="sVal">30</b><span>Secs</span></div>
     </div>
 
-    <label><span>Pay in MON</span><span id="balTxt">Balance: --</span></label>
-    <div class="inp"><input type="number" id="monIn" value="300"><b>MON</b></div>
+    <div class="prog-head">
+      <span>Presale Allocation: <b style="color:#fff;">25B ADAM</b></span>
+      <span id="raisedTxt">0 MON Raised</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progBar"></div></div>
 
-    <button type="button" class="btn" id="buyBtn" style="width:100%;font-size:1rem;">Buy ADAM Now</button>
-    <button type="button" class="btn2" id="addBtn" style="width:100%;margin-top:8px;">+ Add ADAM to MetaMask</button>
-    <div id="msg">Ready</div>
-  </div>
+    <div class="grid">
+      <div class="box"><small>Min / Max Buy</small><b>1K – 1M ADAM</b></div>
+      <div class="box"><small>Your Purchased</small><b id="userBought">0 ADAM</b></div>
+    </div>
 
-  <div class="foot">
-    <a href="https://monadscan.com" target="_blank">Token</a> •
-    <a href="https://monadscan.com" target="_blank">Presale</a> •
-    <a href="https://monadscan.com" target="_blank">Vesting</a>
-  </div>
-</div>
+    <label><span>You Receive (ADAM)</span><span>1,000 – 1,000,000</span></label>
+    <div class="inp"><input type="number" id="adamIn" value="1000"><b style="color:#a5b4fc;">ADAM</b></div>
 
-<script>
-(function() {
-  var TOKEN = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
-  var PRESALE = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
-  var msg = document.getElementById("msg");
-  var adamIn = document.getElementById("adamIn");
-  var monIn = document.getElementById("monIn");
-  var user = null;
-  var mmProvider = null;
-
-  window.addEventListener("eip6963:announceProvider", function(event) {
-    if (event.detail && event.detail.info && event.detail.info.rdns === "io.metamask") {
-      mmProvider = event.detail.provider;
-    }
-  });
-  window.dispatchEvent(new Event("eip6963:requestProvider"));
-
-  function getProvider() {
-    if (mmProvider) return mmProvider;
-    if (window.ethereum && Array.isArray(window.ethereum.providers)) {
-      var found = window.ethereum.providers.find(function(p) { return p.isMetaMask && !p.isCoreWallet; });
-      if (found) return found;
-    }
-    return window.ethereum || null;
-  }
-
-  function log(text, isErr) {
-    msg.style.color = isErr ? "#f87171" : "#34d399";
-    msg.textContent = text;
-  }
-
-  document.getElementById("wpToggle").addEventListener("click", function() {
-    var box = document.getElementById("wpBox");
-    box.style.display = (box.style.display === "block") ? "none" : "block";
-  });
-
-  document.getElementById("wpClose").addEventListener("click", function() {
-    document.getElementById("wpBox").style.display = "none";
-  });
-
-  function syncFromAdam() {
-    monIn.value = Number(((parseFloat(adamIn.value) || 0) * 0.3).toFixed(4));
-  }
-  adamIn.addEventListener("input", syncFromAdam);
-  monIn.addEventListener("input", function() {
-    adamIn.value = Number(((parseFloat(monIn.value) || 0) / 0.3).toFixed(4));
-  });
-
-  document.getElementById("q1").addEventListener("click", function() { adamIn.value = 1000; syncFromAdam(); });
-  document.getElementById("q2").addEventListener("click", function() { adamIn.value = 10000; syncFromAdam(); });
-  document.getElementById("q3").addEventListener("click", function() { adamIn.value = 100000; syncFromAdam(); });
-  document.getElementById("q4").addEventListener("click", function() { adamIn.value = 1000000; syncFromAdam(); });
-
-  async function connect() {
-    var eth = getProvider();
-    if (!eth) {
-      log("MetaMask extension not found.", true);
-      return;
-    }
-    try {
-      log("Connecting MetaMask...");
-      var accs = await eth.request({ method: "eth_requestAccounts" });
-      user = accs.shift();
-      document.getElementById("connectBtn").textContent = user.slice(0, 6) + "..." + user.slice(-4);
-
-      try {
-        await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x8f" }] });
-      } catch (swErr) {
-        if (swErr.code === 4902) {
-          await eth.request({
-            method: "wallet_addEthereumChain",
-            params: [{ chainId: "0x8f", chainName: "Monad Mainnet", nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 }, rpcUrls: ["https://monad.xyz"], blockExplorerUrls: ["https://monadscan.com"] }]
-          });
-        }
-      }
-
-      var balHex = await eth.request({ method: "eth_getBalance", params: [user, "latest"] });
-      document.getElementById("balTxt").textContent = "Balance: " + (parseInt(balHex, 16) / 1e18).toFixed(3) + " MON";
-      log("Connected to Monad: " + user.slice(0, 6) + "..." + user.slice(-4));
-    } catch (e) {
-      log(e.message || "Connection failed", true);
-    }
-  }
-
-  document.getElementById("connectBtn").addEventListener("click", connect);
-
-  document.getElementById("buyBtn").addEventListener("click", async function() {
-    var eth = getProvider();
-    if (!user) { await connect(); if (!user) return; }
-    var a = parseFloat(adamIn.value);
-    var m = parseFloat(monIn.value);
-    if (!a || a < 1000 || a > 1000000) {
-      log("Enter between 1,000 and 1,000,000 ADAM.", true);
-      return;
-    }
-    try {
-      log("Confirm in MetaMask...");
-      var weiHex = "0x" + (Math.round(m * 1e9) * 1e9).toString(16);
-      var tx = await eth.request({
-        method: "eth_sendTransaction",
-        params: [{ from: user, to: PRESALE, value: weiHex, data: "0xd0febe4c" }]
-      });
-      log("Success! Tx: " + tx.slice(0, 12) + "...");
-    } catch (e) {
-      log(e.message || "Transaction cancelled", true);
-    }
-  });
-
-  document.getElementById("addBtn").addEventListener("click", async function() {
-    var eth = getProvider();
-    if (!eth) { log("MetaMask not found.", true); return; }
-    try {
-      await eth.request({
-        method: "wallet_watchAsset",
-        params: { type: "ERC20", options: { address: TOKEN, symbol: "ADAM", decimals: 18 } }
-      });
-    } catch (e) {
-      log(e.message || "Could not add token", true);
-    }
-  });
-})();
-</script>
-</body>
-</html>
+    <div class="qbtns">
+      <button type="button" id="q1">1,000<br><small style="color:#94a3b8;">300 MON</small></button>
