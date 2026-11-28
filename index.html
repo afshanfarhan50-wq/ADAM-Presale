@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADAM Presale | 1 ADAM = 0.3 MON</title>
-<script src="https://jsdelivr.net"></script>
 <style>
   body { background:#0b0e14; color:#f1f5f9; font-family:sans-serif; margin:0; padding:20px 14px; display:flex; justify-content:center; }
   .wrap { max-width:500px; width:100%; }
@@ -26,7 +25,7 @@
   .inp input { width:100%; background:transparent; border:none; color:#fff; font-size:1.05rem; padding:9px 0; outline:none; }
   .qbtns { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
   .qbtns button { background:#1c2333; border:1px solid #2d3748; color:#fff; padding:7px 2px; border-radius:8px; font-size:0.75rem; cursor:pointer; }
-  #msg { margin-top:12px; text-align:center; font-size:0.88rem; font-weight:600; min-height:20px; color:#34d399; }
+  #msg { margin-top:12px; text-align:center; font-size:0.9rem; font-weight:700; min-height:22px; color:#34d399; word-break:break-word; }
   ul.dist { list-style:none; padding:0; margin:10px 0 0; }
   ul.dist li { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #242c3d; font-size:0.86rem; }
   ul.dist li:last-child { border-bottom:none; }
@@ -116,9 +115,7 @@
 <script>
 var TOKEN = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
 var PRESALE = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
-var ABI = ["function buyTokens() external payable", "function contributions(address) external view returns (uint256)"];
-var signer = null;
-var contract = null;
+var user = null;
 
 function say(t, err) {
   var m = document.getElementById("msg");
@@ -131,50 +128,61 @@ function setAmt(v) {
   document.getElementById("monIn").value = Number((v * 0.3).toFixed(4));
 }
 
+function toWeiHex(monStr) {
+  var parts = String(monStr).split(".");
+  var whole = parts[0] || "0";
+  var frac = (parts[1] || "").padEnd(18, "0").slice(0, 18);
+  var wei = BigInt(whole) * BigInt("1000000000000000000") + BigInt(frac);
+  return "0x" + wei.toString(16);
+}
+
 async function connectWallet() {
-  if (typeof window.ethereum === "undefined") {
+  if (!window.ethereum) {
     say("Open https://github.io inside the MetaMask app browser.", true);
     return;
   }
   try {
-    say("Connecting to MetaMask...");
+    say("Requesting MetaMask account...");
+    var accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    user = accounts[0];
+    document.getElementById("connBtn").textContent = user.slice(0,6) + "..." + user.slice(-4);
+
     try {
       await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x8f" }] });
     } catch (e) {
       if (e.code === 4902) {
-        await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x8f", chainName: "Monad Mainnet", nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 }, rpcUrls: ["https://monad.xyz"], blockExplorerUrls: ["https://monadscan.com"] }] });
+        await window.ethereum.request({
+          method: "wallet_addEthereumChain",
+          params: [{ chainId: "0x8f", chainName: "Monad Mainnet", nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 }, rpcUrls: ["https://monad.xyz"], blockExplorerUrls: ["https://monadscan.com"] }]
+        });
       }
     }
-    var provider = new ethers.BrowserProvider(window.ethereum);
-    await provider.send("eth_requestAccounts", []);
-    signer = await provider.getSigner();
-    var user = await signer.getAddress();
-    document.getElementById("connBtn").textContent = user.slice(0,6) + "..." + user.slice(-4);
-    var bal = await provider.getBalance(user);
-    document.getElementById("balTxt").textContent = "Balance: " + parseFloat(ethers.formatEther(bal)).toFixed(3) + " MON";
-    contract = new ethers.Contract(PRESALE, ABI, signer);
-    var c = await contract.contributions(user);
-    document.getElementById("userBought").textContent = Math.floor(parseFloat(ethers.formatEther(c)) / 0.3).toLocaleString() + " ADAM";
+
+    var balHex = await window.ethereum.request({ method: "eth_getBalance", params: [user, "latest"] });
+    var balMon = Number(BigInt(balHex)) / 1e18;
+    document.getElementById("balTxt").textContent = "Balance: " + balMon.toFixed(3) + " MON";
+
+    var callData = "0x42e94c90000000000000000000000000" + user.slice(2).toLowerCase();
+    var contribHex = await window.ethereum.request({ method: "eth_call", params: [{ to: PRESALE, data: callData }, "latest"] });
+    var contribMon = Number(BigInt(contribHex)) / 1e18;
+    document.getElementById("userBought").textContent = Math.floor(contribMon / 0.3).toLocaleString() + " ADAM";
+
     say("Connected to Monad Mainnet!");
   } catch (err) {
-    say(err.reason || err.message || "Connection failed", true);
+    say(err.message || "Connection rejected", true);
   }
 }
 
 async function buyNow() {
-  if (!signer) { await connectWallet(); if (!signer) return; }
+  if (!user) { await connectWallet(); if (!user) return; }
   var a = parseFloat(document.getElementById("adamIn").value);
-  var m = parseFloat(document.getElementById("monIn").value);
+  var m = document.getElementById("monIn").value;
   if (!a || a < 1000 || a > 1000000) { say("Enter between 1,000 and 1,000,000 ADAM.", true); return; }
   try {
     say("Confirm transaction in MetaMask...");
-    var tx = await contract.buyTokens({ value: ethers.parseEther(m.toString()) });
-    say("Waiting for confirmation...");
-    await tx.wait();
-    say("Success! " + a.toLocaleString() + " ADAM sent to your wallet.");
-  } catch (err) {
-    say(err.reason || err.shortMessage || err.message || "Transaction failed", true);
-  }
-}
-
-async function addToken() {
+    var txHash = await window.ethereum.request({
+      method: "eth_sendTransaction",
+      params: [{
+        from: user,
+        to: PRESALE,
+        value: toWeiHex(m),
