@@ -10,7 +10,7 @@
   .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:8px; }
   .logo { font-size:1.35rem; font-weight:800; }
   .tag { background:#1e1b4b; color:#a5b4fc; font-size:0.75rem; padding:3px 9px; border-radius:99px; border:1px solid #6366f1; }
-  .btn { background:#836ef9; color:#fff; border:none; padding:10px 15px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.9rem; text-decoration:none; display:inline-block; }
+  .btn { background:#836ef9; color:#fff; border:none; padding:10px 15px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.9rem; }
   .btn2 { background:#161c29; color:#f1f5f9; border:1px solid #2d3748; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; font-size:0.9rem; }
   .card { background:#131823; border:1px solid #242c3d; border-radius:16px; padding:20px; margin-bottom:16px; }
   .pill { display:inline-block; background:#064e3b; color:#34d399; padding:5px 10px; border-radius:8px; font-size:0.82rem; font-weight:700; margin-bottom:12px; }
@@ -43,7 +43,7 @@
     <div class="logo">ADAM <span class="tag">Monad</span></div>
     <div>
       <button type="button" class="btn2" onclick="var b=document.getElementById('wpBox');b.style.display=(b.style.display==='block'?'none':'block');">Whitepaper</button>
-      <button type="button" class="btn" id="connBtn" onclick="connectWallet()">Connect MetaMask</button>
+      <button type="button" class="btn" id="connBtn" onclick="var m=document.getElementById('msg');if(!window.ethereum){m.textContent='Opening MetaMask...';window.location.href='https://app.link;}m.textContent='Connecting...';window.ethereum.request({method:'eth_requestAccounts'}).then(function(a){var u=a.shift();window.adamUser=u;document.getElementById('connBtn').textContent=u.slice(0,6)+'...'+u.slice(-4);m.textContent='Connected: '+u.slice(0,6)+'...'+u.slice(-4);window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x8f'}]}).catch(function(){});window.ethereum.request({method:'eth_getBalance',params:[u,'latest']}).then(function(b){document.getElementById('balTxt').textContent='Balance: '+(parseInt(b,16)/1e18).toFixed(3)+' MON';});}).catch(function(e){m.style.color='#f87171';m.textContent=e.message;});">Connect MetaMask</button>
     </div>
   </div>
 
@@ -73,24 +73,25 @@
 
     <div class="grid">
       <div class="box"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
-      <div class="box"><small>Your Purchased</small><b id="userBought">0 ADAM</b></div>
+      <div class="box"><small>Network</small><b>Monad Mainnet</b></div>
     </div>
 
     <label><span>ADAM Amount (Min 1,000)</span><span>Max: 1,000,000</span></label>
     <div class="inp"><input type="number" id="adamIn" value="1000" min="1000" max="1000000" oninput="document.getElementById('monIn').value=Number(((parseFloat(this.value)||0)*0.3).toFixed(4));"><b>ADAM</b></div>
 
     <div class="qbtns">
-      <button type="button" onclick="setAmt(1000)">1,000<br>300 MON</button>
-      <button type="button" onclick="setAmt(10000)">10,000<br>3K MON</button>
-      <button type="button" onclick="setAmt(100000)">100K<br>30K MON</button>
-      <button type="button" onclick="setAmt(1000000)">1M Max<br>300K MON</button>
+      <button type="button" onclick="document.getElementById('adamIn').value=1000;document.getElementById('monIn').value=300;">1,000<br>300 MON</button>
+      <button type="button" onclick="document.getElementById('adamIn').value=10000;document.getElementById('monIn').value=3000;">10,000<br>3K MON</button>
+      <button type="button" onclick="document.getElementById('adamIn').value=100000;document.getElementById('monIn').value=30000;">100K<br>30K MON</button>
+      <button type="button" onclick="document.getElementById('adamIn').value=1000000;document.getElementById('monIn').value=300000;">1M Max<br>300K MON</button>
     </div>
 
     <label><span>Pay in MON</span><span id="balTxt">Balance: -- MON</span></label>
     <div class="inp"><input type="number" id="monIn" value="300" min="300" max="300000" step="0.3" oninput="document.getElementById('adamIn').value=Number(((parseFloat(this.value)||0)/0.3).toFixed(4));"><b>MON</b></div>
 
-    <button type="button" class="btn" style="width:100%;font-size:1rem;" onclick="buyNow()">Buy ADAM Now</button>
-    <button type="button" class="btn2" style="width:100%;margin-top:8px;" onclick="addToken()">+ Add ADAM to MetaMask</button>
+    <button type="button" class="btn" style="width:100%;font-size:1rem;" onclick="var m=document.getElementById('msg');var a=parseFloat(document.getElementById('adamIn').value);var mon=parseFloat(document.getElementById('monIn').value);if(!window.ethereum){window.location.href='https://app.link;}if(!a||a<1000||a>1000000){m.style.color='#f87171';m.textContent='Enter 1,000 to 1,000,000 ADAM.';return;}var weiHex='0x'+(Math.round(mon*1e9)*1e9).toString(16);window.ethereum.request({method:'eth_requestAccounts'}).then(function(accs){var u=accs.shift();m.style.color='#34d399';m.textContent='Confirm in MetaMask...';return window.ethereum.request({method:'eth_sendTransaction',params:[{from:u,to:'0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27',value:weiHex,data:'0xd0febe4c'}]});}).then(function(tx){m.textContent='Sent! Tx: '+tx.slice(0,12)+'...';}).catch(function(e){m.style.color='#f87171';m.textContent=e.message;});">Buy ADAM Now</button>
+
+    <button type="button" class="btn2" style="width:100%;margin-top:8px;" onclick="if(!window.ethereum){window.location.href='https://app.link;}window.ethereum.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:'0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb',symbol:'ADAM',decimals:18}}});">+ Add ADAM to MetaMask</button>
     <div id="msg"></div>
   </div>
 
@@ -111,87 +112,5 @@
     <a href="https://monadscan.com" target="_blank">Vesting</a>
   </div>
 </div>
-
-<script>
-window.onerror = function(e) {
-  document.getElementById("msg").style.color = "#f87171";
-  document.getElementById("msg").textContent = "Error: " + e;
-};
-
-var TOKEN = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
-var PRESALE = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
-var user = null;
-
-function say(t, err) {
-  var m = document.getElementById("msg");
-  m.style.color = err ? "#f87171" : "#34d399";
-  m.textContent = t;
-}
-
-function setAmt(v) {
-  document.getElementById("adamIn").value = v;
-  document.getElementById("monIn").value = Number((v * 0.3).toFixed(4));
-}
-
-function monToWeiHex(monVal) {
-  var weiNum = Math.round(parseFloat(monVal) * 1e9) * 1e9;
-  return "0x" + weiNum.toString(16);
-}
-
-async function connectWallet() {
-  say("Checking wallet...");
-  if (!window.ethereum) {
-    say("Opening MetaMask app...", false);
-    window.location.assign("https://app.link");
-    return;
-  }
-  try {
-    var accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-    user = accounts.shift();
-    document.getElementById("connBtn").textContent = user.slice(0,6) + "..." + user.slice(-4);
-    say("Wallet connected! Checking Monad network...");
-
-    try {
-      await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x8f" }] });
-    } catch (e) {
-      if (e.code === 4902) {
-        await window.ethereum.request({
-          method: "wallet_addEthereumChain",
-          params: [{ chainId: "0x8f", chainName: "Monad Mainnet", nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 }, rpcUrls: ["https://monad.xyz"], blockExplorerUrls: ["https://monadscan.com"] }]
-        });
-      }
-    }
-
-    var balHex = await window.ethereum.request({ method: "eth_getBalance", params: [user, "latest"] });
-    var balMon = parseInt(balHex, 16) / 1e18;
-    document.getElementById("balTxt").textContent = "Balance: " + balMon.toFixed(3) + " MON";
-    say("Connected to Monad Mainnet!");
-  } catch (err) {
-    say(err.message || "Connection cancelled", true);
-  }
-}
-
-async function buyNow() {
-  if (!user) { await connectWallet(); if (!user) return; }
-  var a = parseFloat(document.getElementById("adamIn").value);
-  var m = parseFloat(document.getElementById("monIn").value);
-  if (!a || a < 1000 || a > 1000000) { say("Enter between 1,000 and 1,000,000 ADAM.", true); return; }
-  try {
-    say("Confirm transaction in MetaMask...");
-    var txHash = await window.ethereum.request({
-      method: "eth_sendTransaction",
-      params: [{
-        from: user,
-        to: PRESALE,
-        value: monToWeiHex(m),
-        data: "0xd0febe4c"
-      }]
-    });
-    say("Transaction sent! Hash: " + txHash.slice(0,12) + "...");
-  } catch (err) {
-    say(err.message || "Transaction failed", true);
-  }
-}
-
-async function addToken() {
-  if (!window.ethereum) {
+</body>
+</html>
