@@ -23,21 +23,18 @@
     .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
     .badge { background: rgba(131, 110, 249, 0.2); color: var(--primary); font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--primary); }
     .header-actions { display: flex; align-items: center; gap: 8px; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
-    .btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-ghost { background: #161c29; border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
-    .btn-ghost:hover { border-color: var(--primary); color: #fff; }
+    .btn-ghost { background: #161c29; border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); width: 100%; margin-top: 10px; }
-    .btn-outline:hover { border-color: var(--primary); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; }
     h1 { font-size: 1.6rem; margin-bottom: 8px; }
     p.sub { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px; }
     .stage-pill { display: inline-block; background: rgba(0, 229, 160, 0.12); color: var(--accent); border: 1px solid rgba(0, 229, 160, 0.3); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
     .progress-wrap { margin-bottom: 20px; }
     .progress-labels { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
     .progress-bar { width: 100%; height: 12px; background: #1e2536; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.5s ease; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); }
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
     .stat-box { background: #0e121b; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
     .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
@@ -49,7 +46,6 @@
     .input-box span { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
     .quick-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .quick-btns button { background: #1c2333; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; line-height: 1.3; }
-    .quick-btns button:hover { border-color: var(--primary); }
     .status-msg { margin-top: 14px; font-size: 0.9rem; text-align: center; min-height: 22px; word-break: break-word; font-weight: 600; }
     .tokenomics li { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; gap: 8px; }
     .tokenomics li:last-child { border-bottom: none; }
@@ -57,8 +53,7 @@
     .dist-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 14px; gap: 2px; }
     footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 12px; line-height: 1.8; }
     footer a, footer button.link-btn { color: var(--primary); text-decoration: none; background: none; border: none; font-size: 0.8rem; cursor: pointer; }
-
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.88); z-index: 9999; overflow-y: auto; padding: 20px 14px; }
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.9); z-index: 9999; overflow-y: auto; padding: 20px 14px; }
     .modal-box { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; line-height: 1.65; }
     .modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
     .wp-section { margin-bottom: 18px; }
@@ -76,7 +71,7 @@
   <header>
     <div class="logo">ADAM <span class="badge">Monad Mainnet</span></div>
     <div class="header-actions">
-      <button type="button" class="btn-ghost" onclick="openWhitepaper()">Whitepaper</button>
+      <button type="button" class="btn-ghost" onclick="document.getElementById('wpModal').style.display='block'">Whitepaper</button>
       <button type="button" id="connectBtn" class="btn" onclick="connectWallet()">Connect MetaMask</button>
     </div>
   </header>
@@ -152,4 +147,16 @@
       <div style="width: 5%; background: #f43f5e;"></div>
     </div>
     <ul class="tokenomics" style="list-style: none;">
+      <li>
+        <div><strong>💧 DEX Liquidity Pool (30B)</strong><small>LP Tokens locked 6–12 months</small></div>
+        <strong>30%</strong>
+      </li>
+      <li>
+        <div><strong>💎 Public Presale (25B)</strong><small>0.3 MON / ADAM • Unlocked at sale</small></div>
+        <strong>25%</strong>
+      </li>
+      <li>
+        <div><strong>🌍 Ecosystem, Airdrops & Listings (25B)</strong><small>Holder growth & CEX/DEX listings</small></div>
+        <strong>25%</strong>
+      </li>
       <li>
