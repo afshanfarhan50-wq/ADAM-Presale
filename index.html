@@ -94,6 +94,7 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.6;wor
   </div>
   <button type="button" id="bBtn" class="buy on" onclick="buy()">🎁 Buy ADAM Now</button>
   <button type="button" class="btn out" onclick="addTok()">+ Add ADAM Token to Wallet</button>
+  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="display:block;text-align:center;text-decoration:none;border-color:#2c5241;color:var(--green)">🔍 View ADAM Token on MonadScan ↗</a>
   <div class="st" id="st"></div>
 </div>
 
@@ -107,14 +108,22 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.6;wor
   </ul>
 </div>
 
-<footer>🎅 Merry Christmas from ADAM Team<br>Presale: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27<br>Token: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb</footer>
+<footer>
+  🎅 Merry Christmas from ADAM Team<br>
+  🔍 <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View ADAM Token on MonadScan</a> • 
+  <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">View Presale Contract</a><br>
+  Presale: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27<br>
+  Token: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb
+</footer>
 </div>
 
 <div class="modal" id="wpM" onclick="if(event.target===this)wp(0)">
   <div class="mbox">
     <div class="mhead"><h2>🎄 ADAM Whitepaper</h2><button type="button" class="ghost" onclick="wp(0)">Close</button></div>
     <h3>1. Overview</h3><p>ADAM is an ERC-20 token on Monad Mainnet (Chain ID 143) with 100B fixed supply.</p>
-    <h3>2. Christmas Pre-Launch</h3><p>Ends 25 December 2026 • Price: 1 ADAM = 0.3 MON • Min: 1,000 ADAM • Max: 1,000,000 ADAM.<br>Presale: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27<br>Token: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb</p>
+    <h3>2. Christmas Pre-Launch</h3><p>Ends 25 December 2026 • Price: 1 ADAM = 0.3 MON • Min: 1,000 ADAM • Max: 1,000,000 ADAM.<br>
+    Presale: <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold)">0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27 ↗</a><br>
+    Token: <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green)">0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb ↗</a></p>
     <h3>3. Allocation</h3><p>50% Locked (6m) • 20% Liquidity • 15% Presale • 15% Founder.</p>
   </div>
 </div>
@@ -205,7 +214,7 @@ async function conn(){
         await p.request({method:"wallet_addEthereumChain",params:[{
           chainId:"0x8f",chainName:"Monad Mainnet",
           nativeCurrency:{name:"MON",symbol:"MON",decimals:18},
-          rpcUrls:["https://monad.xyz"],blockExplorerUrls:["https://monadvision.com"]
+          rpcUrls:["https://rpc.monad.xyz"],blockExplorerUrls:["https://monadscan.com"]
         }]});
       }
     }
@@ -238,7 +247,7 @@ async function buy(){
     var tx=await p.request({method:"eth_sendTransaction",params:[{from:u,to:PRE,value:w}]});
     tot+=a;
     document.getElementById("uAmt").textContent=tot.toLocaleString()+" ADAM";
-    s.textContent="Sent! Tx: "+tx.slice(0,12)+"...";
+    s.innerHTML='Sent! <a href="https://monadscan.com+'" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View Tx on MonadScan ↗</a>';
   }catch(e){s.textContent=e&&e.message?e.message:"Transaction cancelled."}
 }
 
@@ -246,3 +255,4 @@ chk();
 </script>
 </body>
 </html>
+
