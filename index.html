@@ -62,6 +62,15 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
 .mbox p{color:#d6ebe0;font-size:.85rem}
 </style>
 </head>
+  <div class="card" style="text-align:center">
+  <h3 style="margin-bottom:6px;font-size:.98rem;color:var(--gold)">📲 Share ADAM Christmas Presale</h3>
+  <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with MetaMask mobile browser or share link</p>
+  <img id="qrImg" alt="ADAM Presale QR Code" style="width:165px;height:165px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block">
+  <button type="button" class="btn" style="width:100%" onclick="navigator.clipboard.writeText(location.href.split('?'));this.textContent='✅ Link Copied!';setTimeout(()=>this.textContent='🔗 Copy Presale Link',1500)">🔗 Copy Presale Link</button>
+</div>
+<script>
+document.getElementById("qrImg").src="https://qrserver.com"+encodeURIComponent(location.href.split("?"));
+</script>
 <body>
 <div class="snow" id="snow"></div>
 <div class="wrap">
