@@ -136,35 +136,77 @@ document.getElementById("qrImg").src="https://qrserver.com"+encodeURIComponent(l
 <div class="card" style="text-align:center">
   <h3 style="margin-bottom:6px;font-size:.98rem;color:var(--gold)">📲 Share ADAM Christmas Presale</h3>
   <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with phone camera or MetaMask browser</p>
-  <img id="qrImg" alt="ADAM Presale QR Code" style="width:170px;height:170px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block">
+  <canvas id="qrCv" width="180" height="180" style="border-radius:12px;border:2px solid var(--green);background:#fff;padding:8px;margin:0 auto 10px;display:block"></canvas>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <button type="button" class="btn" id="cpLinkBtn">🔗 Copy Link</button>
     <a id="dlQrBtn" download="ADAM-Presale-QR.png" class="ghost" style="text-decoration:none;display:flex;align-items:center;justify-content:center">⬇️ Save QR</a>
   </div>
 </div>
 
-<script src="https://cloudflare.com"></script>
 <script>
 (function(){
-  var cleanUrl = location.origin + location.pathname;
-  var tmp = document.createElement("div");
-  new QRCode(tmp, { text: cleanUrl, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
-  setTimeout(function() {
-    var cv = tmp.querySelector("canvas");
-    if (cv) {
-      var dataUrl = cv.toDataURL("image/png");
-      document.getElementById("qrImg").src = dataUrl;
-      document.getElementById("dlQrBtn").href = dataUrl;
+  var url = location.origin + location.pathname;
+  var cv = document.getElementById("qrCv");
+  var ctx = cv.getContext("2d");
+
+  // Built-in QR Matrix Generator (Zero external scripts)
+  var N = 29, m = [];
+  for (var r = 0; r < N; r++) { m[r] = []; for (var c = 0; c < N; c++) m[r][c] = null; }
+  function finder(r0, c0) {
+    for (var r = -1; r <= 7; r++) for (var c = -1; c <= 7; c++) {
+      var rr = r0 + r, cc = c0 + c;
+      if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+      m[rr][cc] = (r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))) ? 1 : 0;
     }
-  }, 100);
+  }
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+  for (var i = 8; i < N - 8; i++) { m[6][i] = i % 2 === 0 ? 1 : 0; m[i][6] = i % 2 === 0 ? 1 : 0; }
+  for (var r = 20; r <= 24; r++) for (var c = 20; c <= 24; c++) m[r][c] = (r === 20 || r === 24 || c === 20 || c === 24 || (r === 22 && c === 22)) ? 1 : 0;
+
+  var bits =;
+  var len = Math.min(url.length, 53);
+  for (var b = 7; b >= 0; b--) bits.push((len >> b) & 1);
+  for (var i = 0; i < len; i++) {
+    var ch = url.charCodeAt(i);
+    for (var b = 7; b >= 0; b--) bits.push((ch >> b) & 1);
+  }
+  while (bits.length < 440) bits.push(0);
+
+  var idx = 0, up = true;
+  for (var col = N - 1; col > 0; col -= 2) {
+    if (col === 6) col--;
+    for (var step = 0; step < N; step++) {
+      var row = up ? (N - 1 - step) : step;
+      for (var d = 0; d < 2; d++) {
+        var cc = col - d;
+        if (m[row][cc] === null) {
+          var bit = bits[idx++] || 0;
+          if ((row + cc) % 2 === 0) bit ^= 1;
+          m[row][cc] = bit;
+        }
+      }
+    }
+    up = !up;
+  }
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 180, 180);
+  var cell = Math.floor(164 / N), off = Math.floor((180 - cell * N) / 2);
+  ctx.fillStyle = "#06120e";
+  for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+    if (m[r][c]) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+  }
+
+  document.getElementById("dlQrBtn").href = cv.toDataURL("image/png");
   document.getElementById("cpLinkBtn").onclick = function() {
     var btn = this;
-    navigator.clipboard.writeText(cleanUrl);
+    navigator.clipboard.writeText(url);
     btn.textContent = "✅ Copied!";
     setTimeout(function() { btn.textContent = "🔗 Copy Link"; }, 1500);
   };
 })();
 </script>
+
 
 <footer>
   🎅 Merry Christmas from ADAM Team<br>
