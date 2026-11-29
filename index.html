@@ -133,6 +133,38 @@ document.getElementById("qrImg").src="https://qrserver.com"+encodeURIComponent(l
     <li><span>Treasury Reserve</span><b>5% (5B)</b></li>
   </ul>
 </div>
+<div class="card" style="text-align:center">
+  <h3 style="margin-bottom:6px;font-size:.98rem;color:var(--gold)">📲 Share ADAM Christmas Presale</h3>
+  <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with phone camera or MetaMask browser</p>
+  <img id="qrImg" alt="ADAM Presale QR Code" style="width:170px;height:170px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <button type="button" class="btn" id="cpLinkBtn">🔗 Copy Link</button>
+    <a id="dlQrBtn" download="ADAM-Presale-QR.png" class="ghost" style="text-decoration:none;display:flex;align-items:center;justify-content:center">⬇️ Save QR</a>
+  </div>
+</div>
+
+<script src="https://cloudflare.com"></script>
+<script>
+(function(){
+  var cleanUrl = location.origin + location.pathname;
+  var tmp = document.createElement("div");
+  new QRCode(tmp, { text: cleanUrl, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+  setTimeout(function() {
+    var cv = tmp.querySelector("canvas");
+    if (cv) {
+      var dataUrl = cv.toDataURL("image/png");
+      document.getElementById("qrImg").src = dataUrl;
+      document.getElementById("dlQrBtn").href = dataUrl;
+    }
+  }, 100);
+  document.getElementById("cpLinkBtn").onclick = function() {
+    var btn = this;
+    navigator.clipboard.writeText(cleanUrl);
+    btn.textContent = "✅ Copied!";
+    setTimeout(function() { btn.textContent = "🔗 Copy Link"; }, 1500);
+  };
+})();
+</script>
 
 <footer>
   🎅 Merry Christmas from ADAM Team<br>
