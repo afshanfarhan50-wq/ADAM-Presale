@@ -62,15 +62,33 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
 .mbox p{color:#d6ebe0;font-size:.85rem}
 </style>
 </head>
-  <div class="card" style="text-align:center">
+<div class="card" style="text-align:center">
   <h3 style="margin-bottom:6px;font-size:.98rem;color:var(--gold)">📲 Share ADAM Christmas Presale</h3>
-  <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with MetaMask mobile browser or share link</p>
-  <img id="qrImg" alt="ADAM Presale QR Code" style="width:165px;height:165px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block">
-  <button type="button" class="btn" style="width:100%" onclick="navigator.clipboard.writeText(location.href.split('?'));this.textContent='✅ Link Copied!';setTimeout(()=>this.textContent='🔗 Copy Presale Link',1500)">🔗 Copy Presale Link</button>
+  <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with phone camera or MetaMask browser</p>
+  <div id="qrBox" style="width:176px;height:176px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:8px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center">
+    <img src="qr.png" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'" alt="ADAM QR" style="width:100%;height:100%;object-fit:contain">
+    <div id="qrFallback" style="display:none;color:#06120e;font-size:11px;font-weight:800;line-height:1.4">
+      Upload <u>qr.png</u> to GitHub<br>or tap Copy Link below
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <button type="button" class="btn" id="cpLinkBtn">🔗 Copy Link</button>
+    <a href="https://qrserver.com" target="_blank" rel="noopener" class="ghost" style="text-decoration:none;display:flex;align-items:center;justify-content:center">⬇️ Get QR PNG</a>
+  </div>
 </div>
+
 <script>
-document.getElementById("qrImg").src="https://qrserver.com"+encodeURIComponent(location.href.split("?"));
+document.getElementById("cpLinkBtn").onclick = function() {
+  var btn = this;
+  var url = location.origin + location.pathname;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  }
+  btn.textContent = "✅ Copied!";
+  setTimeout(function() { btn.textContent = "🔗 Copy Link"; }, 1500);
+};
 </script>
+
 <body>
 <div class="snow" id="snow"></div>
 <div class="wrap">
