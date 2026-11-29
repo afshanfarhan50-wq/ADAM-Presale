@@ -1,258 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ADAM Christmas Presale</title>
-<style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ADAM Christmas Presale</title><style>
 :root{--bg:#06120e;--card:#0e1d18;--border:#234236;--green:#16d89a;--red:#e63956;--gold:#f6ce71;--text:#f1f9f5;--muted:#98b5a8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:radial-gradient(circle at 15% 0%,#163d2d,transparent 40%),radial-gradient(circle at 90% 10%,#3d1422,transparent 35%),var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:18px 12px;overflow-x:hidden}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:50}
-.flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(108vh) rotate(240deg)}}
-.wrap{max-width:480px;width:100%;position:relative;z-index:2}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.logo{font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:6px}
-.badge{background:#16d89a22;color:var(--green);font-size:.7rem;padding:3px 8px;border-radius:99px;border:1px solid var(--green)}
-.btn{background:linear-gradient(90deg,#16d89a,#10b981);color:#04140e;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.84rem}
-.ghost{background:#13261f;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.84rem}
-.out{background:transparent;border:1px solid #4a3c20;color:var(--gold);width:100%;margin-top:9px}
-.xmas{text-align:center;background:linear-gradient(145deg,#153526,#2b131c);border:1px solid #3c6954;border-radius:16px;padding:16px;margin-bottom:14px}
-.lights{letter-spacing:5px;font-size:1.15rem;margin-bottom:6px;animation:glow 1.8s infinite alternate}
-@keyframes glow{to{filter:brightness(1.4) drop-shadow(0 0 6px #f6ce71)}}
-.xmas h2{font-size:1.25rem;color:var(--gold);margin-bottom:4px}
-.xmas p{font-size:.82rem;color:#d6ebe0;margin-bottom:12px}
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.tbox{background:#07130f;border:1px solid #2c5241;border-radius:10px;padding:8px 3px}
-.tnum{font-size:1.3rem;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
-.tunit{font-size:.65rem;color:var(--muted)}
-.deadline{display:inline-block;margin-top:10px;background:#e6395626;border:1px solid #e6395677;color:#ffc2cc;font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:99px}
-.buy{width:100%;padding:13px;font-size:1rem;border-radius:12px;font-weight:900;border:1px solid var(--border);background:#162620;color:var(--muted);cursor:not-allowed;opacity:.55;transition:.25s}
-.buy.on{background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);color:#06120e;border-color:var(--gold);cursor:pointer;opacity:1;box-shadow:0 0 18px #16d89a88,0 0 28px #e6395666}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
-.pill{display:inline-block;background:#16d89a1f;color:var(--green);border:1px solid #16d89a4d;padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
-.stat{background:#081410;border:1px solid var(--border);border-radius:10px;padding:10px}
-.stat small{color:var(--muted);font-size:.72rem;display:block}
-.fld{margin-bottom:10px}
-.fld label{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:4px}
-.box{display:flex;align-items:center;background:#081410;border:1px solid var(--border);border-radius:10px;padding:3px 11px}
-.box input{width:100%;background:transparent;border:none;color:var(--text);font-size:1.05rem;font-weight:700;padding:8px 0;outline:none}
-.q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.q button{background:#13261f;border:1px solid var(--border);color:var(--text);padding:7px 3px;border-radius:8px;cursor:pointer;font-size:.73rem;font-weight:700}
-.st{margin-top:10px;font-size:.83rem;text-align:center;color:var(--gold);min-height:18px;word-break:break-word}
-.list{list-style:none}
-.list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.84rem}
-.list li:last-child{border:none}
-footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.6;word-break:break-all}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:99;padding:18px 12px;overflow-y:auto}
-.mbox{max-width:480px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:18px;line-height:1.55}
-.mhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px}
-.mbox h3{color:var(--green);font-size:.95rem;margin:10px 0 3px}
-.mbox p{color:#d6ebe0;font-size:.85rem}
-</style>
-</head>
-<body>
-<div class="snow" id="snow"></div>
-<div class="wrap">
-<header>
-  <div class="logo">🎄 ADAM <span class="badge">Monad Mainnet</span></div>
-  <div style="display:flex;gap:7px">
-    <button type="button" class="ghost" onclick="wp(1)">Whitepaper</button>
-    <button type="button" id="cBtn" class="btn" onclick="conn()">Connect Wallet</button>
-  </div>
-</header>
-
-<div class="xmas">
-  <div class="lights">✨ 🎄 🎅 🎁 ✨</div>
-  <h2>Happy Christmas Pre-Launch!</h2>
-  <p>Last Date of ADAM Pre-Launch: <b>25 December 2026</b></p>
-  <div class="tgrid">
-    <div class="tbox"><div class="tnum" id="td">--</div><div class="tunit">DAYS</div></div>
-    <div class="tbox"><div class="tnum" id="th">--</div><div class="tunit">HOURS</div></div>
-    <div class="tbox"><div class="tnum" id="tm">--</div><div class="tunit">MINS</div></div>
-    <div class="tbox"><div class="tnum" id="ts">--</div><div class="tunit">SECS</div></div>
-  </div>
-  <span class="deadline">⏳ Pre-Launch Ends Dec 25, 2026</span>
-</div>
-
-<div class="card">
-  <div class="pill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div>
-  <p class="sub">Min Purchase: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
-  <div class="grid">
-    <div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
-    <div class="stat"><small>Your Purchased</small><b id="uAmt">0 ADAM</b></div>
-  </div>
-  <div class="fld"><label><span>ADAM Amount (Min 1,000)</span><span style="color:var(--green)">Max: 1,000,000</span></label><div class="box"><input type="number" id="aIn" value="1000" min="0" max="1000000" oninput="toMon()"><span>ADAM</span></div></div>
-  <div class="fld"><label><span>Cost in MON</span><span>1 ADAM = 0.3 MON</span></label><div class="box"><input type="number" id="mIn" value="300" min="0" step="any" oninput="toAdam()"><span>MON</span></div></div>
-  <div class="q">
-    <button type="button" onclick="setA(1000)">Min<br>1,000</button>
-    <button type="button" onclick="setA(10000)">10,000<br>ADAM</button>
-    <button type="button" onclick="setA(100000)">100,000<br>ADAM</button>
-    <button type="button" onclick="setA(1000000)">Max<br>1M</button>
-  </div>
-  <button type="button" id="bBtn" class="buy on" onclick="buy()">🎁 Buy ADAM Now</button>
-  <button type="button" class="btn out" onclick="addTok()">+ Add ADAM Token to Wallet</button>
-  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="display:block;text-align:center;text-decoration:none;border-color:#2c5241;color:var(--green)">🔍 View ADAM Token on MonadScan ↗</a>
-  <div class="st" id="st"></div>
-</div>
-
-<div class="card">
-  <h3 style="margin-bottom:8px;font-size:.98rem">🎄 Tokenomics (100B Total Supply)</h3>
-  <ul class="list">
-    <li><span>Locked Allocation (6 Months)</span><b>50% (50B)</b></li>
-    <li><span>DEX Liquidity & Ecosystem</span><b>20% (20B)</b></li>
-    <li><span>Public Presale</span><b>15% (15B)</b></li>
-    <li><span>Founder / Team Wallet</span><b>15% (15B)</b></li>
-  </ul>
-</div>
-
-<footer>
-  🎅 Merry Christmas from ADAM Team<br>
-  🔍 <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View ADAM Token on MonadScan</a> • 
-  <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">View Presale Contract</a><br>
-  Presale: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27<br>
-  Token: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb
-</footer>
-</div>
-
-<div class="modal" id="wpM" onclick="if(event.target===this)wp(0)">
-  <div class="mbox">
-    <div class="mhead"><h2>🎄 ADAM Whitepaper</h2><button type="button" class="ghost" onclick="wp(0)">Close</button></div>
-    <h3>1. Overview</h3><p>ADAM is an ERC-20 token on Monad Mainnet (Chain ID 143) with 100B fixed supply.</p>
-    <h3>2. Christmas Pre-Launch</h3><p>Ends 25 December 2026 • Price: 1 ADAM = 0.3 MON • Min: 1,000 ADAM • Max: 1,000,000 ADAM.<br>
-    Presale: <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold)">0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27 ↗</a><br>
-    Token: <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green)">0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb ↗</a></p>
-    <h3>3. Allocation</h3><p>50% Locked (6m) • 20% Liquidity • 15% Presale • 15% Founder.</p>
-  </div>
-</div>
-
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:radial-gradient(circle at 15% 0%,#163d2d,transparent 40%),radial-gradient(circle at 90% 10%,#3d1422,transparent 35%),var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:18px 12px;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:50}.flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite}@keyframes fall{to{transform:translateY(108vh) rotate(240deg)}}
+.wrap{max-width:480px;width:100%;position:relative;z-index:2}header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}.logo{font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:6px}.badge{background:#16d89a22;color:var(--green);font-size:.7rem;padding:3px 8px;border-radius:99px;border:1px solid var(--green)}
+.btn{background:linear-gradient(90deg,#16d89a,#10b981);color:#04140e;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.84rem}.ghost{background:#13261f;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.84rem}.out{background:transparent;border:1px solid #4a3c20;color:var(--gold);width:100%;margin-top:9px;display:block;text-align:center;text-decoration:none}
+.xmas{text-align:center;background:linear-gradient(145deg,#153526,#2b131c);border:1px solid #3c6954;border-radius:16px;padding:16px;margin-bottom:14px}.lights{letter-spacing:5px;font-size:1.15rem;margin-bottom:6px;animation:glow 1.8s infinite alternate}@keyframes glow{to{filter:brightness(1.4) drop-shadow(0 0 6px #f6ce71)}}.xmas h2{font-size:1.25rem;color:var(--gold);margin-bottom:4px}.xmas p{font-size:.82rem;color:#d6ebe0;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.tbox{background:#07130f;border:1px solid #2c5241;border-radius:10px;padding:8px 3px}.tnum{font-size:1.3rem;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}.tunit{font-size:.65rem;color:var(--muted)}.deadline{display:inline-block;margin-top:10px;background:#e6395626;border:1px solid #e6395677;color:#ffc2cc;font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:99px}
+.buy{width:100%;padding:13px;font-size:1rem;border-radius:12px;font-weight:900;border:1px solid var(--border);background:#162620;color:var(--muted);cursor:not-allowed;opacity:.5;transition:.25s}.buy.on{background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);color:#06120e;border-color:var(--gold);cursor:pointer;opacity:1;box-shadow:0 0 20px #16d89a99,0 0 30px #e6395677}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}.pill{display:inline-block;background:#16d89a1f;color:var(--green);border:1px solid #16d89a4d;padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.stat{background:#081410;border:1px solid var(--border);border-radius:10px;padding:10px}.stat small{color:var(--muted);font-size:.72rem;display:block}
+.fld{margin-bottom:10px}.fld label{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:4px}.box{display:flex;align-items:center;background:#081410;border:1px solid var(--border);border-radius:10px;padding:3px 11px}.box input{width:100%;background:transparent;border:none;color:var(--text);font-size:1.05rem;font-weight:700;padding:8px 0;outline:none}
+.q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.q button{background:#13261f;border:1px solid var(--border);color:var(--text);padding:7px 3px;border-radius:8px;cursor:pointer;font-size:.73rem;font-weight:700}.st{margin-top:10px;font-size:.83rem;text-align:center;color:var(--gold);min-height:18px;word-break:break-word}
+.list{list-style:none}.list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.84rem}.list li:last-child{border:none}footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;word-break:break-all}.modal{display:none;position:fixed;inset:0;background:#000d;z-index:99;padding:18px 12px;overflow-y:auto}.mbox{max-width:480px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:18px;line-height:1.55}.mhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px}.mbox h3{color:var(--green);font-size:.95rem;margin:10px 0 3px}.mbox p{color:#d6ebe0;font-size:.85rem}
+</style></head>
+<body><div class="snow" id="snow"></div><div class="wrap">
+<header><div class="logo">🎄 ADAM <span class="badge">Monad Mainnet</span></div><div style="display:flex;gap:7px"><button type="button" class="ghost" id="wpBtn">Whitepaper</button><button type="button" class="btn" id="cBtn">Connect Wallet</button></div></header>
+<div class="xmas"><div class="lights">✨ 🎄 🎅 🎁 ✨</div><h2>Happy Christmas Pre-Launch!</h2><p>Last Date of ADAM Pre-Launch: <b>25 December 2026</b></p><div class="tgrid"><div class="tbox"><div class="tnum" id="td">--</div><div class="tunit">DAYS</div></div><div class="tbox"><div class="tnum" id="th">--</div><div class="tunit">HOURS</div></div><div class="tbox"><div class="tnum" id="tm">--</div><div class="tunit">MINS</div></div><div class="tbox"><div class="tnum" id="ts">--</div><div class="tunit">SECS</div></div></div><span class="deadline">⏳ Pre-Launch Ends Dec 25, 2026</span></div>
+<div class="card"><div class="pill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div><p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p><div class="grid"><div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div><div class="stat"><small>Your Purchased</small><b id="uAmt">0 ADAM</b></div></div><div class="fld"><label><span>ADAM Amount (Min 1,000)</span><span style="color:var(--green)">Max: 1,000,000</span></label><div class="box"><input type="number" id="aIn" value="1000" min="0" max="1000000"><span>ADAM</span></div></div><div class="fld"><label><span>Cost in MON</span><span>1 ADAM = 0.3 MON</span></label><div class="box"><input type="number" id="mIn" value="300" min="0" step="any"><span>MON</span></div></div><div class="q"><button type="button" data-amt="1000">Min<br>1,000</button><button type="button" data-amt="10000">10,000<br>ADAM</button><button type="button" data-amt="100000">100,000<br>ADAM</button><button type="button" data-amt="1000000">Max<br>1M</button></div><button type="button" id="bBtn" class="buy on">🎁 Buy ADAM Now</button><button type="button" id="addBtn" class="btn out">+ Add ADAM Token to Wallet</button><a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#2c5241;color:var(--green)">🔍 View ADAM on MonadScan ↗</a><a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#4a3c20;color:var(--gold)">📜 View Presale Contract ↗</a><div class="st" id="st"></div></div>
+<div class="card"><h3 style="margin-bottom:8px;font-size:.98rem">🎄 Tokenomics (100B Total Supply)</h3><ul class="list"><li><span>Locked Allocation (6 Months)</span><b>50% (50B)</b></li><li><span>DEX Liquidity & Ecosystem</span><b>20% (20B)</b></li><li><span>Public Presale</span><b>15% (15B)</b></li><li><span>Founder / Team Wallet</span><b>15% (15B)</b></li></ul></div>
+<footer>🎅 Merry Christmas from ADAM Team<br>🔍 <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green)">View ADAM on MonadScan</a> • <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold)">View Presale Contract</a><br>Presale: 0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27<br>Token: 0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb</footer></div>
+<div class="modal" id="wpM"><div class="mbox"><div class="mhead"><h2>🎄 ADAM Whitepaper</h2><button type="button" class="ghost" id="wpClose">Close</button></div><h3>1. Overview</h3><p>ADAM is an ERC-20 token on Monad Mainnet (Chain ID 143) with 100B fixed supply.</p><h3>2. Christmas Pre-Launch</h3><p>Ends 25 December 2026 • Price: 1 ADAM = 0.3 MON • Min: 1,000 ADAM • Max: 1,000,000 ADAM.<br>Presale: <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold)">0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27 ↗</a><br>Token: <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green)">0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb ↗</a></p><h3>3. Allocation</h3><p>50% Locked (6m) • 20% Liquidity • 15% Presale • 15% Founder.</p></div></div>
 <script>
-var TOK="0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
-var PRE="0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
-var R=0.3,u=null,tot=0,prov=null;
-
-var sn=document.getElementById("snow");
-for(var i=0;i<24;i++){
-  var f=document.createElement("div");
-  f.className="flake";f.textContent="❄";
-  f.style.left=Math.random()*100+"vw";
-  f.style.fontSize=(10+Math.random()*11)+"px";
-  f.style.animationDuration=(6+Math.random()*8)+"s";
-  f.style.animationDelay=(-Math.random()*8)+"s";
-  sn.appendChild(f);
-}
-
-var end=new Date("2026-12-25T23:59:59Z").getTime();
-function tick(){
-  var d=Math.max(0,end-Date.now());
-  document.getElementById("td").textContent=String(Math.floor(d/86400000)).padStart(2,"0");
-  document.getElementById("th").textContent=String(Math.floor((d/3600000)%24)).padStart(2,"0");
-  document.getElementById("tm").textContent=String(Math.floor((d/60000)%60)).padStart(2,"0");
-  document.getElementById("ts").textContent=String(Math.floor((d/1000)%60)).padStart(2,"0");
-}
-tick();setInterval(tick,1000);
-
-window.addEventListener("eip6963:announceProvider",function(e){
-  if(!prov||e.detail.info.rdns==="io.metamask")prov=e.detail.provider;
-});
-window.dispatchEvent(new Event("eip6963:requestProvider"));
-
-function getP(){
-  if(prov)return prov;
-  if(window.ethereum&&window.ethereum.providers){
-    return window.ethereum.providers.find(function(p){return p.isMetaMask})||window.ethereum.providers;
-  }
-  return window.ethereum;
-}
-
-function wp(o){document.getElementById("wpM").style.display=o?"block":"none"}
-
-function chk(){
-  var a=parseFloat(document.getElementById("aIn").value)||0;
-  var b=document.getElementById("bBtn"),s=document.getElementById("st");
-  if(a>=1000&&a<=1000000){
-    b.disabled=false;b.classList.add("on");
-    if(s.textContent.indexOf("chase is")>-1)s.textContent="";
-  }else{
-    b.disabled=true;b.classList.remove("on");
-    s.textContent=a>1000000?"Maximum purchase is 1,000,000 ADAM.":"Minimum purchase is 1,000 ADAM.";
-  }
-}
-
-function toMon(){
-  var a=parseFloat(document.getElementById("aIn").value)||0;
-  document.getElementById("mIn").value=+(a*R).toFixed(4);chk();
-}
-
-function toAdam(){
-  var m=parseFloat(document.getElementById("mIn").value)||0;
-  document.getElementById("aIn").value=+(m/R).toFixed(2);chk();
-}
-
-function setA(v){document.getElementById("aIn").value=v;toMon()}
-
-async function conn(){
-  var s=document.getElementById("st"),b=document.getElementById("cBtn"),p=getP();
-  if(!p){
-    s.textContent="Opening MetaMask browser...";
-    window.location.href="https://app.link"+location.href.replace(/^https?:\/\//,"");
-    return null;
-  }
-  try{
-    s.textContent="Requesting wallet...";
-    var a=await p.request({method:"eth_requestAccounts"});
-    if(!a||!a)return null;
-    u=a;
-    b.textContent=u.slice(0,6)+"..."+u.slice(-4);
-    s.textContent="Connected: "+b.textContent;
-    try{
-      await p.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x8f"}]});
-    }catch(e){
-      if(e&&e.code===4902){
-        await p.request({method:"wallet_addEthereumChain",params:[{
-          chainId:"0x8f",chainName:"Monad Mainnet",
-          nativeCurrency:{name:"MON",symbol:"MON",decimals:18},
-          rpcUrls:["https://rpc.monad.xyz"],blockExplorerUrls:["https://monadscan.com"]
-        }]});
-      }
-    }
-    return u;
-  }catch(e){
-    s.textContent=e&&e.message?e.message:"Connection cancelled.";
-    return null;
-  }
-}
-
-async function addTok(){
-  var s=document.getElementById("st"),p=getP();
-  if(!p){window.location.href="https://app.link"+location.href.replace(/^https?:\/\//,"");return}
-  try{
-    if(!u)await conn();
-    await p.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOK,symbol:"ADAM",decimals:18}}});
-    s.textContent="ADAM added to wallet!";
-  }catch(e){s.textContent="Could not add token."}
-}
-
-async function buy(){
-  var a=parseFloat(document.getElementById("aIn").value)||0;
-  if(a<1000||a>1000000){chk();return}
-  var s=document.getElementById("st"),p=getP();
-  if(!u){var x=await conn();if(!x)return}
-  var m=parseFloat(document.getElementById("mIn").value)||0;
-  var w="0x"+BigInt(Math.round(m*1e18)).toString(16);
-  try{
-    s.textContent="Confirm in wallet...";
-    var tx=await p.request({method:"eth_sendTransaction",params:[{from:u,to:PRE,value:w}]});
-    tot+=a;
-    document.getElementById("uAmt").textContent=tot.toLocaleString()+" ADAM";
-    s.innerHTML='Sent! <a href="https://monadscan.com+'" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View Tx on MonadScan ↗</a>';
-  }catch(e){s.textContent=e&&e.message?e.message:"Transaction cancelled."}
-}
-
-chk();
-</script>
-</body>
-</html>
-
+(function(){
+var TOK="0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb",PRE="0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27",R=0.3,u=null,tot=0,prov=null;
+var sn=document.getElementById("snow");for(var i=0;i<24;i++){var f=document.createElement("div");f.className="flake";f.textContent="❄";f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*11)+"px";f.style.animationDuration=(6+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*8)+"s";sn.appendChild(f)}
+var end=new Date("2026-12-25T23:59:59Z").getTime();function tick(){var d=Math.max(0,end-Date.now());document.getElementById("td").textContent=String(Math.floor(d/86400000)).padStart(2,"0");document.getElementById("th").textContent=String(Math.floor((d/3600000)%24)).padStart(2,"0");document.getElementById("tm").textContent=String(Math.floor((d/60000)%60)).padStart(2,"0");document.getElementById("ts").textContent=String(Math.floor((d/1000)%60)).padStart(2,"0")}tick();setInterval(tick,1000);
+var wpM=document.getElementById("wpM");document.getElementById("wpBtn").onclick=function(){wpM.style.display="block"};document.getElementById("wpClose").onclick=function(){wpM.style.display="none"};wpM.onclick=function(e){if(e.target===wpM)wpM.style.display="none"};
+var aIn=document.getElementById("aIn"),mIn=document.getElementById("mIn"),bBtn=document.getElementById("bBtn"),st=document.getElementById("st");
+function chk(){var a=parseFloat(aIn.value)||0;if(a>=1000&&a<=1000000){bBtn.disabled=false;bBtn.classList.add("on");if(st.textContent.indexOf("chase is")>-1)st.textContent=""}else{bBtn.disabled=true;bBtn.classList.remove("on");st.textContent=a>1000000?"Maximum purchase is 1,000,000 ADAM.":"Minimum purchase is 1,000 ADAM."}}
+aIn.oninput=function(){var a=parseFloat(aIn.value)||0;mIn.value=+(a*R).toFixed(4);chk()};mIn.oninput=function(){var m=parseFloat(mIn.value)||0;aIn.value=+(m/R).toFixed(2);chk()};document.querySelectorAll(".q button").forEach(function(btn){btn.onclick=function(){var v=parseFloat(btn.getAttribute("data-amt"));aIn.value=v;mIn.value=+(v*R).toFixed(4);chk()}});chk();
+window.addEventListener("eip6963:announceProvider",function(e){if(!prov||e.detail.info.rdns==="io.metamask")prov=e.detail.provider});window.dispatchEvent(new Event("eip6963:requestProvider"));
+function getP(){if(prov)return prov;if(window.ethereum&&window.ethereum.providers)return window.ethereum.providers.find(function(p){return p.isMetaMask})||window.ethereum.providers.at(0);return window.ethereum}
+async function conn(){var cBtn=document.getElementById("cBtn"),p=getP();if(!p){st.textContent="Opening MetaMask...";window.location.href="https://app.link"+location.href.replace(/^https?:\/\//,"");return null}try{st.textContent="Requesting wallet...";var a=await p.request({method:"eth_requestAccounts"});var addr=Array.isArray(a)?a.at(0):a;if(!addr)return null;u=addr;cBtn.textContent=u.slice(0,6)+"..."+u.slice(-4);st.textContent="Connected: "+cBtn.textContent;try{await p.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x8f"}]})}catch(e){if(e&&e.code===4902)await p.request({method:"wallet_addEthereumChain",params:[{chainId:"0x8f",chainName:"Monad Mainnet",nativeCurrency:{name:"MON",symbol:"MON",decimals:18},rpcUrls:["https://monad.xyz"],blockExplorerUrls:["https://monadscan.com"]}]})}return u}catch(e){st.textContent=e&&e.message?e.message:"Connection cancelled.";return null}}
+document.getElementById("cBtn").onclick=conn;
+document.getElementById("addBtn").onclick=async function(){var p=getP();if(!p){window.location.href="https://app.link"+location.href.replace(/^https?:\/\//,"");return}try{if(!u)await conn();await p.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOK,symbol:"ADAM",decimals:18}}});st.textContent="ADAM added to wallet!"}catch(e){st.textContent="Could not add token."}};
+bBtn.onclick=async function(){var a=parseFloat(aIn.value)||0;if(a<1000||a>1000000){chk();return}var p=getP();if(!u){var x=await conn();if(!x)return}var m=parseFloat(mIn.value)||0,w="0x"+BigInt(Math.round(m*1e18)).toString(16);try{st.textContent="Confirm in wallet...";var tx=await p.request({method:"eth_sendTransaction",params:[{from:u,to:PRE,value:w}]});tot+=a;document.getElementById("uAmt").textContent=tot.toLocaleString()+" ADAM";st.innerHTML='Sent! <a href="https://monadscan.com+'" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View Tx on MonadScan ↗</a>'}catch(e){st.textContent=e&&e.message?e.message:"Transaction cancelled."}};
+})();
+</script></body></html>
