@@ -371,5 +371,45 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 });
 </script>
+  <dialog id="mmDialog" style="margin:auto;max-width:420px;width:92%;background:#0e1d18;color:#f1f9f5;border:1px solid #f6851b;border-radius:16px;padding:18px;text-align:center">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #234236;padding-bottom:8px;margin-bottom:12px">
+    <h3 style="color:#f6851b;margin:0">🦊 Get MetaMask</h3>
+    <button type="button" id="closeMm" style="background:#13261f;border:1px solid #234236;color:#f1f9f5;padding:7px 12px;border-radius:10px;font-weight:600;cursor:pointer">Close</button>
+  </div>
+  <p style="font-size:.84rem;color:#98b5a8;margin-bottom:12px">Choose your device to install MetaMask, then open this link inside MetaMask's browser:</p>
+  <div style="display:grid;gap:8px">
+    <a href="https://google.com" target="_blank" rel="noopener" style="display:block;padding:11px;border-radius:10px;font-weight:800;text-decoration:none;background:#16d89a;color:#04140e">🤖 Android (Google Play Store) ↗</a>
+    <a href="https://apple.com" target="_blank" rel="noopener" style="display:block;padding:11px;border-radius:10px;font-weight:800;text-decoration:none;background:#38bdf8;color:#04140e">🍎 iPhone / iPad (App Store) ↗</a>
+    <a href="https://metamask.io" target="_blank" rel="noopener" style="display:block;padding:11px;border-radius:10px;font-weight:800;text-decoration:none;background:#f6ce71;color:#04140e">💻 Windows / Chrome / PC ↗</a>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var dlg = document.getElementById("mmDialog");
+  var wpBtn = document.getElementById("wpBtn");
+  if (wpBtn && wpBtn.parentNode) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ghost";
+    btn.style.cssText = "border-color:#f6851b;color:#f6851b";
+    btn.textContent = "🦊 Get MetaMask";
+    btn.onclick = function(){ dlg.showModal(); };
+    wpBtn.parentNode.insertBefore(btn, wpBtn);
+  }
+  document.getElementById("closeMm").onclick = function(){ dlg.close(); };
+  dlg.onclick = function(e){ if (e.target === dlg) dlg.close(); };
+  var cBtn = document.getElementById("cBtn");
+  if (cBtn) {
+    cBtn.addEventListener("click", function(e){
+      if (!window.ethereum) {
+        e.stopImmediatePropagation();
+        dlg.showModal();
+      }
+    }, true);
+  }
+})();
+</script>
+
 </body>
 </html>
