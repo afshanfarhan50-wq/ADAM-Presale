@@ -88,7 +88,17 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
   <div class="pill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div>
   <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
   <div class="grid">
-    <div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
+    <div style="background:#081410;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:6px">
+    <span style="color:var(--green);font-weight:700">🔥 Sold: <b id="soldTot">0</b> ADAM</span>
+    <span style="color:var(--gold);font-weight:700">🎁 Left: <b id="remTot">25,000,000,000</b> ADAM</span>
+  </div>
+  <div style="width:100%;height:11px;background:#13261f;border-radius:99px;overflow:hidden;border:1px solid #234236">
+    <div id="progFill" style="height:100%;width:2%;background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);border-radius:99px;transition:width .6s ease"></div>
+  </div>
+  <div style="text-align:right;font-size:.72rem;color:var(--muted);margin-top:5px">Presale Pool: 25B ADAM (<span id="progPct">0.00%</span> Sold)</div>
+</div>
+<div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
     <div class="stat"><small>Your Purchased</small><b id="uAmt">0 ADAM</b></div>
   </div>
   <div class="fld">
@@ -195,7 +205,37 @@ window.addEventListener("DOMContentLoaded", () => {
     e.target.textContent = "✅ Presale Link Copied!";
     setTimeout(() => { e.target.textContent = "🔗 Copy Presale Link"; }, 1500);
   };
-
+  // Live On-Chain Presale Progress (Reads 25B Presale Contract Balance via Monad RPC)
+  const presaleCap = 25000000000;
+  const loadPresaleStats = async () => {
+    try {
+      const callData = "0x70a08231000000000000000000000000" + presaleAddr.slice(2).toLowerCase();
+      const res = await fetch("https://monad.xyz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "eth_call",
+          params: [{ to: tokenAddr, data: callData }, "latest"]
+        })
+      });
+      const json = await res.json();
+      if (json && json.result) {
+        const remaining = Number(BigInt(json.result) / 1000000000000000000n);
+        const sold = Math.max(0, presaleCap - remaining);
+        const pct = Math.min(100, (sold / presaleCap) * 100);
+        document.getElementById("soldTot").textContent = sold.toLocaleString();
+        document.getElementById("remTot").textContent = remaining.toLocaleString();
+        document.getElementById("progPct").textContent = pct.toFixed(4) + "%";
+        document.getElementById("progFill").style.width = Math.max(2, pct) + "%";
+      }
+    } catch (e) {
+      console.error("Stats fetch error:", e);
+    }
+  };
+  loadPresaleStats();
+  setInterval(loadPresaleStats, 20000);
   // 5. Buy Button Glow & Input Sync
   const adamBox = document.getElementById("aIn");
   const monBox = document.getElementById("mIn");
