@@ -371,20 +371,22 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 });
 </script>
-  <dialog id="mmDialog" style="margin:auto;max-width:420px;width:92%;background:#0e1d18;color:#f1f9f5;border:1px solid #f6851b;border-radius:16px;padding:18px;text-align:center">
+<dialog id="mmDialog" style="margin:auto;max-width:420px;width:92%;background:#0e1d18;color:#f1f9f5;border:1px solid #f6851b;border-radius:16px;padding:18px;text-align:center">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #234236;padding-bottom:8px;margin-bottom:12px">
     <h3 style="color:#f6851b;margin:0">🦊 Connect or Install MetaMask</h3>
     <button type="button" id="closeMm" style="background:#13261f;border:1px solid #234236;color:#f1f9f5;padding:7px 12px;border-radius:10px;font-weight:600;cursor:pointer">Close</button>
   </div>
-  <p style="font-size:.84rem;color:#d6ebe0;margin-bottom:10px"><b>Already have MetaMask installed?</b> Tap below to open this page inside the MetaMask app:</p>
-  <a href="https://app.link" style="display:block;padding:12px;border-radius:10px;font-weight:900;text-decoration:none;background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e;margin-bottom:14px">🚀 Open in MetaMask App Now ↗</a>
+  <p style="font-size:.83rem;color:#d6ebe0;margin-bottom:8px"><b>Already have MetaMask?</b> Copy this link & paste it inside the <b>MetaMask App Browser</b> tab:</p>
+  <button type="button" onclick="navigator.clipboard.writeText('https://github.io');this.textContent='✅ Link Copied! Paste in MetaMask Browser';setTimeout(()=>this.textContent='📋 Copy Link for MetaMask Browser',2500)" style="width:100%;padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e;margin-bottom:8px">📋 Copy Link for MetaMask Browser</button>
+  <a href="metamask://dapp/afshanfarhan50-wq.github.io/ADAM-Presale/" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#13261f;border:1px solid #f6851b;color:#f6851b;margin-bottom:14px">🚀 Launch MetaMask App Directly ↗</a>
   <p style="font-size:.8rem;color:#98b5a8;margin-bottom:8px;border-top:1px solid #234236;padding-top:10px">Don't have MetaMask yet? Download for your device:</p>
   <div style="display:grid;gap:8px">
-    <a href="market://details?id=io.metamask" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#16d89a;color:#04140e">🤖 Android (Google Play Store) ↗</a>
-    <a href="https://metamask.io" target="_blank" rel="noopener" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#38bdf8;color:#04140e">🍎 iPhone / iPad (App Store) ↗</a>
+    <a href="intent://details?id=io.metamask#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fmetamask.io%2Fdownload%2F;end" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#16d89a;color:#04140e">🤖 Android (Google Play Store) ↗</a>
+    <a href="https://metamask.io" target="_blank" rel="noopener" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#38bdf8;color:#04140e">🍎 iPhone / iPad (iOS) ↗</a>
     <a href="https://metamask.io" target="_blank" rel="noopener" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#13261f;border:1px solid #234236;color:#f1f9f5">💻 Windows / Chrome / PC ↗</a>
   </div>
 </dialog>
+
 
 
 <script>
