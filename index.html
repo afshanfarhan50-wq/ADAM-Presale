@@ -413,8 +413,8 @@ window.addEventListener("DOMContentLoaded", () => {
     }, true);
   }
 })();
-</script>
 <script>
+// 1. Force Exact MonadScan URLs on All Token & Presale Links
 document.addEventListener("click", function(e) {
   var a = e.target.closest("a");
   if (!a) return;
@@ -422,14 +422,38 @@ document.addEventListener("click", function(e) {
   if (txt.indexOf("adam") > -1 || txt.indexOf("token") > -1) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    window.open("https://monadscan.com", "_blank", "noopener");
+    window.open("https://monadscan.com/token/0x6db6ca4e826e1667b94343ab18f0e7347db9d1fb?a=0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#transactions", "_blank", "noopener");
   } else if (txt.indexOf("presale") > -1) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    window.open("https://monadscan.com", "_blank", "noopener");
+    window.open("https://monadscan.com/address/0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#tokentxns", "_blank", "noopener");
   }
 }, true);
+
+// 2. Automatically Encode buyTokens() (0x3610724e) for AdamPresale Contract
+(function() {
+  var presaleAddr = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
+  function wrapProvider(p) {
+    if (!p || p._adamWrapped) return;
+    var origReq = p.request.bind(p);
+    p.request = function(args) {
+      if (args && args.method === "eth_sendTransaction" && args.params && args.params[0]) {
+        var tx = args.params[0];
+        if (tx.to && tx.to.toLowerCase() === presaleAddr && !tx.data) {
+          tx.data = "0x3610724e"; // buyTokens() selector
+        }
+      }
+      return origReq(args);
+    };
+    p._adamWrapped = true;
+  }
+  if (window.ethereum) wrapProvider(window.ethereum);
+  window.addEventListener("eip6963:announceProvider", function(e) {
+    if (e.detail && e.detail.provider) wrapProvider(e.detail.provider);
+  });
+})();
 </script>
+
 
 
 </body>
