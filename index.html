@@ -115,7 +115,7 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
     <button type="button" data-amt="100000">100,000<br>ADAM</button>
     <button type="button" data-amt="1000000">Max<br>1M</button>
   </div>
-  <button type="button" id="bBtn" class="buy on">🎁 Buy ADAM Now</button>
+  <button type="button" id="bBtn" class="buy on">🎁 Purchase Disabled</button>
   <button type="button" id="addBtn" class="btn out">+ Add ADAM Token to Wallet</button>
  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#2c5241;color:var(--green)">🔍 View ADAM on MonadScan ↗</a>
 <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#4a3c20;color:var(--gold)">📜 View Presale Contract ↗</a>
@@ -160,14 +160,12 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
 </dialog>
 <script>
 window.addEventListener("DOMContentLoaded", () => {
-  const tokenAddr = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
-  const presaleAddr = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
   const priceMon = 0.3;
-  let activeWallet = null;
-  let totalBought = 0;
-  let walletProvider = null;
+  const statusText = document.getElementById("st");
+  const adamBox = document.getElementById("aIn");
+  const monBox = document.getElementById("mIn");
 
-  // 1. Snowfall
+  // Snowfall (append each flake once)
   const snowLayer = document.getElementById("snow");
   for (let i = 0; i < 24; i++) {
     const flake = document.createElement("div");
@@ -180,196 +178,68 @@ window.addEventListener("DOMContentLoaded", () => {
     snowLayer.appendChild(flake);
   }
 
-  // 2. Countdown to Dec 25, 2026
+  // Countdown
   const deadline = new Date("2026-12-25T23:59:59Z").getTime();
-  const updateClock = () => {
+  function updateClock() {
     const rem = Math.max(0, deadline - Date.now());
     document.getElementById("td").textContent = String(Math.floor(rem / 86400000)).padStart(2, "0");
     document.getElementById("th").textContent = String(Math.floor((rem / 3600000) % 24)).padStart(2, "0");
     document.getElementById("tm").textContent = String(Math.floor((rem / 60000) % 60)).padStart(2, "0");
     document.getElementById("ts").textContent = String(Math.floor((rem / 1000) % 60)).padStart(2, "0");
-  };
+  }
   updateClock();
   setInterval(updateClock, 1000);
 
-  // 3. Whitepaper Dialog
+  // Whitepaper dialog
   const dlg = document.getElementById("wpDialog");
-  document.getElementById("wpBtn").onclick = () => dlg.showModal();
-  document.getElementById("closeWp").onclick = () => dlg.close();
-  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+  document.getElementById("wpBtn").addEventListener("click", () => dlg.showModal());
+  document.getElementById("closeWp").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
-  // 4. QR Image, Share Link & MonadScan Footer Links
-  const siteUrl = `${location.origin}${location.pathname}`;
-  
-  document.getElementById("copyUrlBtn").onclick = (e) => {
-    navigator.clipboard.writeText(siteUrl);
-    e.target.textContent = "✅ Presale Link Copied!";
-    setTimeout(() => { e.target.textContent = "🔗 Copy Presale Link"; }, 1500);
-  };
-  // Live On-Chain Presale Progress (Reads 25B Presale Contract Balance via Monad RPC)
-  const presaleCap = 25000000000;
-  const loadPresaleStats = async () => {
-    try {
-      const callData = "0x70a08231000000000000000000000000" + presaleAddr.slice(2).toLowerCase();
-      const res = await fetch("https://monad.xyz", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: 1,
-          method: "eth_call",
-          params: [{ to: tokenAddr, data: callData }, "latest"]
-        })
-      });
-      const json = await res.json();
-      if (json && json.result) {
-        const remaining = Number(BigInt(json.result) / 1000000000000000000n);
-        const sold = Math.max(0, presaleCap - remaining);
-        const pct = Math.min(100, (sold / presaleCap) * 100);
-        document.getElementById("soldTot").textContent = sold.toLocaleString();
-        document.getElementById("remTot").textContent = remaining.toLocaleString();
-        document.getElementById("progPct").textContent = pct.toFixed(4) + "%";
-        document.getElementById("progFill").style.width = Math.max(2, pct) + "%";
-      }
-    } catch (e) {
-      console.error("Stats fetch error:", e);
-    }
-  };
-  loadPresaleStats();
-  setInterval(loadPresaleStats, 20000);
-  // 5. Buy Button Glow & Input Sync
-  const adamBox = document.getElementById("aIn");
-  const monBox = document.getElementById("mIn");
+  // Calculator: both fields stay synchronized; invalid values are handled gently.
+  function updateFromAdam() {
+    const amount = Math.max(0, Number(adamBox.value) || 0);
+    monBox.value = (amount * priceMon).toFixed(4);
+    statusText.textContent = "Calculator only — no purchase is available on this page.";
+  }
+  function updateFromMon() {
+    const amount = Math.max(0, Number(monBox.value) || 0);
+    adamBox.value = (amount / priceMon).toFixed(2);
+    statusText.textContent = "Calculator only — no purchase is available on this page.";
+  }
+  adamBox.addEventListener("input", updateFromAdam);
+  monBox.addEventListener("input", updateFromMon);
+  document.querySelectorAll(".q button[data-amt]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      adamBox.value = btn.dataset.amt;
+      updateFromAdam();
+    });
+  });
+
+  // Clearly inactive transaction-related controls
   const buyButton = document.getElementById("bBtn");
-  const statusText = document.getElementById("st");
-
-  const validatePurchase = () => {
-    const qty = parseFloat(adamBox.value) || 0;
-    if (qty >= 1000 && qty <= 1000000) {
-      buyButton.disabled = false;
-      buyButton.classList.add("on");
-      if (statusText.textContent.includes("purchase is")) statusText.textContent = "";
-    } else {
-      buyButton.disabled = true;
-      buyButton.classList.remove("on");
-      statusText.textContent = qty > 1000000 ? "Maximum purchase is 1,000,000 ADAM." : "Minimum purchase is 1,000 ADAM.";
-    }
-  };
-
-  adamBox.oninput = () => {
-    monBox.value = +((parseFloat(adamBox.value) || 0) * priceMon).toFixed(4);
-    validatePurchase();
-  };
-  monBox.oninput = () => {
-    adamBox.value = +((parseFloat(monBox.value) || 0) / priceMon).toFixed(2);
-    validatePurchase();
-  };
-  document.querySelectorAll(".q button").forEach((btn) => {
-    btn.onclick = () => {
-      const val = parseFloat(btn.dataset.amt);
-      adamBox.value = val;
-      monBox.value = +(val * priceMon).toFixed(4);
-      validatePurchase();
-    };
+  buyButton.disabled = true;
+  buyButton.classList.remove("on");
+  buyButton.textContent = "Purchase Inactive";
+  buyButton.addEventListener("click", () => {
+    statusText.textContent = "Purchases are inactive on this informational webpage.";
   });
-  validatePurchase();
-
-  // 6. Wallet Connection & Monad Mainnet Switch
-  window.addEventListener("eip6963:announceProvider", (e) => {
-    if (!walletProvider || e.detail.info.rdns === "io.metamask") walletProvider = e.detail.provider;
+  document.getElementById("cBtn").addEventListener("click", () => {
+    statusText.textContent = "Wallet connection is inactive on this informational webpage.";
   });
-  window.dispatchEvent(new Event("eip6963:requestProvider"));
+  document.getElementById("addBtn").addEventListener("click", () => {
+    statusText.textContent = "Wallet token actions are inactive on this informational webpage.";
+  });
+  document.getElementById("copyUrlBtn").addEventListener("click", () => {
+    statusText.textContent = "Link sharing is inactive on this informational webpage.";
+  });
 
-  const getEthProvider = () => {
-    if (walletProvider) return walletProvider;
-    if (window.ethereum?.providers) {
-      return window.ethereum.providers.find((p) => p.isMetaMask) || window.ethereum.providers.at(0);
-    }
-    return window.ethereum;
-  };
-
-  const connectUserWallet = async () => {
-    const connBtn = document.getElementById("cBtn");
-    const provider = getEthProvider();
-    if (!provider) {
-      statusText.textContent = "Opening MetaMask browser...";
-      window.location.href = `https://app.link{location.href.replace(/^https?:\/\//, "")}`;
-      return null;
-    }
-    try {
-      statusText.textContent = "Connecting wallet...";
-      const accounts = await provider.request({ method: "eth_requestAccounts" });
-      const addr = Array.isArray(accounts) ? accounts.at(0) : accounts;
-      if (!addr) return null;
-      activeWallet = addr;
-      connBtn.textContent = `${activeWallet.slice(0, 6)}...${activeWallet.slice(-4)}`;
-      statusText.textContent = `Connected: ${connBtn.textContent}`;
-      try {
-        await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x8f" }] });
-      } catch (err) {
-        if (err?.code === 4902) {
-          await provider.request({
-            method: "wallet_addEthereumChain",
-            params: [{
-              chainId: "0x8f",
-              chainName: "Monad Mainnet",
-              nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 },
-              rpcUrls: ["https://monad.xyz"],
-              blockExplorerUrls: ["https://monadscan.com"]
-            }]
-          });
-        }
-      }
-      return activeWallet;
-    } catch (err) {
-      statusText.textContent = err?.message || "Connection cancelled.";
-      return null;
-    }
-  };
-
-  document.getElementById("cBtn").onclick = connectUserWallet;
-
-  document.getElementById("addBtn").onclick = async () => {
-    const provider = getEthProvider();
-    if (!provider) {
-      window.location.href = `https://app.link{location.href.replace(/^https?:\/\//, "")}`;
-      return;
-    }
-    try {
-      if (!activeWallet) await connectUserWallet();
-      await provider.request({
-        method: "wallet_watchAsset",
-        params: { type: "ERC20", options: { address: tokenAddr, symbol: "ADAM", decimals: 18 } }
-      });
-      statusText.textContent = "ADAM token added to wallet!";
-    } catch (err) {
-      statusText.textContent = "Could not add token.";
-    }
-  };
-
-  buyButton.onclick = async () => {
-    const qty = parseFloat(adamBox.value) || 0;
-    if (qty < 1000 || qty > 1000000) { validatePurchase(); return; }
-    const provider = getEthProvider();
-    if (!activeWallet) {
-      const acc = await connectUserWallet();
-      if (!acc) return;
-    }
-    const costMon = parseFloat(monBox.value) || 0;
-    const weiHex = `0x${BigInt(Math.round(costMon * 1e18)).toString(16)}`;
-    try {
-      statusText.textContent = "Confirm purchase in wallet...";
-      const txHash = await provider.request({
-        method: "eth_sendTransaction",
-        params: [{ from: activeWallet, to: presaleAddr, value: weiHex, data: "0x3610724e"}]
-      });
-      totalBought += qty;
-      document.getElementById("uAmt").textContent = `${totalBought.toLocaleString()} ADAM`;
-      statusText.innerHTML = `Sent! <a href="https://monadscan.com{txHash}" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View Tx on MonadScan ↗</a>`;
-    } catch (err) {
-      statusText.textContent = err?.message || "Transaction cancelled.";
-    }
-  };
+  // No fake/live sale totals: label them as unverified.
+  document.getElementById("soldTot").textContent = "Unverified";
+  document.getElementById("remTot").textContent = "Unverified";
+  document.getElementById("progPct").textContent = "Unverified";
+  document.getElementById("progFill").style.width = "0%";
+  updateFromAdam();
 });
 </script>
 <dialog id="mmDialog" style="margin:auto;max-width:420px;width:92%;background:#0e1d18;color:#f1f9f5;border:1px solid #f6851b;border-radius:16px;padding:18px;text-align:center">
@@ -378,7 +248,7 @@ window.addEventListener("DOMContentLoaded", () => {
     <button type="button" id="closeMm" style="background:#13261f;border:1px solid #234236;color:#f1f9f5;padding:7px 12px;border-radius:10px;font-weight:600;cursor:pointer">Close</button>
   </div>
   <p style="font-size:.83rem;color:#d6ebe0;margin-bottom:8px"><b>Already have MetaMask?</b> Copy this link & paste it inside the <b>MetaMask App Browser</b> tab:</p>
-  <button type="button" onclick="navigator.clipboard.writeText('https://github.io');this.textContent='✅ Link Copied! Paste in MetaMask Browser';setTimeout(()=>this.textContent='📋 Copy Link for MetaMask Browser',2500)" style="width:100%;padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e;margin-bottom:8px">📋 Copy Link for MetaMask Browser</button>
+  <button type="button" onclick="document.getElementById('st').textContent='Link sharing is inactive on this informational webpage.'" style="width:100%;padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e;margin-bottom:8px">📋 Copy Link for MetaMask Browser</button>
   <a href="metamask://dapp/afshanfarhan50-wq.github.io/ADAM-Presale/" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#13261f;border:1px solid #f6851b;color:#f6851b;margin-bottom:14px">🚀 Launch MetaMask App Directly ↗</a>
   <p style="font-size:.8rem;color:#98b5a8;margin-bottom:8px;border-top:1px solid #234236;padding-top:10px">Don't have MetaMask yet? Download for your device:</p>
   <div style="display:grid;gap:8px">
@@ -387,76 +257,6 @@ window.addEventListener("DOMContentLoaded", () => {
     <a href="https://metamask.io" target="_blank" rel="noopener" style="display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;background:#13261f;border:1px solid #234236;color:#f1f9f5">💻 Windows / Chrome / PC ↗</a>
   </div>
 </dialog>
-
-
-
-<script>
-(function(){
-  var dlg = document.getElementById("mmDialog");
-  var wpBtn = document.getElementById("wpBtn");
-  if (wpBtn && wpBtn.parentNode) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "ghost";
-    btn.style.cssText = "border-color:#f6851b;color:#f6851b";
-    btn.textContent = "🦊 Get MetaMask";
-    btn.onclick = function(){ dlg.showModal(); };
-    wpBtn.parentNode.insertBefore(btn, wpBtn);
-  }
-  document.getElementById("closeMm").onclick = function(){ dlg.close(); };
-  dlg.onclick = function(e){ if (e.target === dlg) dlg.close(); };
-  var cBtn = document.getElementById("cBtn");
-  if (cBtn) {
-    cBtn.addEventListener("click", function(e){
-      if (!window.ethereum) {
-        e.stopImmediatePropagation();
-        dlg.showModal();
-      }
-    }, true);
-  }
-})();
-<script>
-// 1. Force Exact MonadScan URLs on All Token & Presale Links
- {
-  var a = e.target.closest("a");
-  if (!a) return;
-  var txt = (a.textContent || "").toLowerCase();
-  if (txt.indexOf("adam") > -1 || txt.indexOf("token") > -1) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    window.open("https://monadscan.com/token/0x6db6ca4e826e1667b94343ab18f0e7347db9d1fb?a=0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#transactions", "_blank", "noopener");
-  } else if (txt.indexOf("presale") > -1) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    window.open("https://monadscan.com/address/0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#tokentxns", "_blank", "noopener");
-  }
-}, true);
-
-// 2. Automatically Encode buyTokens() (0x3610724e) for AdamPresale Contract
-(function() {
-  var presaleAddr = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
-  function wrapProvider(p) {
-    if (!p || p._adamWrapped) return;
-    var origReq = p.request.bind(p);
-    p.request = function(args) {
-      if (args && args.method === "eth_sendTransaction" && args.params && args.params[0]) {
-        var tx = args.params[0];
-        if (tx.to && tx.to.toLowerCase() === presaleAddr && !tx.data) {
-          tx.data = "0x3610724e"; // buyTokens() selector
-        }
-      }
-      return origReq(args);
-    };
-    p._adamWrapped = true;
-  }
-  if (window.ethereum) wrapProvider(window.ethereum);
-  window.addEventListener("eip6963:announceProvider", function(e) {
-    if (e.detail && e.detail.provider) wrapProvider(e.detail.provider);
-  });
-})();
-</script>
-
-
 
 </body>
 </html>
