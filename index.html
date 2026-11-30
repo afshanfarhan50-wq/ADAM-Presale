@@ -415,23 +415,22 @@ window.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 <script>
-window.addEventListener("load", function() {
-  var tokenUrl = "https://monadscan.com";
-  var presaleUrl = "https://monadscan.com";
-  document.querySelectorAll("a").forEach(function(link) {
-    var txt = (link.textContent || "").toLowerCase();
-    if (txt.indexOf("adam") > -1 || txt.indexOf("token") > -1) {
-      link.href = tokenUrl;
-      link.target = "_blank";
-      link.rel = "noopener";
-    } else if (txt.indexOf("presale") > -1) {
-      link.href = presaleUrl;
-      link.target = "_blank";
-      link.rel = "noopener";
-    }
-  });
-});
+document.addEventListener("click", function(e) {
+  var a = e.target.closest("a");
+  if (!a) return;
+  var txt = (a.textContent || "").toLowerCase();
+  if (txt.indexOf("adam") > -1 || txt.indexOf("token") > -1) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.open("https://monadscan.com", "_blank", "noopener");
+  } else if (txt.indexOf("presale") > -1) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.open("https://monadscan.com", "_blank", "noopener");
+  }
+}, true);
 </script>
+
 
 </body>
 </html>
