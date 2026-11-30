@@ -6,14 +6,9 @@
 <title>ADAM Christmas Presale</title>
 <style>
 :root{
-  --bg:#06120e;
-  --card:#0e1d18;
-  --border:#234236;
-  --green:#16d89a;
-  --red:#e63956;
-  --gold:#f6ce71;
-  --text:#f1f9f5;
-  --muted:#98b5a8;
+  --bg:#06120e;--card:#0e1d18;--border:#234236;
+  --green:#16d89a;--red:#e63956;--gold:#f6ce71;
+  --text:#f1f9f5;--muted:#98b5a8;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:radial-gradient(circle at 15% 0%,#163d2d,transparent 40%),radial-gradient(circle at 90% 10%,#3d1422,transparent 35%),var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:18px 12px;overflow-x:hidden}
@@ -26,6 +21,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .badge{background:#16d89a22;color:var(--green);font-size:.7rem;padding:3px 8px;border-radius:99px;border:1px solid var(--green)}
 .btn{background:linear-gradient(90deg,#16d89a,#10b981);color:#04140e;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.84rem}
 .ghost{background:#13261f;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.84rem}
+.mm-ghost{border-color:#f6851b;color:#f6851b}
 .out{background:transparent;border:1px solid #4a3c20;color:var(--gold);width:100%;margin-top:9px;display:block;text-align:center;text-decoration:none}
 .xmas{text-align:center;background:linear-gradient(145deg,#153526,#2b131c);border:1px solid #3c6954;border-radius:16px;padding:16px;margin-bottom:14px}
 .lights{letter-spacing:5px;font-size:1.15rem;margin-bottom:6px;animation:glow 1.8s infinite alternate}
@@ -37,10 +33,15 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .tnum{font-size:1.3rem;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
 .tunit{font-size:.65rem;color:var(--muted)}
 .deadline{display:inline-block;margin-top:10px;background:#e6395626;border:1px solid #e6395677;color:#ffc2cc;font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:99px}
-.buy{width:100%;padding:13px;font-size:1rem;border-radius:12px;font-weight:900;border:1px solid var(--border);background:#162620;color:var(--muted);cursor:not-allowed;opacity:.5;transition:.25s}
+.buy{width:100%;padding:13px;font-size:1rem;border-radius:12px;font-weight:900;border:1px solid var(--border);background:#162620;color:var(--muted);cursor:not-allowed;opacity:.45;transition:.25s}
 .buy.on{background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);color:#06120e;border-color:var(--gold);cursor:pointer;opacity:1;box-shadow:0 0 20px #16d89a99,0 0 30px #e6395677}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
 .pill{display:inline-block;background:#16d89a1f;color:var(--green);border:1px solid #16d89a4d;padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;margin-bottom:8px}
+.prog-wrap{background:#081410;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:6px;font-weight:700}
+.prog-bar{width:100%;height:11px;background:#13261f;border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.prog-fill{height:100%;width:2%;background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);border-radius:99px;transition:width .6s ease}
+.prog-sub{text-align:right;font-size:.72rem;color:var(--muted);margin-top:5px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
 .stat{background:#081410;border:1px solid var(--border);border-radius:10px;padding:10px}
 .stat small{color:var(--muted);font-size:.72rem;display:block}
@@ -50,96 +51,383 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .box input{width:100%;background:transparent;border:none;color:var(--text);font-size:1.05rem;font-weight:700;padding:8px 0;outline:none}
 .q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
 .q button{background:#13261f;border:1px solid var(--border);color:var(--text);padding:7px 3px;border-radius:8px;cursor:pointer;font-size:.73rem;font-weight:700}
+.q button:hover{border-color:var(--green);color:var(--green)}
 .st{margin-top:10px;font-size:.83rem;text-align:center;color:var(--gold);min-height:18px;word-break:break-word}
 .list{list-style:none}
 .list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.84rem}
 .list li:last-child{border:none}
+.qr-box{width:170px;height:170px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block}
 footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;word-break:break-all}
+dialog{margin:auto;max-width:440px;width:92%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,0.82)}
+.d-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px}
+.dl-link{display:block;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center;margin-bottom:8px}
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
 <div class="wrap">
-<header>
-  <div class="logo">🎄 ADAM <span class="badge">Monad Mainnet</span></div>
-  <div style="display:flex;gap:7px;flex-wrap:wrap">
-    <button type="button" class="ghost" id="getMmBtn" style="border-color:#f6851b;color:#f6851b">🦊 Get MetaMask</button>
-    <button type="button" class="ghost" id="wpBtn">Whitepaper</button>
-    <button type="button" class="btn" id="cBtn">Connect Wallet</button>
-  </div>
-</header>
+  <header>
+    <div class="logo">🎄 ADAM <span class="badge">Monad Mainnet</span></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button type="button" class="ghost mm-ghost" id="getMmBtn">🦊 Get MetaMask</button>
+      <button type="button" class="ghost" id="wpBtn">Whitepaper</button>
+      <button type="button" class="btn" id="cBtn">Connect Wallet</button>
+    </div>
+  </header>
 
-<div class="xmas">
-  <div class="lights">✨ 🎄 🎅 🎁 ✨</div>
-  <h2>Happy Christmas Pre-Launch!</h2>
-  <p>Last Date of ADAM Pre-Launch: <b>25 December 2026</b></p>
-  <div class="tgrid">
-    <div class="tbox"><div class="tnum" id="td">--</div><div class="tunit">DAYS</div></div>
-    <div class="tbox"><div class="tnum" id="th">--</div><div class="tunit">HOURS</div></div>
-    <div class="tbox"><div class="tnum" id="tm">--</div><div class="tunit">MINS</div></div>
-    <div class="tbox"><div class="tnum" id="ts">--</div><div class="tunit">SECS</div></div>
+  <div class="xmas">
+    <div class="lights">✨ 🎄 🎅 🎁 ✨</div>
+    <h2>Happy Christmas Pre-Launch!</h2>
+    <p>Last Date of ADAM Pre-Launch: <b>25 December 2026</b></p>
+    <div class="tgrid">
+      <div class="tbox"><div class="tnum" id="td">--</div><div class="tunit">DAYS</div></div>
+      <div class="tbox"><div class="tnum" id="th">--</div><div class="tunit">HOURS</div></div>
+      <div class="tbox"><div class="tnum" id="tm">--</div><div class="tunit">MINS</div></div>
+      <div class="tbox"><div class="tnum" id="ts">--</div><div class="tunit">SECS</div></div>
+    </div>
+    <span class="deadline">⏳ Pre-Launch Ends Dec 25, 2026</span>
   </div>
-  <span class="deadline">⏳ Pre-Launch Ends Dec 25, 2026</span>
+
+  <div class="card">
+    <div class="pill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div>
+    <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
+
+    <div class="prog-wrap">
+      <div class="prog-top">
+        <span style="color:var(--green)">🔥 Sold: <b id="soldTot">0</b> ADAM</span>
+        <span style="color:var(--gold)">🎁 Left: <b id="remTot">25,000,000,000</b> ADAM</span>
+      </div>
+      <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+      <div class="prog-sub">Presale Pool: 25B ADAM (<span id="progPct">0.00%</span> Sold)</div>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
+      <div class="stat"><small>Your Purchased</small><b id="uAmt">0 ADAM</b></div>
+    </div>
+
+    <div class="fld">
+      <label><span>ADAM Amount (Min 1,000)</span><span style="color:var(--green)">Max: 1,000,000</span></label>
+      <div class="box"><input type="number" id="aIn" value="1000" min="0" max="1000000"><span>ADAM</span></div>
+    </div>
+    <div class="fld">
+      <label><span>Cost in MON</span><span>1 ADAM = 0.3 MON</span></label>
+      <div class="box"><input type="number" id="mIn" value="300" min="0" step="any"><span>MON</span></div>
+    </div>
+    <div class="q">
+      <button type="button" data-amt="1000">Min<br>1,000</button>
+      <button type="button" data-amt="10000">10,000<br>ADAM</button>
+      <button type="button" data-amt="100000">100,000<br>ADAM</button>
+      <button type="button" data-amt="1000000">Max<br>1M</button>
+    </div>
+
+    <button type="button" id="bBtn" class="buy on">🎁 Buy ADAM Now</button>
+    <button type="button" id="addBtn" class="btn out">+ Add ADAM Token to Wallet</button>
+    <a href="https://monadscan.com/token/0x6db6ca4e826e1667b94343ab18f0e7347db9d1fb?a=0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#transactions" target="_blank" rel="noopener" class="btn out" style="border-color:#2c5241;color:var(--green)">🔍 View ADAM on MonadScan ↗</a>
+    <a href="https://monadscan.com/address/0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#tokentxns" target="_blank" rel="noopener" class="btn out">📜 View Presale Contract ↗</a>
+    <div class="st" id="st"></div>
+  </div>
+
+  <section class="card">
+    <h3 style="margin-bottom:10px;font-size:1rem">🎁 ADAM Supply Breakdown (100B)</h3>
+    <ul class="list">
+      <li><span>DEX Liquidity Pool</span><b>30% (30B)</b></li>
+      <li><span>Public Presale Contract</span><b>25% (25B)</b></li>
+      <li><span>Ecosystem & Community</span><b>25% (25B)</b></li>
+      <li><span>Founder Vesting Contract</span><b>15% (15B)</b></li>
+      <li><span>Treasury Reserve</span><b>5% (5B)</b></li>
+    </ul>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <h3 style="margin-bottom:6px;font-size:1rem;color:var(--gold)">📲 Scan & Share Presale</h3>
+    <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with camera or MetaMask browser</p>
+    <svg viewBox="0 0 33 33" class="qr-box" shape-rendering="crispEdges" role="img" aria-label="Presale QR Code">
+      <rect width="33" height="33" fill="#ffffff"/>
+      <path fill="#06120e" d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM18,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM15,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM10,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM17,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM25,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM26,11h1v1h-1zM30,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM30,12h1v1h-1zM2,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM18,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM30,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM10,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM22,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM29,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM13,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM25,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM3,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM11,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM27,17h1v1h-1zM30,17h1v1h-1zM2,18h1v1h-1zM4,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM29,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM6,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM30,19h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM28,20h1v1h-1zM30,20h1v1h-1zM3,21h1v1h-1zM6,21h1v1h-1zM11,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM15,23h1v1h-1zM19,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM12,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM15,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM18,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM23,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM13,30h1v1h-1zM16,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM25,30h1v1h-1zM27,30h1v1h-1zM30,30h1v1h-1z"/>
+    </svg>
+    <button type="button" class="btn" id="copyUrlBtn" style="width:100%">🔗 Copy Presale Link</button>
+  </section>
+
+  <footer>
+    🎄 Merry Christmas • ADAM on Monad Mainnet<br>
+    <a href="https://monadscan.com/token/0x6db6ca4e826e1667b94343ab18f0e7347db9d1fb?a=0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#transactions" target="_blank" rel="noopener" style="color:var(--green)">MonadScan Token ↗</a> • 
+    <a href="https://monadscan.com/address/0xC38069d399f8a96B83a8CDd332f25FC4B2e6fC27#tokentxns" target="_blank" rel="noopener" style="color:var(--gold)">MonadScan Presale ↗</a>
+  </footer>
 </div>
 
-<div class="card">
-  <div class="pill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div>
-  <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
-
-  <!-- Full-width Progress Bar -->
-  <div style="background:#081410;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px">
-    <div style="display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:6px">
-      <span style="color:var(--green);font-weight:700">🔥 Sold: <b id="soldTot">0</b> ADAM</span>
-      <span style="color:var(--gold);font-weight:700">🎁 Left: <b id="remTot">25,000,000,000</b> ADAM</span>
-    </div>
-    <div style="width:100%;height:11px;background:#13261f;border-radius:99px;overflow:hidden;border:1px solid #234236">
-      <div id="progFill" style="height:100%;width:2%;background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);border-radius:99px;transition:width .6s ease"></div>
-    </div>
-    <div style="text-align:right;font-size:.72rem;color:var(--muted);margin-top:5px">Presale Pool: 25B ADAM (<span id="progPct">0.00%</span> Sold)</div>
+<dialog id="wpDialog">
+  <div class="d-head">
+    <h3>🎄 ADAM Whitepaper</h3>
+    <button type="button" class="ghost" id="closeWp">Close</button>
   </div>
+  <p style="font-size:.85rem;color:#d6ebe0;margin-bottom:8px"><b>Network:</b> Monad Mainnet (Chain ID 143) • <b>Supply:</b> 100B ADAM</p>
+  <p style="font-size:.85rem;color:#d6ebe0;margin-bottom:8px"><b>Presale:</b> Ends Dec 25, 2026 • 1 ADAM = 0.3 MON • Min 1,000 / Max 1M ADAM</p>
+  <p style="font-size:.85rem;color:#d6ebe0"><b>Allocation:</b> 30% DEX • 25% Presale • 25% Community • 15% Vesting • 5% Reserve</p>
+</dialog>
 
-  <!-- 2-Column Price & User Balance -->
-  <div class="grid">
-    <div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
-    <div class="stat"><small>Your Purchased</small><b id="uAmt">0 ADAM</b></div>
+<dialog id="mmDialog" style="border-color:#f6851b;text-align:center">
+  <div class="d-head">
+    <h3 style="color:#f6851b">🦊 Install MetaMask</h3>
+    <button type="button" class="ghost" id="closeMm">Close</button>
   </div>
+  <p style="font-size:.83rem;color:#d6ebe0;margin-bottom:12px">No Web3 wallet extension detected in Chrome. Install MetaMask or open in mobile app:</p>
+  <a href="https://chromewebstore.google.com/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn" target="_blank" rel="noopener" class="dl-link" style="background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e">💻 Install MetaMask for Chrome ↗</a>
+  <a href="https://metamask.app.link/dapp/afshanfarhan50-wq.github.io/ADAM-Presale/" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #f6851b;color:#f6851b">📱 Open in MetaMask Mobile App ↗</a>
+  <button type="button" id="copyMmLinkBtn" class="btn" style="width:100%">📋 Copy Presale Link</button>
+</dialog>
 
-  <div class="fld">
-    <label><span>ADAM Amount (Min 1,000)</span><span style="color:var(--green)">Max: 1,000,000</span></label>
-    <div class="box"><input type="number" id="aIn" value="1000" min="0" max="1000000"><span>ADAM</span></div>
-  </div>
-  <div class="fld">
-    <label><span>Cost in MON</span><span>1 ADAM = 0.3 MON</span></label>
-    <div class="box"><input type="number" id="mIn" value="300" min="0" step="any"><span>MON</span></div>
-  </div>
-  <div class="q">
-    <button type="button" data-amt="1000">Min<br>1,000</button>
-    <button type="button" data-amt="10000">10,000<br>ADAM</button>
-    <button type="button" data-amt="100000">100,000<br>ADAM</button>
-    <button type="button" data-amt="1000000">Max<br>1M</button>
-  </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tokenAddr = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
+  const presaleAddr = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
+  const priceMon = 0.3;
+  const monadRpc = "https://rpc.monad.xyz";
+  const siteUrl = "https://afshanfarhan50-wq.github.io/ADAM-Presale/";
 
-  <button type="button" id="bBtn" class="buy on">🎁 Buy ADAM Now</button>
-  <button type="button" id="addBtn" class="btn out">+ Add ADAM Token to Wallet</button>
-  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#2c5241;color:var(--green)">🔍 View ADAM on MonadScan ↗</a>
-  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#4a3c20;color:var(--gold)">📜 View Presale Contract ↗</a>
+  let activeWallet = null;
+  let totalBought = 0;
+  let walletProvider = null;
+  let saleOpen = true;
 
-  <div class="st" id="st"></div>
-</div>
+  // 1. Snowfall
+  const snowLayer = document.getElementById("snow");
+  for (let i = 0; i < 28; i++) {
+    const flake = document.createElement("div");
+    flake.className = "flake";
+    flake.textContent = "❄";
+    flake.style.left = `${Math.random() * 100}vw`;
+    flake.style.fontSize = `${10 + Math.random() * 11}px`;
+    flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+    flake.style.animationDelay = `${-Math.random() * 8}s`;
+    snowLayer.appendChild(flake);
+  }
 
-<section class="card">
-  <h3 style="margin-bottom:10px;font-size:1rem">🎁 ADAM Supply Breakdown (100B)</h3>
-  <ul class="list">
-    <li><span>DEX Liquidity Pool</span><b>30% (30B)</b></li>
-    <li><span>Public Presale Contract</span><b>25% (25B)</b></li>
-    <li><span>Ecosystem & Community</span><b>25% (25B)</b></li>
-    <li><span>Founder Vesting Contract</span><b>15% (15B)</b></li>
-    <li><span>Treasury Reserve</span><b>5% (5B)</b></li>
-  </ul>
-</section>
+  // 2. Countdown Timer to Dec 25, 2026
+  const deadline = new Date("2026-12-25T23:59:59Z").getTime();
+  const updateClock = () => {
+    const rem = Math.max(0, deadline - Date.now());
+    document.getElementById("td").textContent = String(Math.floor(rem / 86400000)).padStart(2, "0");
+    document.getElementById("th").textContent = String(Math.floor((rem / 3600000) % 24)).padStart(2, "0");
+    document.getElementById("tm").textContent = String(Math.floor((rem / 60000) % 60)).padStart(2, "0");
+    document.getElementById("ts").textContent = String(Math.floor((rem / 1000) % 60)).padStart(2, "0");
+    if (rem === 0 && saleOpen) {
+      saleOpen = false;
+      const buyBtn = document.getElementById("bBtn");
+      buyBtn.disabled = true;
+      buyBtn.classList.remove("on");
+      buyBtn.textContent = "⏳ Presale Ended";
+    }
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
 
-<section class="card" style="text-align:center">
-  <h3 style="margin-bottom:6px;font-size:1rem;color:var(--gold)">📲 Scan & Share Presale</h3>
-  <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Scan with camera or MetaMask browser</p>
-  <svg viewBox="0 0 33 33" style="width:170px;height:170px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block" shape-rendering="crispEdges">
-    <rect width="33" height="33" fill="#ffffff"/>
+  // 3. Whitepaper & MetaMask Modals
+  const wpDlg = document.getElementById("wpDialog");
+  document.getElementById("wpBtn").onclick = () => wpDlg.showModal();
+  document.getElementById("closeWp").onclick = () => wpDlg.close();
+  wpDlg.onclick = (e) => { if (e.target === wpDlg) wpDlg.close(); };
+
+  const mmDlg = document.getElementById("mmDialog");
+  document.getElementById("getMmBtn").onclick = () => mmDlg.showModal();
+  document.getElementById("closeMm").onclick = () => mmDlg.close();
+  mmDlg.onclick = (e) => { if (e.target === mmDlg) mmDlg.close(); };
+
+  // 4. Copy Links
+  document.getElementById("copyUrlBtn").onclick = (e) => {
+    navigator.clipboard.writeText(siteUrl);
+    e.target.textContent = "✅ Presale Link Copied!";
+    setTimeout(() => { e.target.textContent = "🔗 Copy Presale Link"; }, 1800);
+  };
+  document.getElementById("copyMmLinkBtn").onclick = (e) => {
+    navigator.clipboard.writeText(siteUrl);
+    e.target.textContent = "✅ Link Copied!";
+    setTimeout(() => { e.target.textContent = "📋 Copy Presale Link"; }, 1800);
+  };
+
+  // 5. Live On-Chain Presale Progress
+  const presaleCap = 25000000000;
+  const loadPresaleStats = async () => {
+    try {
+      const callData = "0x70a08231000000000000000000000000" + presaleAddr.slice(2).toLowerCase();
+      const res = await fetch(monadRpc, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "eth_call",
+          params: [{ to: tokenAddr, data: callData }, "latest"]
+        })
+      });
+      const json = await res.json();
+      if (json && json.result && json.result !== "0x") {
+        const remaining = Number(BigInt(json.result) / 1000000000000000000n);
+        const sold = Math.max(0, presaleCap - remaining);
+        const pct = Math.min(100, (sold / presaleCap) * 100);
+        document.getElementById("soldTot").textContent = sold.toLocaleString();
+        document.getElementById("remTot").textContent = remaining.toLocaleString();
+        document.getElementById("progPct").textContent = pct.toFixed(4) + "%";
+        document.getElementById("progFill").style.width = Math.max(2, pct) + "%";
+      }
+    } catch (e) {}
+  };
+  loadPresaleStats();
+  setInterval(loadPresaleStats, 20000);
+
+  // 6. Buy Button ON/OFF Validation & Input Sync
+  const adamBox = document.getElementById("aIn");
+  const monBox = document.getElementById("mIn");
+  const buyButton = document.getElementById("bBtn");
+  const statusText = document.getElementById("st");
+
+  const validatePurchase = () => {
+    if (!saleOpen) return;
+    const qty = parseFloat(adamBox.value) || 0;
+    if (qty >= 1000 && qty <= 1000000) {
+      buyButton.disabled = false;
+      buyButton.classList.add("on");
+      buyButton.textContent = "🎁 Buy ADAM Now";
+      if (statusText.textContent.includes("purchase is")) statusText.textContent = "";
+    } else {
+      buyButton.disabled = true;
+      buyButton.classList.remove("on");
+      buyButton.textContent = qty > 1000000 ? "Max 1,000,000 ADAM" : "Min 1,000 ADAM Required";
+      statusText.textContent = qty > 1000000 ? "Maximum purchase is 1,000,000 ADAM." : "Minimum purchase is 1,000 ADAM.";
+    }
+  };
+
+  adamBox.addEventListener("input", () => {
+    monBox.value = +((parseFloat(adamBox.value) || 0) * priceMon).toFixed(4);
+    validatePurchase();
+  });
+  monBox.addEventListener("input", () => {
+    adamBox.value = +((parseFloat(monBox.value) || 0) / priceMon).toFixed(2);
+    validatePurchase();
+  });
+  document.querySelectorAll(".q button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = parseFloat(btn.dataset.amt);
+      adamBox.value = val;
+      monBox.value = +(val * priceMon).toFixed(4);
+      validatePurchase();
+    });
+  });
+  validatePurchase();
+
+  // 7. Desktop Extension Wallet Detection (EIP-6963 + window.ethereum)
+  window.addEventListener("eip6963:announceProvider", (e) => {
+    if (!walletProvider || e.detail.info.rdns === "io.metamask") {
+      walletProvider = e.detail.provider;
+    }
+  });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+  const getEthProvider = () => {
+    if (walletProvider) return walletProvider;
+    if (window.ethereum && Array.isArray(window.ethereum.providers)) {
+      return window.ethereum.providers.find((p) => p.isMetaMask) || window.ethereum.providers.at(0);
+    }
+    return window.ethereum;
+  };
+
+  const ensureMonadChain = async (provider) => {
+    try {
+      await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x8f" }] });
+    } catch (err) {
+      if (err && err.code === 4902) {
+        await provider.request({
+          method: "wallet_addEthereumChain",
+          params: [{
+            chainId: "0x8f",
+            chainName: "Monad Mainnet",
+            nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 },
+            rpcUrls: [monadRpc],
+            blockExplorerUrls: ["https://monadscan.com"]
+          }]
+        });
+      }
+    }
+  };
+
+  const connectUserWallet = async () => {
+    const connBtn = document.getElementById("cBtn");
+    const provider = getEthProvider();
+    if (!provider) {
+      mmDlg.showModal();
+      return null;
+    }
+    try {
+      statusText.textContent = "Connecting wallet...";
+      const accounts = await provider.request({ method: "eth_requestAccounts" });
+      const addr = Array.isArray(accounts) ? accounts.at(0) : accounts;
+      if (!addr) return null;
+      activeWallet = addr;
+      connBtn.textContent = `${activeWallet.slice(0, 6)}...${activeWallet.slice(-4)}`;
+      statusText.textContent = `Connected: ${connBtn.textContent}`;
+      await ensureMonadChain(provider);
+      return activeWallet;
+    } catch (err) {
+      statusText.textContent = (err && err.message) || "Connection cancelled.";
+      return null;
+    }
+  };
+
+  document.getElementById("cBtn").onclick = connectUserWallet;
+
+  // 8. Add ADAM Token
+  document.getElementById("addBtn").onclick = async () => {
+    const provider = getEthProvider();
+    if (!provider) { mmDlg.showModal(); return; }
+    try {
+      if (!activeWallet) {
+        const acc = await connectUserWallet();
+        if (!acc) return;
+      }
+      await provider.request({
+        method: "wallet_watchAsset",
+        params: { type: "ERC20", options: { address: tokenAddr, symbol: "ADAM", decimals: 18 } }
+      });
+      statusText.textContent = "✅ ADAM token added to wallet!";
+    } catch (err) {
+      statusText.textContent = (err && err.message) || "Could not add token.";
+    }
+  };
+
+  // 9. Buy ADAM Transaction
+  buyButton.onclick = async () => {
+    if (!saleOpen) return;
+    const qty = parseFloat(adamBox.value) || 0;
+    if (qty < 1000 || qty > 1000000) { validatePurchase(); return; }
+    const provider = getEthProvider();
+    if (!provider) { mmDlg.showModal(); return; }
+    if (!activeWallet) {
+      const acc = await connectUserWallet();
+      if (!acc) return;
+    }
+    const costMon = parseFloat(monBox.value) || 0;
+    const weiHex = `0x${(BigInt(Math.round(costMon * 1e6)) * 1000000000000n).toString(16)}`;
+    try {
+      buyButton.disabled = true;
+      buyButton.textContent = "Confirming in Wallet...";
+      statusText.textContent = "Confirm purchase in wallet...";
+      await ensureMonadChain(provider);
+      const txHash = await provider.request({
+        method: "eth_sendTransaction",
+        params: [{ from: activeWallet, to: presaleAddr, value: weiHex, data: "0x3610724e" }]
+      });
+      totalBought += qty;
+      document.getElementById("uAmt").textContent = `${totalBought.toLocaleString()} ADAM`;
+      statusText.innerHTML = `✅ Sent! <a href="https://monadscan.com/tx/${txHash}" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View Tx on MonadScan ↗</a>`;
+      setTimeout(loadPresaleStats, 4000);
+    } catch (err) {
+      statusText.textContent = (err && err.message) || "Transaction cancelled.";
+    } finally {
+      validatePurchase();
+    }
+  };
+});
+</script>
+</body>
+</html>
