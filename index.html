@@ -117,8 +117,9 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
   </div>
   <button type="button" id="bBtn" class="buy on">🎁 Buy ADAM Now</button>
   <button type="button" id="addBtn" class="btn out">+ Add ADAM Token to Wallet</button>
-  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#2c5241;color:var(--green)">🔍 View ADAM on MonadScan ↗</a>
-  <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#4a3c20;color:var(--gold)">📜 View Presale Contract ↗</a>
+ <a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#2c5241;color:var(--green)">🔍 View ADAM on MonadScan ↗</a>
+<a href="https://monadscan.com" target="_blank" rel="noopener" class="btn out" style="border-color:#4a3c20;color:var(--gold)">📜 View Presale Contract ↗</a>
+
   <div class="st" id="st"></div>
 </div>
 <section class="card">
@@ -144,6 +145,7 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
   <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green)">MonadScan Token ↗</a> • 
   <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold)">MonadScan Presale ↗</a>
 </footer>
+
 
 </div>
 
@@ -359,7 +361,7 @@ window.addEventListener("DOMContentLoaded", () => {
       statusText.textContent = "Confirm purchase in wallet...";
       const txHash = await provider.request({
         method: "eth_sendTransaction",
-        params: [{ from: activeWallet, to: presaleAddr, value: weiHex }]
+        params: [{ from: activeWallet, to: presaleAddr, value: weiHex, data: "0x3610724e"}]
       });
       totalBought += qty;
       document.getElementById("uAmt").textContent = `${totalBought.toLocaleString()} ADAM`;
@@ -415,7 +417,7 @@ window.addEventListener("DOMContentLoaded", () => {
 })();
 <script>
 // 1. Force Exact MonadScan URLs on All Token & Presale Links
-document.addEventListener("click", function(e) {
+ {
   var a = e.target.closest("a");
   if (!a) return;
   var txt = (a.textContent || "").toLowerCase();
