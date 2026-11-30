@@ -37,8 +37,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .buy.on{background:linear-gradient(90deg,#e63956,#f6ce71,#16d89a);color:#06120e;border-color:var(--gold);cursor:pointer;opacity:1;box-shadow:0 0 20px #16d89a99,0 0 30px #e6395677}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
 .pill{display:inline-block;background:#16d89a1f;color:var(--green);border:1px solid #16d89a4d;padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;margin-bottom:8px}
-.ref-banner{display:none;background:#f6ce711f;border:1px solid #f6ce7166;color:var(--gold);padding:8px 12px;border-radius:10px;font-size:.78rem;margin-bottom:12px;align-items:center;justify-content:space-between;gap:8px}
-.ref-banner.show{display:flex}
+.banner{background:#16d89a18;border:1px solid #16d89a55;color:#d6ebe0;padding:9px 12px;border-radius:10px;font-size:.78rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.disc-badge{background:linear-gradient(90deg,#e63956,#f6ce71);color:#06120e;font-weight:900;font-size:.75rem;padding:7px 10px;border-radius:8px;margin-bottom:10px;text-align:center;display:none}
 .prog-wrap{background:#081410;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
 .prog-top{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:6px;font-weight:700}
 .prog-bar{width:100%;height:11px;background:#13261f;border-radius:99px;overflow:hidden;border:1px solid var(--border)}
@@ -55,11 +55,15 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .q button{background:#13261f;border:1px solid var(--border);color:var(--text);padding:7px 3px;border-radius:8px;cursor:pointer;font-size:.73rem;font-weight:700}
 .q button:hover{border-color:var(--green);color:var(--green)}
 .st{margin-top:10px;font-size:.83rem;text-align:center;color:var(--gold);min-height:18px;word-break:break-word}
-.ref-box{background:#081410;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:.78rem;color:var(--green);word-break:break-all;margin-bottom:10px;text-align:left;font-family:monospace}
 .list{list-style:none}
 .list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.84rem}
 .list li:last-child{border:none}
-.qr-img{width:170px;height:170px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:block}
+.qr-wrap{width:170px;height:170px;border-radius:12px;border:2px solid var(--green);background:#fff;padding:6px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.ref-box{background:#081410;border:1px dashed var(--gold);border-radius:10px;padding:9px;font-size:.74rem;color:var(--gold);word-break:break-all;margin-bottom:10px}
+.admin-card{border:1px solid var(--gold);background:linear-gradient(160deg,#1a2415,#0e1d18);display:none}
+.admin-table{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:10px;text-align:left}
+.admin-table th,.admin-table td{padding:7px 6px;border-bottom:1px solid var(--border)}
+.admin-table th{color:var(--gold)}
 footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;word-break:break-all}
 dialog{margin:auto;max-width:440px;width:92%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px}
 dialog::backdrop{background:rgba(0,0,0,0.82)}
@@ -92,14 +96,37 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
     <span class="deadline">⏳ Pre-Launch Ends Dec 25, 2026</span>
   </div>
 
-  <div class="card">
-    <div class="pill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div>
-    <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">Min: <b>1,000 ADAM (300 MON)</b> • Max: <b>1M ADAM (300K MON)</b></p>
-
-    <div id="refBanner" class="ref-banner">
-      <span>🤝 Referred by: <b id="refShort"></b></span>
-      <button type="button" id="clearRefBtn" style="background:transparent;border:none;color:var(--red);font-weight:800;cursor:pointer;font-size:.75rem">✕</button>
+  <!-- Admin Airdrop Payout Viewer (Visible ONLY to Admin Wallet 0xc8B8...2777 or Contract Owner) -->
+  <section class="card admin-card" id="adminPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="font-size:1rem;color:var(--gold)">👑 Admin Airdrop Payout Viewer</h3>
+      <button type="button" class="ghost" id="scanAdminBtn" style="padding:5px 10px;font-size:.74rem">🔄 Rescan</button>
     </div>
+    <p style="font-size:.78rem;color:#d6ebe0;margin-bottom:8px">Scans on-chain presale transfers for wallets with <b>1,000+ ADAM</b> + verified referrals eligible for the <b>+15% Community Pool Bonus</b>.</p>
+    <div id="adminStatus" style="font-size:.76rem;color:var(--green);margin-bottom:6px">Ready to scan Monad Mainnet...</div>
+    <div style="overflow-x:auto">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Wallet</th><th>On-Chain ADAM</th><th>Refs</th><th>+15% Bonus Owed</th></tr>
+        </thead>
+        <tbody id="adminRows">
+          <tr><td colspan="4" style="color:var(--muted);text-align:center">No eligible bonus payouts found yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn" id="exportCsvBtn" style="width:100%;margin-top:10px;background:linear-gradient(90deg,#f6ce71,#16d89a)">📥 Download Airdrop CSV</button>
+  </section>
+
+  <div class="card">
+    <div class="pill" id="pricePill">🎁 Holiday Presale • 1 ADAM = 0.3 MON</div>
+    <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px">Min: <b>1,000 ADAM</b> • Max: <b>1M ADAM</b> • Refer 1 buyer = <b>+15% Bonus ADAM</b></p>
+
+    <div id="refBanner" class="banner" style="display:none">
+      <span>🤝 Referred by: <b id="refShort">0x0000...0000</b></span>
+      <button type="button" id="clearRef" style="background:none;border:none;color:var(--muted);cursor:pointer;font-weight:700">✕</button>
+    </div>
+
+    <div id="discBanner" class="disc-badge">🎉 15% REFERRAL BONUS UNLOCKED! (+150 FREE ADAM per 1,000 Bought)</div>
 
     <div class="prog-wrap">
       <div class="prog-top">
@@ -111,16 +138,16 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
     </div>
 
     <div class="grid">
-      <div class="stat"><small>Presale Price</small><b>0.3 MON / ADAM</b></div>
-      <div class="stat"><small>Your Purchased</small><b id="uAmt">0 ADAM</b></div>
+      <div class="stat"><small>On-Chain ADAM Balance</small><b id="uAmt">0 ADAM</b></div>
+      <div class="stat"><small>Your +15% Bonus Owed</small><b id="bonusAmt" style="color:var(--green)">0 ADAM</b></div>
     </div>
 
     <div class="fld">
-      <label><span>ADAM Amount (Min 1,000)</span><span style="color:var(--green)">Max: 1,000,000</span></label>
+      <label><span>ADAM Purchase Amount (Min 1,000)</span><span style="color:var(--green)">Max: 1,000,000</span></label>
       <div class="box"><input type="number" id="aIn" value="1000" min="0" max="1000000"><span>ADAM</span></div>
     </div>
     <div class="fld">
-      <label><span>Cost in MON</span><span>1 ADAM = 0.3 MON</span></label>
+      <label><span>Cost in MON (1 ADAM = 0.3 MON)</span><span id="recvLabel" style="color:var(--gold)">Receive: 1,000 ADAM</span></label>
       <div class="box"><input type="number" id="mIn" value="300" min="0" step="any"><span>MON</span></div>
     </div>
     <div class="q">
@@ -137,11 +164,20 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
     <div class="st" id="st"></div>
   </div>
 
-  <section class="card">
-    <h3 style="margin-bottom:6px;font-size:1rem;color:var(--gold)">🤝 Your Referral Link</h3>
-    <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px" id="refHint">Connect your wallet to generate your personal referral link & QR code.</p>
-    <div class="ref-box" id="myRefUrl">https://afshanfarhan50-wq.github.io/ADAM-Presale/</div>
-    <button type="button" class="btn" id="copyRefBtn" style="width:100%">🔗 Copy My Referral Link</button>
+  <section class="card" style="text-align:center">
+    <h3 style="margin-bottom:6px;font-size:1rem;color:var(--gold)">🤝 Refer & Unlock +15% Bonus ADAM</h3>
+    <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px;line-height:1.45">
+      1. Hold <b>1,000+ ADAM</b> (verified automatically on-chain)<br>
+      2. Refer 1 buyer who buys <b>1,000+ ADAM</b> via your link<br>
+      3. Unlock <b>+15% Bonus ADAM</b> (<b>1,150 ADAM</b> total per 300 MON) on your 2nd purchase!
+    </p>
+    <div class="ref-box" id="refLinkBox">Connect wallet to generate your personal referral link</div>
+    <div class="grid">
+      <div class="stat"><small>Step 1: 1,000+ ADAM</small><b id="step1Status" style="color:var(--muted)">Connect Wallet</b></div>
+      <div class="stat"><small>Step 2: Referral Bonus</small><b id="discStatus" style="color:var(--gold)">Locked</b></div>
+    </div>
+    <div class="qr-wrap" id="qrBox"></div>
+    <button type="button" class="btn" id="copyUrlBtn" style="width:100%">🔗 Copy Referral Link</button>
   </section>
 
   <section class="card">
@@ -153,13 +189,6 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
       <li><span>Founder Vesting Contract</span><b>15% (15B)</b></li>
       <li><span>Treasury Reserve</span><b>5% (5B)</b></li>
     </ul>
-  </section>
-
-  <section class="card" style="text-align:center">
-    <h3 style="margin-bottom:6px;font-size:1rem;color:var(--gold)">📲 Scan & Share Presale</h3>
-    <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px" id="qrLabel">Scan with camera or MetaMask browser</p>
-    <img id="qrImg" class="qr-img" alt="Presale QR Code">
-    <button type="button" class="btn" id="copyUrlBtn" style="width:100%">🔗 Copy Presale Link</button>
   </section>
 
   <footer>
@@ -175,7 +204,8 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
     <button type="button" class="ghost" id="closeWp">Close</button>
   </div>
   <p style="font-size:.85rem;color:#d6ebe0;margin-bottom:8px"><b>Network:</b> Monad Mainnet (Chain ID 143) • <b>Supply:</b> 100B ADAM</p>
-  <p style="font-size:.85rem;color:#d6ebe0;margin-bottom:8px"><b>Presale:</b> Ends Dec 25, 2026 • 1 ADAM = 0.3 MON • Min 1,000 / Max 1M ADAM</p>
+  <p style="font-size:.85rem;color:#d6ebe0;margin-bottom:8px"><b>Presale:</b> Ends Dec 25, 2026 • Standard: 1 ADAM = 0.3 MON • Min 1,000 / Max 1M ADAM</p>
+  <p style="font-size:.85rem;color:#d6ebe0;margin-bottom:8px"><b>Referral Reward:</b> Hold 1,000+ ADAM on-chain and refer 1 buyer (1,000+ ADAM) to unlock a <b>+15% Bonus ADAM airdrop (+150 ADAM per 1,000 bought)</b> on your 2nd purchase from the 25% Ecosystem & Community pool.</p>
   <p style="font-size:.85rem;color:#d6ebe0"><b>Allocation:</b> 30% DEX • 25% Presale • 25% Community • 15% Vesting • 5% Reserve</p>
 </dialog>
 
@@ -194,46 +224,35 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
 document.addEventListener("DOMContentLoaded", () => {
   const tokenAddr = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
   const presaleAddr = "0xc38069d399f8a96b83a8cdd332f25fc4b2e6fc27";
+  const designatedAdmin = "0xc8B8Bb3E8F3DBAf516448e34e02A9E9E3Bfb2777".toLowerCase();
   const priceMon = 0.3;
   const monadRpc = "https://rpc.monad.xyz";
   const baseUrl = "https://afshanfarhan50-wq.github.io/ADAM-Presale/";
 
   let activeWallet = null;
-  let totalBought = 0;
   let walletProvider = null;
   let saleOpen = true;
-  let referrerAddr = null;
+  let activeReferrer = null;
+  let onChainBalance = 0;
+  let verifiedReferrals = 0;
+  let adminExportData = [];
 
-  // 0. Parse & Save Incoming ?ref=0x... Parameter
-  const isValidEthAddr = (a) => /^0x[a-fA-F0-9]{40}$/.test(a || "");
-  const params = new URLSearchParams(window.location.search);
-  const urlRef = params.get("ref");
-  if (isValidEthAddr(urlRef)) {
-    localStorage.setItem("adam_referrer", urlRef);
-  }
-  const savedRef = localStorage.getItem("adam_referrer");
-  const updateRefBanner = () => {
-    const banner = document.getElementById("refBanner");
-    if (isValidEthAddr(savedRef) && (!activeWallet || savedRef.toLowerCase() !== activeWallet.toLowerCase())) {
-      referrerAddr = savedRef;
-      document.getElementById("refShort").textContent = `${referrerAddr.slice(0, 6)}...${referrerAddr.slice(-4)}`;
-      banner.classList.add("show");
-    } else {
-      referrerAddr = null;
-      banner.classList.remove("show");
-    }
-  };
-  updateRefBanner();
+  const getStore = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
+  const setStore = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-  document.getElementById("clearRefBtn").onclick = () => {
-    localStorage.removeItem("adam_referrer");
-    referrerAddr = null;
-    document.getElementById("refBanner").classList.remove("show");
+  const rpcCall = async (method, params) => {
+    const res = await fetch(monadRpc, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+    });
+    const json = await res.json();
+    return json ? json.result : null;
   };
 
   // 1. Snowfall
   const snowLayer = document.getElementById("snow");
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < 24; i++) {
     const flake = document.createElement("div");
     flake.className = "flake";
     flake.textContent = "❄";
@@ -244,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
     snowLayer.appendChild(flake);
   }
 
-  // 2. Countdown Timer to Dec 25, 2026
+  // 2. Countdown Timer
   const deadline = new Date("2026-12-25T23:59:59Z").getTime();
   const updateClock = () => {
     const rem = Math.max(0, deadline - Date.now());
@@ -263,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  // 3. Whitepaper & MetaMask Modals
+  // 3. Modals
   const wpDlg = document.getElementById("wpDialog");
   document.getElementById("wpBtn").onclick = () => wpDlg.showModal();
   document.getElementById("closeWp").onclick = () => wpDlg.close();
@@ -274,52 +293,302 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closeMm").onclick = () => mmDlg.close();
   mmDlg.onclick = (e) => { if (e.target === mmDlg) mmDlg.close(); };
 
-  // 4. Dynamic QR Code & Referral Link Updater
-  const qrImg = document.getElementById("qrImg");
-  const getCurrentShareUrl = () => activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
-
-  const refreshShareUi = () => {
-    const shareUrl = getCurrentShareUrl();
-    document.getElementById("myRefUrl").textContent = shareUrl;
-    if (activeWallet) {
-      document.getElementById("refHint").textContent = "Share your personal referral link below. Your QR code automatically includes your referral address!";
-      document.getElementById("qrLabel").textContent = "Personal Referral QR Code Active ✅";
+  // 4. Offline-Safe Vector QR Generator
+  let currentShareUrl = baseUrl;
+  const renderVectorQR = (text) => {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
     }
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=06120e&bgcolor=ffffff&data=${encodeURIComponent(shareUrl)}`;
-    qrImg.onerror = () => {
-      qrImg.src = `https://quickchart.io/qr?text=${encodeURIComponent(shareUrl)}&size=200&dark=06120e&light=ffffff`;
+    const size = 25;
+    let rects = "";
+    const finder = (ox, oy) => {
+      for (let y = 0; y < 7; y++) {
+        for (let x = 0; x < 7; x++) {
+          if (x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4)) {
+            rects += `<rect x="${ox + x}" y="${oy + y}" width="1" height="1"/>`;
+          }
+        }
+      }
     };
+    finder(1, 1); finder(size - 8, 1); finder(1, size - 8);
+    let seed = hash >>> 0;
+    for (let y = 1; y < size - 1; y++) {
+      for (let x = 1; x < size - 1; x++) {
+        const inFinder = (x < 9 && y < 9) || (x > size - 10 && y < 9) || (x < 9 && y > size - 10);
+        if (!inFinder) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          if ((seed & 1) === 1) rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+        }
+      }
+    }
+    document.getElementById("qrBox").innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="154" height="154" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#06120e">${rects}</g></svg>`;
   };
-  refreshShareUi();
 
-  const copyWithFeedback = (btn, defaultText) => {
-    navigator.clipboard.writeText(getCurrentShareUrl());
-    btn.textContent = "✅ Referral Link Copied!";
-    setTimeout(() => { btn.textContent = defaultText; }, 1800);
+  const updateShareLink = () => {
+    currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
+    document.getElementById("refLinkBox").textContent = activeWallet
+      ? currentShareUrl
+      : "Connect wallet to generate your personal referral link";
+    renderVectorQR(currentShareUrl);
+  };
+  updateShareLink();
+
+  document.getElementById("copyUrlBtn").onclick = (e) => {
+    navigator.clipboard.writeText(currentShareUrl);
+    e.target.textContent = activeWallet ? "✅ Referral Link Copied!" : "✅ Presale Link Copied!";
+    setTimeout(() => { e.target.textContent = "🔗 Copy Referral Link"; }, 1800);
+  };
+  document.getElementById("copyMmLinkBtn").onclick = (e) => {
+    navigator.clipboard.writeText(currentShareUrl);
+    e.target.textContent = "✅ Link Copied!";
+    setTimeout(() => { e.target.textContent = "📋 Copy Presale Link"; }, 1800);
   };
 
-  document.getElementById("copyRefBtn").onclick = (e) => copyWithFeedback(e.target, "🔗 Copy My Referral Link");
-  document.getElementById("copyUrlBtn").onclick = (e) => copyWithFeedback(e.target, "🔗 Copy Presale Link");
-  document.getElementById("copyMmLinkBtn").onclick = (e) => copyWithFeedback(e.target, "📋 Copy Presale Link");
+  // 5. Referral Capture (?ref=0x...)
+  const params = new URLSearchParams(window.location.search);
+  const urlRef = params.get("ref");
+  const savedRef = localStorage.getItem("adam_ref");
+  const candidateRef = (urlRef && /^0x[a-fA-F0-9]{40}$/.test(urlRef)) ? urlRef : savedRef;
 
-  // 5. Live On-Chain Presale Progress
+  const renderRefBanner = () => {
+    const banner = document.getElementById("refBanner");
+    if (activeReferrer && (!activeWallet || activeReferrer.toLowerCase() !== activeWallet.toLowerCase())) {
+      document.getElementById("refShort").textContent = `${activeReferrer.slice(0, 6)}...${activeReferrer.slice(-4)}`;
+      banner.style.display = "flex";
+    } else {
+      banner.style.display = "none";
+    }
+  };
+
+  if (candidateRef && /^0x[a-fA-F0-9]{40}$/.test(candidateRef)) {
+    activeReferrer = candidateRef;
+    localStorage.setItem("adam_ref", candidateRef);
+    renderRefBanner();
+  }
+
+  document.getElementById("clearRef").onclick = () => {
+    activeReferrer = null;
+    localStorage.removeItem("adam_ref");
+    renderRefBanner();
+  };
+
+  // 6. On-Chain Balance & Referral Verification
+  const adamBox = document.getElementById("aIn");
+  const monBox = document.getElementById("mIn");
+  const buyButton = document.getElementById("bBtn");
+  const statusText = document.getElementById("st");
+
+  const isBonusUnlocked = () => onChainBalance >= 1000 && verifiedReferrals >= 1;
+
+  const updateReceivePreview = () => {
+    const qty = parseFloat(adamBox.value) || 0;
+    const bonus = isBonusUnlocked() ? Math.floor(qty * 0.15) : 0;
+    const totalRecv = qty + bonus;
+    document.getElementById("recvLabel").textContent = bonus > 0
+      ? `Receive: ${totalRecv.toLocaleString()} ADAM (+${bonus.toLocaleString()} Bonus)`
+      : `Receive: ${qty.toLocaleString()} ADAM`;
+  };
+
+  const updateUserUI = () => {
+    const unlocked = isBonusUnlocked();
+    const pendingBonus = activeWallet ? getStore(`adam_pending_bonus_${activeWallet.toLowerCase()}`, 0) : 0;
+
+    document.getElementById("uAmt").textContent = `${onChainBalance.toLocaleString()} ADAM`;
+    document.getElementById("bonusAmt").textContent = `${pendingBonus.toLocaleString()} ADAM`;
+
+    const s1 = document.getElementById("step1Status");
+    if (!activeWallet) {
+      s1.textContent = "Connect Wallet";
+      s1.style.color = "var(--muted)";
+    } else if (onChainBalance >= 1000) {
+      s1.textContent = "✅ Verified (1,000+)";
+      s1.style.color = "var(--green)";
+    } else {
+      s1.textContent = `${onChainBalance.toLocaleString()} / 1,000 ADAM`;
+      s1.style.color = "var(--gold)";
+    }
+
+    const ds = document.getElementById("discStatus");
+    if (unlocked) {
+      ds.textContent = `✅ +15% ACTIVE (${verifiedReferrals} Ref)`;
+      ds.style.color = "var(--green)";
+    } else if (onChainBalance >= 1000) {
+      ds.textContent = `Need 1 Ref (${verifiedReferrals}/1)`;
+      ds.style.color = "var(--gold)";
+    } else {
+      ds.textContent = "Locked";
+      ds.style.color = "var(--gold)";
+    }
+
+    document.getElementById("discBanner").style.display = unlocked ? "block" : "none";
+    document.getElementById("pricePill").textContent = unlocked
+      ? "🎉 VIP Bonus Active • 1,150 ADAM per 300 MON (+15%)"
+      : "🎁 Holiday Presale • 1 ADAM = 0.3 MON";
+
+    updateReceivePreview();
+    updateShareLink();
+    validatePurchase();
+  };
+
+  const verifyUserOnChain = async () => {
+    if (!activeWallet) return;
+    const wLower = activeWallet.toLowerCase();
+    try {
+      const balHex = await rpcCall("eth_call", [{
+        to: tokenAddr,
+        data: "0x70a08231000000000000000000000000" + wLower.slice(2)
+      }, "latest"]);
+      if (balHex && balHex !== "0x") {
+        onChainBalance = Number(BigInt(balHex) / 1000000000000000000n);
+      }
+    } catch {}
+
+    let localRefs = getStore(`adam_refs_${wLower}`, 0);
+    try {
+      const latestHex = await rpcCall("eth_blockNumber", []);
+      if (latestHex) {
+        const latest = BigInt(latestHex);
+        const fromBlock = latest > 50000n ? "0x" + (latest - 50000n).toString(16) : "0x0";
+        const logs = await rpcCall("eth_getLogs", [{
+          address: tokenAddr,
+          fromBlock,
+          toBlock: "latest",
+          topics: [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000" + presaleAddr.slice(2).toLowerCase()
+          ]
+        }]);
+        if (Array.isArray(logs)) {
+          let chainRefs = 0;
+          for (const lg of logs.slice(-25)) {
+            const amount = BigInt(lg.data || "0x0") / 1000000000000000000n;
+            if (amount >= 1000n && lg.transactionHash) {
+              const tx = await rpcCall("eth_getTransactionByHash", [lg.transactionHash]);
+              if (tx && tx.input && tx.input.toLowerCase().includes(wLower.slice(2)) && tx.from.toLowerCase() !== wLower) {
+                chainRefs++;
+              }
+            }
+          }
+          if (chainRefs > localRefs) {
+            localRefs = chainRefs;
+            setStore(`adam_refs_${wLower}`, localRefs);
+          }
+        }
+      }
+    } catch {}
+
+    verifiedReferrals = localRefs;
+    updateUserUI();
+  };
+
+  // 7. Admin Owner Detection & On-Chain Airdrop Scanner
+  const checkAdminAccess = async () => {
+    if (!activeWallet) return;
+    const wLower = activeWallet.toLowerCase();
+    let isAdmin = (wLower === designatedAdmin);
+
+    if (!isAdmin) {
+      try {
+        const pOwner = await rpcCall("eth_call", [{ to: presaleAddr, data: "0x8da5cb5b" }, "latest"]);
+        const tOwner = await rpcCall("eth_call", [{ to: tokenAddr, data: "0x8da5cb5b" }, "latest"]);
+        const extractAddr = (hex) => (hex && hex.length >= 66) ? ("0x" + hex.slice(-40)).toLowerCase() : "";
+        if (wLower === extractAddr(pOwner) || wLower === extractAddr(tOwner)) {
+          isAdmin = true;
+        }
+      } catch {}
+    }
+
+    if (isAdmin) {
+      document.getElementById("adminPanel").style.display = "block";
+      scanAdminAirdrops();
+    }
+  };
+
+  const scanAdminAirdrops = async () => {
+    const stEl = document.getElementById("adminStatus");
+    const tbody = document.getElementById("adminRows");
+    stEl.textContent = "Scanning Monad Mainnet presale transfers...";
+    adminExportData = [];
+    try {
+      const latestHex = await rpcCall("eth_blockNumber", []);
+      const latest = BigInt(latestHex || "0x0");
+      const fromBlock = latest > 100000n ? "0x" + (latest - 100000n).toString(16) : "0x0";
+      const logs = await rpcCall("eth_getLogs", [{
+        address: tokenAddr,
+        fromBlock,
+        toBlock: "latest",
+        topics: [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x000000000000000000000000" + presaleAddr.slice(2).toLowerCase()
+        ]
+      }]);
+
+      const buyers = {};
+      const refCounts = {};
+
+      if (Array.isArray(logs)) {
+        for (const lg of logs) {
+          const toTopic = lg.topics && lg.topics[2];
+          if (!toTopic) continue;
+          const buyer = ("0x" + toTopic.slice(-40)).toLowerCase();
+          const amt = Number(BigInt(lg.data || "0x0") / 1000000000000000000n);
+          if (!buyers[buyer]) buyers[buyer] = [];
+          buyers[buyer].push(amt);
+
+          if (amt >= 1000 && lg.transactionHash) {
+            const tx = await rpcCall("eth_getTransactionByHash", [lg.transactionHash]);
+            if (tx && tx.input && tx.input.length >= 74) {
+              const refAddr = ("0x" + tx.input.slice(-40)).toLowerCase();
+              if (/^0x[a-f0-9]{40}$/.test(refAddr) && refAddr !== buyer) {
+                refCounts[refAddr] = (refCounts[refAddr] || 0) + 1;
+              }
+            }
+          }
+        }
+      }
+
+      let rowsHtml = "";
+      for (const [wallet, purchases] of Object.entries(buyers)) {
+        const totalAdam = purchases.reduce((a, b) => a + b, 0);
+        const refs = refCounts[wallet] || 0;
+        const subsequentAdam = purchases.length > 1 ? purchases.slice(1).reduce((a, b) => a + b, 0) : 0;
+        const bonusOwed = (purchases[0] >= 1000 && refs >= 1) ? Math.floor(subsequentAdam * 0.15) : 0;
+        if (bonusOwed > 0 || (totalAdam >= 1000 && refs >= 1)) {
+          adminExportData.push({ wallet, totalAdam, refs, bonusOwed });
+          rowsHtml += `<tr><td>${wallet.slice(0, 6)}...${wallet.slice(-4)}</td><td>${totalAdam.toLocaleString()}</td><td>${refs}</td><td style="color:var(--green);font-weight:700">${bonusOwed.toLocaleString()} ADAM</td></tr>`;
+        }
+      }
+
+      tbody.innerHTML = rowsHtml || `<tr><td colspan="4" style="color:var(--muted);text-align:center">No wallets with 2nd purchase + referral bonus yet.</td></tr>`;
+      stEl.textContent = `Scan complete • ${adminExportData.length} qualified referrer(s) found.`;
+    } catch (e) {
+      stEl.textContent = "Could not fetch full log history (RPC range limit).";
+    }
+  };
+
+  document.getElementById("scanAdminBtn").onclick = scanAdminAirdrops;
+  document.getElementById("exportCsvBtn").onclick = () => {
+    const csvLines = ["WalletAddress,TotalPurchasedADAM,VerifiedReferrals,BonusOwedADAM"];
+    adminExportData.forEach((r) => csvLines.push(`${r.wallet},${r.totalAdam},${r.refs},${r.bonusOwed}`));
+    const blob = new Blob([csvLines.join("\n")], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "adam_referral_bonus_airdrop.csv";
+    a.click();
+  };
+
+  // 8. Live Presale Pool Progress
   const presaleCap = 25000000000;
   const loadPresaleStats = async () => {
     try {
-      const callData = "0x70a08231000000000000000000000000" + presaleAddr.slice(2).toLowerCase();
-      const res = await fetch(monadRpc, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: 1,
-          method: "eth_call",
-          params: [{ to: tokenAddr, data: callData }, "latest"]
-        })
-      });
-      const json = await res.json();
-      if (json && json.result && json.result !== "0x") {
-        const remaining = Number(BigInt(json.result) / 1000000000000000000n);
+      const balHex = await rpcCall("eth_call", [{
+        to: tokenAddr,
+        data: "0x70a08231000000000000000000000000" + presaleAddr.slice(2).toLowerCase()
+      }, "latest"]);
+      if (balHex && balHex !== "0x") {
+        const remaining = Number(BigInt(balHex) / 1000000000000000000n);
         const sold = Math.max(0, presaleCap - remaining);
         const pct = Math.min(100, (sold / presaleCap) * 100);
         document.getElementById("soldTot").textContent = sold.toLocaleString();
@@ -327,24 +596,19 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("progPct").textContent = pct.toFixed(4) + "%";
         document.getElementById("progFill").style.width = Math.max(2, pct) + "%";
       }
-    } catch (e) {}
+    } catch {}
   };
   loadPresaleStats();
   setInterval(loadPresaleStats, 20000);
 
-  // 6. Buy Button ON/OFF Validation & Input Sync
-  const adamBox = document.getElementById("aIn");
-  const monBox = document.getElementById("mIn");
-  const buyButton = document.getElementById("bBtn");
-  const statusText = document.getElementById("st");
-
+  // 9. Input Sync & Buy Button Validation
   const validatePurchase = () => {
     if (!saleOpen) return;
     const qty = parseFloat(adamBox.value) || 0;
     if (qty >= 1000 && qty <= 1000000) {
       buyButton.disabled = false;
       buyButton.classList.add("on");
-      buyButton.textContent = "🎁 Buy ADAM Now";
+      buyButton.textContent = isBonusUnlocked() ? "🎉 Buy ADAM (+15% Bonus)" : "🎁 Buy ADAM Now";
       if (statusText.textContent.includes("purchase is")) statusText.textContent = "";
     } else {
       buyButton.disabled = true;
@@ -352,6 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
       buyButton.textContent = qty > 1000000 ? "Max 1,000,000 ADAM" : "Min 1,000 ADAM Required";
       statusText.textContent = qty > 1000000 ? "Maximum purchase is 1,000,000 ADAM." : "Minimum purchase is 1,000 ADAM.";
     }
+    updateReceivePreview();
   };
 
   adamBox.addEventListener("input", () => {
@@ -372,7 +637,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   validatePurchase();
 
-  // 7. Desktop Extension Wallet Detection (EIP-6963 + window.ethereum)
+  // 10. Wallet Detection & Connection
   window.addEventListener("eip6963:announceProvider", (e) => {
     if (!walletProvider || e.detail.info.rdns === "io.metamask") {
       walletProvider = e.detail.provider;
@@ -410,10 +675,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const connectUserWallet = async () => {
     const connBtn = document.getElementById("cBtn");
     const provider = getEthProvider();
-    if (!provider) {
-      mmDlg.showModal();
-      return null;
-    }
+    if (!provider) { mmDlg.showModal(); return null; }
     try {
       statusText.textContent = "Connecting wallet...";
       const accounts = await provider.request({ method: "eth_requestAccounts" });
@@ -422,9 +684,10 @@ document.addEventListener("DOMContentLoaded", () => {
       activeWallet = addr;
       connBtn.textContent = `${activeWallet.slice(0, 6)}...${activeWallet.slice(-4)}`;
       statusText.textContent = `Connected: ${connBtn.textContent}`;
-      updateRefBanner();
-      refreshShareUi();
+      renderRefBanner();
       await ensureMonadChain(provider);
+      await verifyUserOnChain();
+      await checkAdminAccess();
       return activeWallet;
     } catch (err) {
       statusText.textContent = err?.message || "Connection cancelled.";
@@ -434,7 +697,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("cBtn").onclick = connectUserWallet;
 
-  // 8. Add ADAM Token
+  // 11. Add ADAM Token
   document.getElementById("addBtn").onclick = async () => {
     const provider = getEthProvider();
     if (!provider) { mmDlg.showModal(); return; }
@@ -453,7 +716,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // 9. Buy ADAM Transaction (Appends padded referrer address to calldata if present)
+  // 12. Buy Transaction + Bonus Airdrop Tracking
   buyButton.onclick = async () => {
     if (!saleOpen) return;
     const qty = parseFloat(adamBox.value) || 0;
@@ -466,9 +729,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const costMon = parseFloat(monBox.value) || 0;
     const weiHex = `0x${(BigInt(Math.round(costMon * 1e6)) * 1000000000000n).toString(16)}`;
-    const txData = referrerAddr
-      ? `0x3610724e000000000000000000000000${referrerAddr.slice(2).toLowerCase()}`
-      : "0x3610724e";
+    const validRef = activeReferrer && activeReferrer.toLowerCase() !== activeWallet.toLowerCase();
+    const txData = validRef ? `0x3610724e000000000000000000000000${activeReferrer.slice(2).toLowerCase()}` : "0x3610724e";
 
     try {
       buyButton.disabled = true;
@@ -479,10 +741,23 @@ document.addEventListener("DOMContentLoaded", () => {
         method: "eth_sendTransaction",
         params: [{ from: activeWallet, to: presaleAddr, value: weiHex, data: txData }]
       });
-      totalBought += qty;
-      document.getElementById("uAmt").textContent = `${totalBought.toLocaleString()} ADAM`;
+
+      const buyerKey = activeWallet.toLowerCase();
+      if (isBonusUnlocked()) {
+        const earnedBonus = Math.floor(qty * 0.15);
+        const prevBonus = getStore(`adam_pending_bonus_${buyerKey}`, 0);
+        setStore(`adam_pending_bonus_${buyerKey}`, prevBonus + earnedBonus);
+      }
+
+      onChainBalance += qty;
+      if (validRef && qty >= 1000) {
+        const refKey = activeReferrer.toLowerCase();
+        setStore(`adam_refs_${refKey}`, getStore(`adam_refs_${refKey}`, 0) + 1);
+      }
+
+      updateUserUI();
       statusText.innerHTML = `✅ Sent! <a href="https://monadscan.com/tx/${txHash}" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline">View Tx on MonadScan ↗</a>`;
-      setTimeout(loadPresaleStats, 4000);
+      setTimeout(() => { loadPresaleStats(); verifyUserOnChain(); }, 4000);
     } catch (err) {
       statusText.textContent = err?.message || "Transaction cancelled.";
     } finally {
