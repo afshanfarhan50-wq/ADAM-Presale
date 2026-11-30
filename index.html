@@ -141,9 +141,10 @@ footer{text-align:center;font-size:.73rem;color:var(--muted);line-height:1.7;wor
 
 <footer>
   🎄 Merry Christmas • ADAM on Monad Mainnet<br>
-  <a id="scanTokLink" target="_blank" rel="noopener" style="color:var(--green)">MonadScan Token ↗</a> • 
-  <a id="scanPreLink" target="_blank" rel="noopener" style="color:var(--gold)">MonadScan Presale ↗</a>
+  <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--green)">MonadScan Token ↗</a> • 
+  <a href="https://monadscan.com" target="_blank" rel="noopener" style="color:var(--gold)">MonadScan Presale ↗</a>
 </footer>
+
 </div>
 
 <dialog id="wpDialog" style="margin:auto;max-width:460px;width:92%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px">
@@ -197,9 +198,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // 4. QR Image, Share Link & MonadScan Footer Links
   const siteUrl = `${location.origin}${location.pathname}`;
-    document.getElementById("scanTokLink").href = `https://monadscan.com{tokenAddr}`;
-  document.getElementById("scanPreLink").href = `https://monadscan.com{presaleAddr}`;
-
+  
   document.getElementById("copyUrlBtn").onclick = (e) => {
     navigator.clipboard.writeText(siteUrl);
     e.target.textContent = "✅ Presale Link Copied!";
