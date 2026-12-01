@@ -309,20 +309,6 @@ document.addEventListener("DOMContentLoaded", () => {
     correctLevel: QRCode.CorrectLevel.H
   });
 };
-    finder(1, 1); finder(size - 8, 1); finder(1, size - 8);
-    let seed = hash >>> 0;
-    for (let y = 1; y < size - 1; y++) {
-      for (let x = 1; x < size - 1; x++) {
-        const inFinder = (x < 9 && y < 9) || (x > size - 10 && y < 9) || (x < 9 && y > size - 10);
-        if (!inFinder) {
-          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-          if ((seed & 1) === 1) rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
-        }
-      }
-    }
-    document.getElementById("qrBox").innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="154" height="154" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#06120e">${rects}</g></svg>`;
-  };
-
   const updateShareLink = () => {
   currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
 
