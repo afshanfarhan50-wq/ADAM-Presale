@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <head>
   <meta name="google-site-verification" content="meNaLk2Hlwn-HZX96jY6-L0wxoYZ1KRgA1vHlebpUGM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -220,7 +221,6 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
   <a href="https://metamask.app.link/dapp/afshanfarhan50-wq.github.io/ADAM-Presale/" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #f6851b;color:#f6851b">📱 Open in MetaMask Mobile App ↗</a>
   <button type="button" id="copyMmLinkBtn" class="btn" style="width:100%">📋 Copy Presale Link</button>
 </dialog>
-
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const tokenAddr = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
@@ -296,23 +296,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 4. Offline-Safe Vector QR Generator
   let currentShareUrl = baseUrl;
-  const renderVectorQR = (text) => {
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    const size = 25;
-    let rects = "";
-    const finder = (ox, oy) => {
-      for (let y = 0; y < 7; y++) {
-        for (let x = 0; x < 7; x++) {
-          if (x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4)) {
-            rects += `<rect x="${ox + x}" y="${oy + y}" width="1" height="1"/>`;
-          }
-        }
-      }
-    };
+ const renderVectorQR = () => {
+  const box = document.getElementById("qrBox");
+  box.innerHTML = "";
+
+  new QRCode(box, {
+    text: "https://monadscan.com/token/0x6db6ca4e826e1667b94343ab18f0e7347db9d1fb",
+    width: 154,
+    height: 154,
+    colorDark: "#06120e",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+};
     finder(1, 1); finder(size - 8, 1); finder(1, size - 8);
     let seed = hash >>> 0;
     for (let y = 1; y < size - 1; y++) {
@@ -328,11 +324,13 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const updateShareLink = () => {
-    currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
-    document.getElementById("refLinkBox").textContent = activeWallet
-      ? currentShareUrl
-      : "Connect wallet to generate your personal referral link";
-    renderVectorQR(currentShareUrl);
+  currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
+
+  document.getElementById("refLinkBox").textContent = activeWallet
+    ? currentShareUrl
+    : "Connect wallet to generate your personal referral link";
+
+  renderVectorQR();
   };
   updateShareLink();
 
