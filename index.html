@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <meta name="google-site-verification" content="meNaLk2Hlwn-HZX96jY6-L0wxoYZ1KRgA1vHlebpUGM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -314,14 +315,19 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
 
 <dialog id="mmDialog" style="border-color:#f6851b;text-align:center">
   <div class="d-head">
-    <h3 style="color:#f6851b">🦊 Install MetaMask</h3>
+    <h3 style="color:#f6851b">🦊 Open in MetaMask Mobile</h3>
     <button type="button" class="ghost" id="closeMm">Close</button>
   </div>
-  <p style="font-size:.83rem;color:#d6ebe0;margin-bottom:12px">No Web3 wallet extension detected in Chrome. Install MetaMask or open in mobile app:</p>
-  <a href="https://chromewebstore.google.com/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn" target="_blank" rel="noopener" class="dl-link" style="background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e">💻 Install MetaMask for Chrome ↗</a>
-  <a href="https://metamask.app.link/dapp/afshanfarhan50-wq.github.io/ADAM-Presale/" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #f6851b;color:#f6851b">📱 Open in MetaMask Mobile App ↗</a>
-  <button type="button" id="copyMmLinkBtn" class="btn" style="width:100%">📋 Copy Presale Link</button>
+  <p style="font-size:.84rem;color:#d6ebe0;margin-bottom:10px;line-height:1.5">
+    Mobile Chrome/Safari cannot connect to MetaMask directly.<br>
+    <b>1.</b> Tap <b>Copy Presale Link</b> below.<br>
+    <b>2.</b> Open your <b>MetaMask App</b> → tap the <b>Browser (🌐)</b> tab at the bottom → paste the link!
+  </p>
+  <button type="button" id="copyMmLinkBtn" class="btn" style="width:100%;margin-bottom:10px;background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e">📋 Copy Presale Link for MetaMask</button>
+  <a href="https://google.com" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #234236;color:#16d89a">🤖 Get MetaMask on Android ↗</a>
+  <a href="https://apple.com" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #234236;color:#38bdf8">🍎 Get MetaMask on iPhone ↗</a>
 </dialog>
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const tokenAddr = "0x6Db6cA4E826e1667B94343aB18f0e7347db9d1Fb";
@@ -397,19 +403,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 4. Offline-Safe Vector QR Generator
   let currentShareUrl = baseUrl;
- const renderVectorQR = () => {
-  const box = document.getElementById("qrBox");
-  box.innerHTML = "";
-
-  new QRCode(box, {
-    text: "https://monadscan.com/token/0x6db6ca4e826e1667b94343ab18f0e7347db9d1fb",
-    width: 154,
-    height: 154,
-    colorDark: "#06120e",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-};
+  const renderVectorQR = () => {
+    const box = document.getElementById("qrBox");
+    box.innerHTML = "";
+    new QRCode(box, {
+      text: currentShareUrl,
+      width: 154,
+      height: 154,
+      colorDark: "#06120e",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  };
   const updateShareLink = () => {
   currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
 
@@ -792,11 +797,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const acc = await connectUserWallet();
         if (!acc) return;
       }
-      await provider.request({
+          await provider.request({
         method: "wallet_watchAsset",
-        params: { type: "ERC20", options: { address: tokenAddr, symbol: "ADAM", decimals: 18 } }
+        params: { type: "ERC20", options: { address: tokenAddr, symbol: "ADM", decimals: 18 } }
       });
-      statusText.textContent = "✅ ADAM token added to wallet!";
+      statusText.textContent = "✅ ADAM (ADM) token added to wallet!";
     } catch (err) {
       statusText.textContent = err?.message || "Could not add token.";
     }
