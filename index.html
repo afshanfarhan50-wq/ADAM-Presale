@@ -313,20 +313,15 @@ dialog::backdrop{background:rgba(0,0,0,0.82)}
   <p style="font-size:.85rem;color:#d6ebe0"><b>Allocation:</b> 30% DEX • 25% Presale • 25% Community • 15% Vesting • 5% Reserve</p>
 </dialog>
 
-<dialog id="mmDialog" style="border-color:#f6851b;text-align:center">
+<dialog id="walletPicker" style="border-color:var(--green);text-align:center">
   <div class="d-head">
-    <h3 style="color:#f6851b">🦊 Open in MetaMask Mobile</h3>
-    <button type="button" class="ghost" id="closeMm">Close</button>
+    <h3 style="color:var(--green)">🔌 Select Your Wallet</h3>
+    <button type="button" class="ghost" id="closePicker">Close</button>
   </div>
-  <p style="font-size:.84rem;color:#d6ebe0;margin-bottom:10px;line-height:1.5">
-    Mobile Chrome/Safari cannot connect to MetaMask directly.<br>
-    <b>1.</b> Tap <b>Copy Presale Link</b> below.<br>
-    <b>2.</b> Open your <b>MetaMask App</b> → tap the <b>Browser (🌐)</b> tab at the bottom → paste the link!
-  </p>
-  <button type="button" id="copyMmLinkBtn" class="btn" style="width:100%;margin-bottom:10px;background:linear-gradient(90deg,#f6851b,#f6ce71);color:#06120e">📋 Copy Presale Link for MetaMask</button>
-  <a href="https://google.com" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #234236;color:#16d89a">🤖 Get MetaMask on Android ↗</a>
-  <a href="https://apple.com" target="_blank" rel="noopener" class="dl-link" style="background:#13261f;border:1px solid #234236;color:#38bdf8">🍎 Get MetaMask on iPhone ↗</a>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Choose any installed Web3 wallet to connect to Monad Mainnet:</p>
+  <div id="walletList" style="display:grid;gap:8px"></div>
 </dialog>
+
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -728,20 +723,46 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   validatePurchase();
 
-  // 10. Wallet Detection & Connection
+    // 10. Universal Multi-Wallet Detection & Auto-Connect
+  const detectedWallets = new Map();
+  const pickerDlg = document.getElementById("walletPicker");
+  const walletListEl = document.getElementById("walletList");
+  document.getElementById("closePicker").onclick = () => pickerDlg.close();
+  pickerDlg.onclick = (e) => { if (e.target === pickerDlg) pickerDlg.close(); };
+
   window.addEventListener("eip6963:announceProvider", (e) => {
-    if (!walletProvider || e.detail.info.rdns === "io.metamask") {
-      walletProvider = e.detail.provider;
+    const { info, provider } = e.detail;
+    if (info?.uuid && provider) {
+      detectedWallets.set(info.uuid, { info, provider });
     }
   });
   window.dispatchEvent(new Event("eip6963:requestProvider"));
 
+  const getAllProviders = () => {
+    const list = Array.from(detectedWallets.values());
+    if (list.length > 0) return list;
+    if (window.ethereum?.providers?.length) {
+      return window.ethereum.providers.map((p, i) => ({
+        info: {
+          uuid: `legacy-${i}`,
+          name: p.isMetaMask ? "MetaMask" : p.isTrust ? "Trust Wallet" : p.isOKExWallet ? "OKX Wallet" : p.isRabby ? "Rabby Wallet" : p.isCoinbaseWallet ? "Coinbase Wallet" : `Web3 Wallet ${i + 1}`,
+          icon: ""
+        },
+        provider: p
+      }));
+    }
+    if (window.ethereum) {
+      const p = window.ethereum;
+      const name = p.isMetaMask ? "MetaMask" : p.isTrust ? "Trust Wallet" : p.isOKExWallet ? "OKX Wallet" : p.isRabby ? "Rabby Wallet" : p.isCoinbaseWallet ? "Coinbase Wallet" : "Browser Wallet";
+      return [{ info: { uuid: "default-eth", name, icon: "" }, provider: p }];
+    }
+    return [];
+  };
+
   const getEthProvider = () => {
     if (walletProvider) return walletProvider;
-    if (window.ethereum?.providers) {
-      return window.ethereum.providers.find((p) => p.isMetaMask) || window.ethereum.providers.at(0);
-    }
-    return window.ethereum;
+    const all = getAllProviders();
+    return all.length > 0 ? all[0].provider : null;
   };
 
   const ensureMonadChain = async (provider) => {
@@ -763,15 +784,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const connectUserWallet = async () => {
+  const finishWalletConnection = async (provider, silent = false) => {
     const connBtn = document.getElementById("cBtn");
-    const provider = getEthProvider();
-    if (!provider) { mmDlg.showModal(); return null; }
     try {
-      statusText.textContent = "Connecting wallet...";
-      const accounts = await provider.request({ method: "eth_requestAccounts" });
+      if (!silent) statusText.textContent = "Connecting wallet...";
+      const method = silent ? "eth_accounts" : "eth_requestAccounts";
+      const accounts = await provider.request({ method });
       const addr = Array.isArray(accounts) ? accounts.at(0) : accounts;
       if (!addr) return null;
+
+      walletProvider = provider;
       activeWallet = addr;
       connBtn.textContent = `${activeWallet.slice(0, 6)}...${activeWallet.slice(-4)}`;
       statusText.textContent = `Connected: ${connBtn.textContent}`;
@@ -779,14 +801,68 @@ document.addEventListener("DOMContentLoaded", () => {
       await ensureMonadChain(provider);
       await verifyUserOnChain();
       await checkAdminAccess();
+
+      provider.on?.("accountsChanged", (accs) => {
+        if (!accs || accs.length === 0) {
+          activeWallet = null;
+          connBtn.textContent = "Connect Wallet";
+          updateUserUI();
+        } else {
+          activeWallet = accs[0];
+          connBtn.textContent = `${activeWallet.slice(0, 6)}...${activeWallet.slice(-4)}`;
+          verifyUserOnChain();
+          checkAdminAccess();
+        }
+      });
+
       return activeWallet;
     } catch (err) {
-      statusText.textContent = err?.message || "Connection cancelled.";
+      if (!silent) statusText.textContent = err?.message || "Connection cancelled.";
       return null;
     }
   };
 
-  document.getElementById("cBtn").onclick = connectUserWallet;
+  const connectUserWallet = async (isAutoPrompt = false) => {
+    const all = getAllProviders();
+    if (all.length === 0) {
+      if (!isAutoPrompt) mmDlg.showModal();
+      return null;
+    }
+    if (all.length === 1) {
+      return await finishWalletConnection(all[0].provider, false);
+    }
+    // Multiple wallets installed: show clean picker
+    walletListEl.innerHTML = "";
+    all.forEach(({ info, provider }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ghost";
+      btn.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;font-size:.92rem;border-color:var(--green)";
+      btn.innerHTML = `${info.icon ? `<img src="${info.icon}" width="22" height="22" style="border-radius:6px">` : "💳"} <b>${info.name}</b>`;
+      btn.onclick = async () => {
+        pickerDlg.close();
+        await finishWalletConnection(provider, false);
+      };
+      walletListEl.appendChild(btn);
+    });
+    pickerDlg.showModal();
+    return null;
+  };
+
+  document.getElementById("cBtn").onclick = () => connectUserWallet(false);
+
+  // Auto-connect on page load (silent first, then auto-prompt if wallet exists)
+  setTimeout(async () => {
+    const all = getAllProviders();
+    if (all.length === 0) return;
+    for (const { provider } of all) {
+      const existing = await finishWalletConnection(provider, true);
+      if (existing) return;
+    }
+    // Automatically prompt connection for first-time visitors with a wallet
+    connectUserWallet(true);
+  }, 500);
+
 
   // 11. Add ADAM Token
   document.getElementById("addBtn").onclick = async () => {
