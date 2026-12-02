@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://afshanfarhan50-wq.github.io/ADAM-Presale/sitemap.xml
