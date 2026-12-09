@@ -8,7 +8,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <meta name="google-site-verification" content="meNaLk2Hlwn-HZX96jY6-L0wxoYZ1KRgA1vHlebpUGM" />
- <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=081ab5f1-dd34-4bf4-8b2c-cad17b35e1ac
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -25,6 +25,31 @@
 <meta name="twitter:title" content="ADAM (ADM) Token on Monad | Project Information">
 <meta name="twitter:description" content="Explore ADAM (ADM), an independently issued digital token on Monad Mainnet. Review the project-published token contract, stated 100 billion supply, allocations, FAQs and risk disclosures.">
 <title>ADAM (ADM) Token on Monad | Project Information</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://adamtokenpresale.netlify.app/#website",
+      "name": "ADAM Token",
+      "url": "https://adamtokenpresale.netlify.app/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://adamtokenpresale.netlify.app/#webpage",
+      "url": "https://adamtokenpresale.netlify.app/",
+      "name": "ADAM (ADM) Token on Monad | Project Information",
+      "description": "Explore ADAM (ADM), an independently issued token on Monad Mainnet. View its contract address, token supply, allocations, presale details, FAQs and risks.",
+      "isPartOf": {
+        "@id": "https://adamtokenpresale.netlify.app/#website"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --bg:#06120e;--card:#0e1d18;--border:#234236;
@@ -397,22 +422,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderVectorQR = () => {
     const box = document.getElementById("qrBox");
     box.innerHTML = "";
-   
-new QRCode(box, {
-  text: currentShareUrl,
-  width: 154,
-  height: 154,
-  colorDark: "#06120e",
-  colorLight: "#ffffff",
-  correctLevel: QRCode.CorrectLevel.H
-});
-
-setTimeout(() => {
-  const qrImage = box.querySelector("img");
-  if (qrImage) {
-    qrImage.alt = "QR code linking to the official ADAM token presale website";
-  }
-}, 100);
+    new QRCode(box, {
+      text: currentShareUrl,
+      width: 154,
+      height: 154,
+      colorDark: "#06120e",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
   };
   const updateShareLink = () => {
   currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
