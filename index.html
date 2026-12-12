@@ -436,6 +436,17 @@ document.addEventListener("DOMContentLoaded", () => {
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.H
     });
+
+    // Give the generated QR image accessible text for screen readers and crawlers.
+    const qrImage = box.querySelector("img");
+    if (qrImage) {
+      qrImage.alt = "ADAM referral QR code";
+    }
+    const qrCanvas = box.querySelector("canvas");
+    if (qrCanvas) {
+      qrCanvas.setAttribute("role", "img");
+      qrCanvas.setAttribute("aria-label", "ADAM referral QR code");
+    }
   };
   const updateShareLink = () => {
   currentShareUrl = activeWallet ? `${baseUrl}?ref=${activeWallet}` : baseUrl;
